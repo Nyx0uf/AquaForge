@@ -91,9 +91,6 @@ Demo/                    AquaPlayground, the demo app (not part of the package)
   with an explicit `public init` (memberwise inits are internal and not visible to apps).
 - Vector controls draw in the original pixel design space (e.g. 18×18) and scale by `size / designSize`.
 
-The bitmap artwork comes from the original Snow Leopard install media and is Apple's; check its licensing
-before shipping AquaForge in a distributed app.
-
 Release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Demo app
@@ -102,3 +99,9 @@ Release notes are in [CHANGELOG.md](CHANGELOG.md).
 finds that package by its folder name, so keep the clone in a folder named `AquaForge` (the default). Its
 window has four tabs: 10.6 Originals and Vectorized (every control in one family), Side by Side (both
 families together), and Retina Zoom (each redrawn control at 1x and magnified 4x).
+
+## License
+
+The code is available under the [MIT License](LICENSE). The bitmap artwork in `Sources/AquaForge/Bitmap/Assets`
+comes from the original Snow Leopard install media, is Apple's, and is not covered by that license: check its
+licensing before shipping the `Bitmap` family in a distributed app.

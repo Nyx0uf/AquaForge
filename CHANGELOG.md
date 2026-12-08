@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `Slider` takes a range and an optional step (`Slider(value:in:step:)`), snaps to the step while dragging,
+  and moves with the arrow keys once focused.
+- Titles of `Checkbox`, `RadioGroup` and `SegmentedControl` written as string literals are looked up in the
+  app's string table, as with SwiftUI's `Text`; `String` values are shown as they are.
+- The package's own strings (search placeholder, VoiceOver labels) come from its `Localizable.xcstrings`.
+- The code is available under the MIT License; Apple's artwork is not covered by it.
+
+### Changed
+
+- With Reduce Motion, barber poles stay still and spinners step 3 times a second instead of 12.
+- The vector barber pole is throttled to 40 frames a second, like the bitmap one.
+
 ## 2026.1
 
 First release of AquaForge: Snow Leopard (10.6) Aqua controls for SwiftUI.
