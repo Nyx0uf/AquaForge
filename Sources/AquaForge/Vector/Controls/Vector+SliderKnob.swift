@@ -1,0 +1,34 @@
+import SwiftUI
+
+extension Vector {
+	/// Vector redraw of the round blue slider knob, sampled from slider_knob_active / _pressed (21×21 design space).
+	public struct SliderKnob: View {
+		var pressed: Bool
+		var size: CGFloat
+
+		public init(pressed: Bool = false, size: CGFloat = 21) {
+			self.pressed = pressed
+			self.size = size
+		}
+
+		public var body: some View {
+			Canvas { ctx, canvasSize in
+				let s = canvasSize.width / 21
+				ctx.scaleBy(x: s, y: s)
+				let rect = CGRect(x: 3, y: 2, width: 15, height: 15)
+				Glass.draw(
+					Path(ellipseIn: rect.insetBy(dx: 0.5, dy: 0.5)),
+					in: rect,
+					palette: .sliderKnob,
+					pressed: pressed,
+					shadow: .knob,
+					rimWidth: 1,
+					context: &ctx
+				)
+			}
+			.frame(width: size, height: size)
+			// Decorative: the control drawing this glyph describes itself to VoiceOver.
+			.accessibilityHidden(true)
+		}
+	}
+}

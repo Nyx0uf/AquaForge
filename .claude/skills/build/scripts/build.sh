@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build AquaKit with SwiftPM, then the AquaPlayground macOS app with xcodebuild, unsigned.
+# Build AquaForge with SwiftPM, then the AquaPlayground macOS app with xcodebuild, unsigned.
 # Usage: build.sh [swift] [app]   (default: both)
 # Prints per-target exit status and the unique compiler errors/warnings.
 # The full log of each target is in $BUILD_DIR/build-<target>.log.
@@ -17,12 +17,12 @@ for target in "${targets[@]}"; do
 	log="$BUILD_DIR/build-$target.log"
 	case "$target" in
 		swift)
-			swift build --package-path Packages/AquaKit --scratch-path "$BUILD_DIR/swiftpm" >"$log" 2>&1
+			swift build --package-path . --scratch-path "$BUILD_DIR/swiftpm" >"$log" 2>&1
 			;;
 		app)
 			# ARCHS=arm64: Apple silicon only, like the other projects.
 			# AQUA_SKIP_LINT=YES: skip the SwiftFormat/SwiftLint build phases; the hooks and make check cover them.
-			xcodebuild -project AquaPlayground.xcodeproj -scheme AquaPlayground \
+			xcodebuild -project Demo/AquaPlayground.xcodeproj -scheme AquaPlayground \
 				-destination 'generic/platform=macOS' \
 				-derivedDataPath "$BUILD_DIR/DerivedData" \
 				ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO AQUA_SKIP_LINT=YES \

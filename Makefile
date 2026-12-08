@@ -1,7 +1,7 @@
 SWIFTFORMAT ?= swiftformat
 SWIFTLINT ?= swiftlint
 
-SWIFT_SOURCES := AquaPlayground Packages/AquaKit/Sources Packages/AquaKit/Package.swift
+SWIFT_SOURCES := Package.swift Sources Demo/AquaPlayground
 
 .PHONY: format check-format lint check
 

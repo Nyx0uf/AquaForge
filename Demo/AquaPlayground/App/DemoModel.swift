@@ -1,0 +1,21 @@
+import Observation
+
+/// State shared by the demo window's controls. Both families bind to the same values,
+/// so a change in one tab shows in the others and the Compare tab stays in sync.
+@MainActor
+@Observable
+final class DemoModel {
+	/// The selected tab.
+	var tab = DemoTab.bitmap
+	var search = ""
+	var shuffle = true
+	var repeatAll = false
+	/// Drives the close button's unsaved-document dot.
+	var dirty = false
+	var radio = 0
+	/// Slider position, 0...1; also drives the determinate progress bar.
+	var volume = 0.6
+	var segment = 1
+	/// Whether the barber pole and spinner are animating.
+	var busy = true
+}

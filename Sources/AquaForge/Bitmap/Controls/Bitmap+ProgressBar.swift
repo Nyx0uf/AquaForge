@@ -1,0 +1,48 @@
+import SwiftUI
+
+extension Bitmap {
+	/// Progress bar. `value == nil` shows the animated barber pole.
+	public struct ProgressBar: View {
+		var value: Double?
+
+		public init(value: Double?) {
+			self.value = value
+		}
+
+		public var body: some View {
+			ZStack(alignment: .leading) {
+				ThreeSlice("prog_track", height: 18)
+				GeometryReader { geo in
+					if let value {
+						Bitmap.image("prog_fill")
+							.resizable(resizingMode: .tile)
+							.interpolation(.none)
+							.frame(width: geo.size.width * min(max(value, 0), 1))
+					} else {
+						// 40 frames a second moves the 1x stripes exactly one pixel per frame.
+						TimelineView(.animation(minimumInterval: 1.0 / 40)) { ctx in
+							let t = ctx.date.timeIntervalSinceReferenceDate
+							let shift = CGFloat((t * 40).truncatingRemainder(dividingBy: 34))
+							Bitmap.image("prog_barber")
+								.resizable(resizingMode: .tile)
+								.interpolation(.none)
+								.frame(width: geo.size.width + 34)
+								.offset(x: shift - 34)
+						}
+						.frame(width: geo.size.width, alignment: .leading)
+						.clipped()
+					}
+				}
+				.padding(.horizontal, 1)
+			}
+			.frame(height: 18)
+			.accessibilityRepresentation {
+				if let value {
+					ProgressView(value: min(max(value, 0), 1))
+				} else {
+					ProgressView()
+				}
+			}
+		}
+	}
+}

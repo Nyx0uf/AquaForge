@@ -1,0 +1,31 @@
+import SwiftUI
+
+extension Vector {
+	/// Vector counterpart of `Bitmap.SearchField`, with the same API: a rounded search field with a clear button.
+	public struct SearchField: View {
+		@Binding var text: String
+
+		public init(text: Binding<String>) {
+			self._text = text
+		}
+
+		public var body: some View {
+			HStack(spacing: 2) {
+				SearchGlass()
+				TextField("Search", text: $text)
+					.textFieldStyle(.plain)
+					.font(.system(size: 12))
+				if !text.isEmpty {
+					Button { text = "" } label: { SearchCancel() }
+						.buttonStyle(.plain)
+						.accessibilityLabel("Clear")
+				}
+			}
+			.padding(.leading, 4)
+			.padding(.trailing, 5)
+			.offset(y: -1)
+			.frame(height: 22)
+			.background { SearchFieldBezel() }
+		}
+	}
+}

@@ -1,8 +1,8 @@
 # SwiftLint configuration shared by Kiroshi, Esper, MaCave, Altly and Torukia: only `included` differs.
 included:
-  - AquaPlayground
-  - Packages/AquaKit/Sources
-  - Packages/AquaKit/Package.swift
+  - Package.swift
+  - Sources
+  - Demo/AquaPlayground
 
 disabled_rules:
   # Size and naming allowances.

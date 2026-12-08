@@ -1,0 +1,45 @@
+# Changelog
+
+## 2026.1
+
+First release of AquaForge: Snow Leopard (10.6) Aqua controls for SwiftUI.
+
+### Requirements
+
+- macOS 26 or later, Apple silicon.
+- Swift 6.4 tools, Swift 6 language mode.
+
+### Controls
+
+Every control comes in two families with the same API, so a call site switches by changing its prefix:
+
+- `Bitmap.*` draws the original 1x Snow Leopard artwork, pixel for pixel.
+- `Vector.*` redraws each control with `Canvas`, sharp at any scale, and matched to the bitmaps on screen.
+
+| Control | Bitmap | Vector |
+| --- | :---: | :---: |
+| Traffic lights (with the unsaved-changes dot) | ✓ | ✓ |
+| Push button (pulsing default button) | ✓ | ✓ |
+| Checkbox (on, off and mixed) | ✓ | ✓ |
+| Radio button and radio group | ✓ | ✓ |
+| Slider | ✓ | ✓ |
+| Progress bar and barber pole | ✓ | ✓ |
+| Spinner | ✓ | ✓ |
+| Segmented control | ✓ | ✓ |
+| Search field with clear button | ✓ | ✓ |
+| Resize grip | ✓ | ✓ |
+
+### Window chrome
+
+- `WindowAccessor` hides the system traffic lights so the Aqua ones can replace them.
+- `AquaTitlebarBackground` draws the Snow Leopard unified titlebar and toolbar.
+
+### Demo app
+
+`Demo/AquaPlayground.xcodeproj` shows every control in four tabs: 10.6 Originals, Vectorized, Side by Side,
+and Retina Zoom (each redrawn control at 1x and magnified 4x). Its own window chrome uses the vector controls.
+The demo is not part of the package.
+
+### Notes
+
+- The bitmap family ships Apple's original artwork. Check its licensing before distributing an app that uses it.

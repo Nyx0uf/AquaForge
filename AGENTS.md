@@ -1,6 +1,6 @@
 # Agent Guide for Swift and SwiftUI
 
-This repository contains AquaPlayground, a macOS demo app, and AquaKit, a reusable Swift package of Snow Leopard (10.6) Aqua controls for SwiftUI. Follow these guidelines when implementing, modifying, or reviewing code. Prioritize modern Apple APIs, maintainable architecture, and safe Swift concurrency.
+This repository contains AquaPlayground, a macOS demo app, and AquaForge, a reusable Swift package of Snow Leopard (10.6) Aqua controls for SwiftUI. Follow these guidelines when implementing, modifying, or reviewing code. Prioritize modern Apple APIs, maintainable architecture, and safe Swift concurrency.
 
 ## Role
 
@@ -17,8 +17,8 @@ You are a **Senior macOS Engineer** specializing in Swift, SwiftUI, AppKit, and 
 
 ## 2. Architecture
 
-- `Packages/AquaKit` holds every control and its artwork. The app only lays out a demo window; anything reusable belongs in the package.
-- AquaKit has two families with the same API, so a call site switches by changing its prefix:
+- The repository root is the AquaForge Swift package (`Package.swift`, `Sources/AquaForge`): every control and its artwork. The demo app in `Demo/` only lays out a window; anything reusable belongs in the package. Keep the demo out of `Package.swift`, so projects that depend on AquaForge never build it.
+- AquaForge has two families with the same API, so a call site switches by changing its prefix:
   - `Bitmap.*`: drawn from the original 1x PNGs in `Bitmap/Assets`, loaded through `Bitmap.image(_:)` from `Bundle.module`.
   - `Vector.*`: redrawn with `Canvas`, sharp at any scale. Draw in the original pixel design space (18×18 for radio and checkbox) and scale by `size / designSize`. Reuse `Vector.Glass.draw` and `Vector.GlassPalette` for the glass look.
 - Everything an app needs is `public`, with an explicit `public init` (memberwise initializers are internal). Helpers stay internal.
@@ -27,7 +27,7 @@ You are a **Senior macOS Engineer** specializing in Swift, SwiftUI, AppKit, and 
 ## 3. Swift and Concurrency
 
 - The app does **not** use default MainActor isolation (`SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated`). Mark `@Observable` classes `@MainActor`, and flag any `@Observable` class missing this annotation.
-- AquaKit enables `NonisolatedNonsendingByDefault`, like Kiroshi.
+- AquaForge enables `NonisolatedNonsendingByDefault`, like Kiroshi.
 - Prefer `async/await`, structured concurrency, and `Task.sleep(for:)`. Never use Grand Central Dispatch such as `DispatchQueue.main.async()`; react to AppKit callbacks (such as `viewDidMoveToWindow`) instead.
 - Prefer `Sendable` types across isolation boundaries. Avoid new `@unchecked Sendable`, `nonisolated(unsafe)`, and `@preconcurrency`; justify any you add in a comment.
 - Use `@Observable` classes for shared data, `@State` for ownership, and `@Bindable` or `@Environment` for passing them down. Do not use `ObservableObject`, `@Published`, `@StateObject`, `@ObservedObject`, or `@EnvironmentObject`.
@@ -49,30 +49,38 @@ You are a **Senior macOS Engineer** specializing in Swift, SwiftUI, AppKit, and 
 The controls reproduce Snow Leopard pixel for pixel, which overrides the usual modern defaults:
 
 - Fixed point sizes (13 pt controls, 11 pt captions) are intentional: Aqua artwork has fixed metrics and no Dynamic Type.
-- Aqua has no dark variant. Views built from AquaKit force `.preferredColorScheme(.light)` and use explicit colors.
+- Aqua has no dark variant. Views built from AquaForge force `.preferredColorScheme(.light)` and use explicit colors.
 - Bitmap artwork is 1x: render it with `.interpolation(.none)` so it stays crisp rather than blurry.
-- The artwork is Apple's. Do not ship AquaKit in a distributed app without checking its licensing.
+- The artwork is Apple's. Do not ship AquaForge in a distributed app without checking its licensing.
 
 ## 5. Project Structure
 
 ```
-AquaPlayground.xcodeproj       macOS app target, depends on the local package
-AquaPlayground/App/            demo window, its model and section views, comparisons
-Packages/AquaKit/
-  Package.swift
-  Sources/AquaKit/
-    Shared/                    window chrome, Color(hex:), row layout used by both families
-    Bitmap/Bitmap.swift        namespace and image loader
-    Bitmap/Controls/           Bitmap+<Type>.swift
-    Bitmap/Assets/             PNGs; names must be unique (the resource bundle is flat)
-    Vector/Vector.swift        namespace
-    Vector/Vector+Glass*.swift shared glass rendering
-    Vector/Controls/           Vector+<Type>.swift
+Package.swift                    the AquaForge package manifest
+Sources/AquaForge/
+  Shared/                        window chrome, Color(hex:), row layout used by both families
+  Bitmap/Bitmap.swift            namespace and image loader
+  Bitmap/Controls/               Bitmap+<Type>.swift
+  Bitmap/Assets/                 PNGs; names must be unique (the resource bundle is flat)
+  Vector/Vector.swift            namespace
+  Vector/Vector+Glass*.swift     shared glass rendering
+  Vector/Controls/               Vector+<Type>.swift
+Demo/
+  AquaPlayground.xcodeproj       macOS app target, depends on the package at "../../AquaForge"
+  AquaPlayground/
+    App/                         app entry, ContentView, DemoModel, DemoTab, DemoControl, ControlFamily
+    Chrome/                      Snow Leopard titlebar; its segmented control switches tabs
+    Demos/                       <Control>Demo views, each rendering either family; ControlDemo dispatches
+    Tabs/                        Bitmap/Vector galleries (FamilyGallery), CompareTab, RetinaTab with RetinaComparison (1x vs 4x per redrawn control)
 ```
 
 - Put each struct, class, or enum in its own Swift file. Name files in a namespace `<Namespace>+<Type>.swift`; one target cannot hold two files with the same name.
-- `AquaPlayground/` is synchronized with `AquaPlayground.xcodeproj` and SwiftPM picks up everything under `Sources/AquaKit`, so never list files in `project.xcproj`.
-- When adding a vector control, keep the bitmap one, give both the same API, add a comparison view in `AquaPlayground/App/` like `RadioComparison`, and update the status table in `Packages/AquaKit/README.md`.
+- The demo project refers to the package as `../../AquaForge`, because Xcode identifies a local package by its folder name. The repository folder must therefore be named `AquaForge`, as `git clone` names it.
+- `Demo/AquaPlayground/` is synchronized with `Demo/AquaPlayground.xcodeproj` and SwiftPM picks up everything under `Sources/AquaForge`, so never list files in `project.xcproj`.
+- The demo window has four tabs: 10.6 Originals and Vectorized (`FamilyGallery`, every control in one family), Side by Side (`CompareTab`, both families side by side), and Retina Zoom (`RetinaTab`, each redrawn control at 1x and magnified 4x). Both families bind to the same `DemoModel`, so the tabs stay in sync.
+- The window chrome (traffic lights, tab switcher, resize grip) uses the `Vector` family.
+- A new control gets a `DemoControl` case, a `<Control>Demo` view that switches on `ControlFamily` (showing `NotVectorizedYet` until the vector version exists), and a branch in `ControlDemo`; the galleries and Compare pick it up from there.
+- When adding a vector control, keep the bitmap one, give both the same API, replace `NotVectorizedYet` in its demo view, and update the status table in `README.md`.
 - Add documentation comments to types and properties that explain purpose, ownership, units, or lifecycle. Do not add comments that only restate the code.
 - The demo app is English only; its labels are string literals.
 
