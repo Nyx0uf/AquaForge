@@ -26,7 +26,7 @@ extension Vector {
 			Canvas { ctx, canvasSize in
 				let s = canvasSize.height / 32
 				ctx.scaleBy(x: s, y: s)
-				Graphite.apply(to: &ctx, when: appearance == .graphite && isEnabled && (pressed || isDefault))
+				Graphite.apply(to: &ctx, when: appearance == .graphite && isEnabled && (pressed || isDefault), source: .pushButton, pressed: pressed)
 				let width = canvasSize.width / s
 				let rect = CGRect(
 					x: Self.glassRect.minX,

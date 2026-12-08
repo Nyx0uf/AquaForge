@@ -26,7 +26,3 @@ struct ContentView: View {
 		.preferredColorScheme(.light) // Aqua predates dark mode
 	}
 }
-
-#Preview {
-	ContentView()
-}

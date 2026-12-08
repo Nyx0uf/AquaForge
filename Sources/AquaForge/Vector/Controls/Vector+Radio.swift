@@ -18,18 +18,41 @@ extension Vector {
 		/// the artwork initializer overshoots this dark.
 		private static let dotColor = Color(hex: 0x14202D)
 
+		/// The glass for the current state and appearance.
+		private var palette: GlassPalette {
+			switch (isOn, pressed, appearance) {
+				case (false, false, _):
+					.clear
+
+				case (false, true, _):
+					.clearPressed
+
+				case (true, false, .blue):
+					.blue
+
+				case (true, true, .blue):
+					.bluePressed
+
+				case (true, false, .graphite):
+					.radioGraphite
+
+				case (true, true, .graphite):
+					.radioGraphitePressed
+			}
+		}
+
 		public var body: some View {
 			Canvas { ctx, canvasSize in
 				let s = canvasSize.width / 18
 				ctx.scaleBy(x: s, y: s)
-				Graphite.apply(to: &ctx, when: appearance == .graphite && isOn)
 				// Half a point taller than wide: the original's glass runs one row lower than its rim suggests.
 				let rect = CGRect(x: 2, y: 1, width: 14, height: 14.5)
 				Glass.draw(
 					Path(ellipseIn: rect.insetBy(dx: 0.5, dy: 0.5)),
 					in: rect,
-					palette: isOn ? .blue : .clear,
-					pressed: pressed,
+					palette: palette,
+					// Each state has its own fitted palette, pressed ones included.
+					pressed: false,
 					shadow: .radio,
 					rimWidth: 1,
 					context: &ctx

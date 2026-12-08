@@ -12,17 +12,34 @@ extension Vector {
 			self.size = size
 		}
 
+		/// The glass for the current state and appearance.
+		private var palette: GlassPalette {
+			switch (appearance, pressed) {
+				case (.blue, false):
+					.sliderKnob
+
+				case (.blue, true):
+					.sliderKnobPressed
+
+				case (.graphite, false):
+					.sliderKnobGraphite
+
+				case (.graphite, true):
+					.sliderKnobGraphitePressed
+			}
+		}
+
 		public var body: some View {
 			Canvas { ctx, canvasSize in
 				let s = canvasSize.width / 21
 				ctx.scaleBy(x: s, y: s)
-				Graphite.apply(to: &ctx, when: appearance == .graphite)
 				let rect = CGRect(x: 3, y: 2, width: 15, height: 15)
 				Glass.draw(
 					Path(ellipseIn: rect.insetBy(dx: 0.5, dy: 0.5)),
 					in: rect,
-					palette: .sliderKnob,
-					pressed: pressed,
+					palette: palette,
+					// Each state has its own fitted palette, pressed ones included.
+					pressed: false,
 					shadow: .knob,
 					rimWidth: 1,
 					context: &ctx

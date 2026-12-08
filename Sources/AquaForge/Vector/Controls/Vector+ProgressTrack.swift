@@ -26,7 +26,7 @@ extension Vector {
 				let width = max(canvasSize.width / s, 2)
 				Self.drawTrack(width: width, context: &ctx)
 				// Only the fill and the barber pole are coloured; the track stays neutral.
-				Graphite.apply(to: &ctx, when: appearance == .graphite)
+				Graphite.apply(to: &ctx, when: appearance == .graphite, source: value == nil ? .barber : .progress)
 				let inner = CGRect(x: 1, y: 1, width: width - 2, height: 16)
 				if let value {
 					let filled = CGRect(x: inner.minX, y: inner.minY, width: inner.width * min(max(value, 0), 1), height: inner.height)

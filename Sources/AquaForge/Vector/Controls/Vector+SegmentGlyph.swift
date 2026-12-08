@@ -25,7 +25,7 @@ extension Vector {
 			Canvas { ctx, canvasSize in
 				let s = canvasSize.height / 24
 				ctx.scaleBy(x: s, y: s)
-				Graphite.apply(to: &ctx, when: appearance == .graphite && selected)
+				Graphite.apply(to: &ctx, when: appearance == .graphite && selected, source: .segment, pressed: pressed)
 				let palette: SegmentPalette = switch (selected, pressed) {
 					case (true, true):
 						.bluePressed
