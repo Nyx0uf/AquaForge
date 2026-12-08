@@ -14,13 +14,13 @@ extension Bitmap {
 				ThreeSlice("search_bezel", height: 22)
 				HStack(spacing: 2) {
 					Bitmap.image("search_glass").interpolation(.none)
-					TextField("Search", text: $text)
+					TextField(text: $text) { Text("Search", bundle: .module) }
 						.textFieldStyle(.plain)
 						.font(.system(size: 12))
 					if !text.isEmpty {
 						Button { text = "" } label: { Bitmap.image("search_cancel").interpolation(.none) }
 							.buttonStyle(.plain)
-							.accessibilityLabel("Clear")
+							.accessibilityLabel(Text("Clear", bundle: .module))
 					}
 				}
 				.padding(.leading, 4)

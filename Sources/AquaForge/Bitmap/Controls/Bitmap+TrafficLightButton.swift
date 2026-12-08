@@ -6,7 +6,7 @@ extension Bitmap {
 		/// Asset name part: `close`, `min` or `zoom`.
 		let kind: String
 		/// What VoiceOver calls the button.
-		let title: String
+		let title: Text
 		let hovering: Bool
 		let dirty: Bool
 		let action: () -> Void
@@ -21,7 +21,7 @@ extension Bitmap {
 					dirty: dirty
 				))
 				.accessibilityLabel(title)
-				.accessibilityValue(dirty ? "unsaved changes" : "")
+				.accessibilityValue(dirty ? Text("unsaved changes", bundle: .module) : Text(verbatim: ""))
 		}
 	}
 }

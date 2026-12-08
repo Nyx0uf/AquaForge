@@ -12,13 +12,13 @@ extension Vector {
 		public var body: some View {
 			HStack(spacing: 2) {
 				SearchGlass()
-				TextField("Search", text: $text)
+				TextField(text: $text) { Text("Search", bundle: .module) }
 					.textFieldStyle(.plain)
 					.font(.system(size: 12))
 				if !text.isEmpty {
 					Button { text = "" } label: { SearchCancel() }
 						.buttonStyle(.plain)
-						.accessibilityLabel("Clear")
+						.accessibilityLabel(Text("Clear", bundle: .module))
 				}
 			}
 			.padding(.leading, 4)

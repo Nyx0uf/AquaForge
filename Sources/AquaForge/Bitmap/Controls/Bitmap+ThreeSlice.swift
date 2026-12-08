@@ -1,5 +1,4 @@
 import SwiftUI
-import AppKit
 
 extension Bitmap {
 	/// Classic 3-slice horizontal stretchable image: fixed left cap, stretched middle, fixed right cap.

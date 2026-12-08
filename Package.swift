@@ -4,6 +4,7 @@ import PackageDescription
 /// Reusable Snow Leopard Aqua controls for SwiftUI, independent of the AquaPlayground demo app.
 let package = Package(
 	name: "AquaForge",
+	defaultLocalization: "en",
 	platforms: [.macOS(.v26)],
 	products: [
 		.library(name: "AquaForge", targets: ["AquaForge"])
@@ -11,7 +12,7 @@ let package = Package(
 	targets: [
 		.target(
 			name: "AquaForge",
-			resources: [.process("Bitmap/Assets")],
+			resources: [.process("Bitmap/Assets"), .process("Resources")],
 			swiftSettings: [.enableUpcomingFeature("NonisolatedNonsendingByDefault")]
 		)
 	],

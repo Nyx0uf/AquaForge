@@ -5,7 +5,7 @@ extension Vector {
 	struct TrafficLightButton: View {
 		let kind: TrafficLightKind
 		/// What VoiceOver calls the button.
-		let title: String
+		let title: Text
 		let hovering: Bool
 		let dirty: Bool
 		let action: () -> Void
@@ -20,7 +20,7 @@ extension Vector {
 					dirty: dirty
 				))
 				.accessibilityLabel(title)
-				.accessibilityValue(dirty ? "unsaved changes" : "")
+				.accessibilityValue(dirty ? Text("unsaved changes", bundle: .module) : Text(verbatim: ""))
 		}
 	}
 }

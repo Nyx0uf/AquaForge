@@ -1,0 +1,33 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Clear" : {
+      "comment" : "VoiceOver label of the search field's clear button."
+    },
+    "Close" : {
+      "comment" : "VoiceOver label of the red window button."
+    },
+    "Minimize" : {
+      "comment" : "VoiceOver label of the yellow window button."
+    },
+    "mixed" : {
+      "comment" : "VoiceOver value of a checkbox in the mixed state."
+    },
+    "off" : {
+      "comment" : "VoiceOver value of an unchecked checkbox."
+    },
+    "on" : {
+      "comment" : "VoiceOver value of a checked checkbox."
+    },
+    "Search" : {
+      "comment" : "Placeholder of the search field."
+    },
+    "unsaved changes" : {
+      "comment" : "VoiceOver value of the close button when the document has unsaved changes."
+    },
+    "Zoom" : {
+      "comment" : "VoiceOver label of the green window button."
+    }
+  },
+  "version" : "1.0"
+}

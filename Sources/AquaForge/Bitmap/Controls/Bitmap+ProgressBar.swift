@@ -4,6 +4,7 @@ extension Bitmap {
 	/// Progress bar. `value == nil` shows the animated barber pole.
 	public struct ProgressBar: View {
 		var value: Double?
+		@Environment(\.accessibilityReduceMotion) private var reduceMotion
 
 		public init(value: Double?) {
 			self.value = value
@@ -19,8 +20,9 @@ extension Bitmap {
 							.interpolation(.none)
 							.frame(width: geo.size.width * min(max(value, 0), 1))
 					} else {
-						// 40 frames a second moves the 1x stripes exactly one pixel per frame.
-						TimelineView(.animation(minimumInterval: 1.0 / 40)) { ctx in
+						// 40 frames a second moves the 1x stripes exactly one pixel per frame. With Reduce Motion the
+						// stripes stay still: they alone mark the bar as indeterminate.
+						TimelineView(.animation(minimumInterval: 1.0 / 40, paused: reduceMotion)) { ctx in
 							let t = ctx.date.timeIntervalSinceReferenceDate
 							let shift = CGFloat((t * 40).truncatingRemainder(dividingBy: 34))
 							Bitmap.image("prog_barber")

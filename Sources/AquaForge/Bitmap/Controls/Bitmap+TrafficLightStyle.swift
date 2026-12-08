@@ -1,5 +1,4 @@
 import SwiftUI
-import AppKit
 
 extension Bitmap {
 	struct TrafficLightStyle: ButtonStyle {

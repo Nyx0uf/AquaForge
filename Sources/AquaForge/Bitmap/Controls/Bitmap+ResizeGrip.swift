@@ -1,5 +1,4 @@
 import SwiftUI
-import AppKit
 
 extension Bitmap {
 	/// Window resize grip for the bottom-right corner.
