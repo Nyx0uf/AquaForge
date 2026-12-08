@@ -1,7 +1,8 @@
 import AquaKit
 import SwiftUI
 
-/// Demo window: Snow Leopard chrome around three tabs, one per control family plus a side-by-side comparison.
+/// Demo window: Snow Leopard chrome around four tabs: one per control family, a side-by-side comparison,
+/// and a magnified Retina comparison.
 struct ContentView: View {
 	/// The hosting window, driven by the Aqua traffic lights.
 	@State private var window: NSWindow?

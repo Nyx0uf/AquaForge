@@ -3,6 +3,7 @@ enum DemoTab: Int, CaseIterable {
 	case bitmap
 	case vector
 	case compare
+	case retina
 
 	/// Label shown in the toolbar's segmented control.
 	var title: String {
@@ -15,6 +16,9 @@ enum DemoTab: Int, CaseIterable {
 
 			case .compare:
 				"Compare"
+
+			case .retina:
+				"Retina"
 		}
 	}
 }

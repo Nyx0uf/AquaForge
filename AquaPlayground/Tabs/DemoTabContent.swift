@@ -14,6 +14,9 @@ struct DemoTabContent: View {
 
 			case .compare:
 				CompareTab(model: model)
+
+			case .retina:
+				RetinaTab()
 		}
 	}
 }
