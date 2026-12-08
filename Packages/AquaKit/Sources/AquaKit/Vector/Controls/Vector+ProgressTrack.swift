@@ -45,22 +45,22 @@ extension Vector {
 			let body = CGRect(x: 0, y: 0, width: width, height: 17)
 			ctx.fill(Path(body), with: .linearGradient(
 				Gradient(stops: [
-					.init(color: Color(hex: 0xB0B0B0), location: 0.5 / 17),
-					.init(color: Color(hex: 0xF5F5F5), location: 1.5 / 17),
-					.init(color: Color(hex: 0xFEFEFE), location: 2.5 / 17),
+					.init(color: Color(artworkHex: 0xB0B0B0), location: 0.5 / 17),
+					.init(color: Color(artworkHex: 0xF5F5F5), location: 1.5 / 17),
+					.init(color: Color(artworkHex: 0xFEFEFE), location: 2.5 / 17),
 					.init(color: .white, location: 3.5 / 17),
 					.init(color: .white, location: 15.5 / 17),
-					.init(color: Color(hex: 0xDBDBDB), location: 16.5 / 17)
+					.init(color: Color(artworkHex: 0xDBDBDB), location: 16.5 / 17)
 				]),
 				startPoint: CGPoint(x: 0, y: 0),
 				endPoint: CGPoint(x: 0, y: 17)
 			))
 			let ends = Gradient(stops: [
-				.init(color: Color(hex: 0xA5A5A5), location: 0.5 / 17),
-				.init(color: Color(hex: 0xC8C8C8), location: 1.5 / 17),
-				.init(color: Color(hex: 0xD8D8D8), location: 3 / 17),
-				.init(color: Color(hex: 0xD8D8D8), location: 15.5 / 17),
-				.init(color: Color(hex: 0xCCCCCC), location: 16.5 / 17)
+				.init(color: Color(artworkHex: 0xA5A5A5), location: 0.5 / 17),
+				.init(color: Color(artworkHex: 0xC8C8C8), location: 1.5 / 17),
+				.init(color: Color(artworkHex: 0xD8D8D8), location: 3 / 17),
+				.init(color: Color(artworkHex: 0xD8D8D8), location: 15.5 / 17),
+				.init(color: Color(artworkHex: 0xCCCCCC), location: 16.5 / 17)
 			])
 			for x in [0, width - 1] {
 				ctx.fill(Path(CGRect(x: x, y: 0, width: 1, height: 17)), with: .linearGradient(
@@ -69,7 +69,7 @@ extension Vector {
 					endPoint: CGPoint(x: 0, y: 17)
 				))
 			}
-			ctx.fill(Path(CGRect(x: 0, y: 17, width: width, height: 1)), with: .color(Color(hex: 0x939393, opacity: 0.5)))
+			ctx.fill(Path(CGRect(x: 0, y: 17, width: width, height: 1)), with: .color(Color(artworkHex: 0x939393, opacity: 0.5)))
 		}
 
 		/// Blue stripes with light diagonal bands leaning right as they go down, about one point per row.
@@ -82,22 +82,21 @@ extension Vector {
 			))
 			ctx.drawLayer { layer in
 				layer.clip(to: Path(rect))
-				// Soft-edged band mask: one parallelogram per period, blurred to the original's 2-point ramps.
+				// Band mask, drawn upright in a sheared space so each band leans one point right per row.
+				// Each band has the original's 5.6-point ramps either side of a 12-point plateau.
 				layer.clipToLayer { mask in
-					mask.addFilter(.blur(radius: 0.7))
-					let lean: CGFloat = rect.height
-					let bandWidth: CGFloat = 15
-					var x = rect.minX + 6 + phase.truncatingRemainder(dividingBy: barberPeriod) - 2 * barberPeriod
-					var bands = Path()
-					while x < rect.maxX + barberPeriod {
-						bands.move(to: CGPoint(x: x, y: rect.minY))
-						bands.addLine(to: CGPoint(x: x + bandWidth, y: rect.minY))
-						bands.addLine(to: CGPoint(x: x + bandWidth + lean, y: rect.maxY))
-						bands.addLine(to: CGPoint(x: x + lean, y: rect.maxY))
-						bands.closeSubpath()
-						x += barberPeriod
+					let referenceRow: CGFloat = 3.5
+					mask.concatenate(CGAffineTransform(a: 1, b: 0, c: 1, d: 1, tx: -referenceRow, ty: 0))
+					var u = rect.minX + 5 + phase.truncatingRemainder(dividingBy: barberPeriod) - 2 * barberPeriod
+					while u < rect.maxX + referenceRow {
+						let band = CGRect(x: u, y: rect.minY, width: barberBandWidth, height: rect.height)
+						mask.fill(Path(band), with: .linearGradient(
+							barberBandProfile,
+							startPoint: CGPoint(x: band.minX, y: 0),
+							endPoint: CGPoint(x: band.maxX, y: 0)
+						))
+						u += barberPeriod
 					}
-					mask.fill(bands, with: .color(.black))
 				}
 				layer.fill(Path(rect), with: .linearGradient(
 					barberLightGradient,
@@ -107,29 +106,40 @@ extension Vector {
 			}
 		}
 
+		/// Width of one light band, ramps included, in design points.
+		nonisolated static let barberBandWidth: CGFloat = 23.6
+
+		/// Opacity across one light band, sampled from prog_barber: an S-shaped ramp, a plateau, and the mirrored ramp.
+		static let barberBandProfile: Gradient = {
+			let ramp: [(CGFloat, Double)] = [(0, 0), (0.5, 0.05), (1.5, 0.22), (2.5, 0.45), (3.5, 0.69), (4.5, 0.88), (5.6, 1)]
+			let leading = ramp.map { Gradient.Stop(color: .black.opacity($0.1), location: $0.0 / barberBandWidth) }
+			let trailing = ramp.reversed().map { Gradient.Stop(color: .black.opacity($0.1), location: 1 - $0.0 / barberBandWidth) }
+			return Gradient(stops: leading + trailing)
+		}()
+
 		/// Gradients built once from the sampled rows below, since the barber pole redraws every frame.
 		static let fillGradient = Gradient(stops: rows(fill))
 		static let barberDarkGradient = Gradient(stops: rows(barberDark))
 		static let barberLightGradient = Gradient(stops: rows(barberLight))
 
-		/// Blue fill down its 16 rows, from prog_fill.
+		/// Blue fill down its 16 rows: each row of prog_fill averaged across the tile, which varies slightly.
 		static let fill: [UInt32] = [
-			0x001270,
-			0x6684BA,
-			0xB0D4F3,
-			0xA2C9ED,
-			0x8EBCE8,
-			0x7DB1E6,
-			0x70AAE3,
-			0x4693DC,
-			0x519BE2,
-			0x61A7EB,
-			0x70B4F7,
-			0x7FC4FD,
-			0x8AD2FD,
-			0x91D9FD,
-			0x8AD0FD,
-			0x80C4FD
+			0x00116E,
+			0x6180B8,
+			0xA6CDF0,
+			0x98C3EA,
+			0x86B6E5,
+			0x76ACE3,
+			0x6AA5E1,
+			0x408ED9,
+			0x4A95DF,
+			0x59A1E7,
+			0x67AEF3,
+			0x75BDFA,
+			0x7FCAFA,
+			0x85D1FA,
+			0x7FC8FA,
+			0x76BCFA
 		]
 
 		/// Blue stripe of the barber pole, from prog_barber.
@@ -177,6 +187,6 @@ extension Vector {
 /// One gradient stop per sampled pixel row, at each row's centre.
 private func rows(_ colors: [UInt32]) -> [Gradient.Stop] {
 	colors.enumerated().map { index, hex in
-		.init(color: Color(hex: hex), location: (CGFloat(index) + 0.5) / CGFloat(colors.count))
+		.init(color: Color(artworkHex: hex), location: (CGFloat(index) + 0.5) / CGFloat(colors.count))
 	}
 }
