@@ -54,7 +54,8 @@ Custom Aqua window chrome: `WindowAccessor` (hides the system traffic lights),
 | Checkbox | ✓ | ✓ |
 | Radio button | ✓ | ✓ |
 | Slider | ✓ | ✓ |
-| Progress bar / barber pole / spinner | ✓ | |
+| Progress bar / barber pole | ✓ | ✓ |
+| Spinner | ✓ | |
 | Segmented control | ✓ | ✓ |
 | Search field | ✓ | ✓ |
 

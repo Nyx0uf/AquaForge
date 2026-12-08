@@ -9,6 +9,7 @@ import SwiftUI
 /// - segments: first, then second selected
 /// - search field: empty, then with its clear button
 /// - traffic lights: at rest, then on rollover
+/// - progress bar: half filled, then the barber pole
 ///
 /// Wide controls are stacked rather than side by side.
 struct RetinaComparison: View {
@@ -63,6 +64,12 @@ struct RetinaComparison: View {
 				}
 				RetinaComparisonColumn(title: "Vector traffic lights") { hovering, scale in
 					VectorTrafficLightGlyphs(hovering: hovering, scale: scale)
+				}
+				RetinaComparisonColumn(title: "Bitmap progress bar") { barber, scale in
+					PixelatedProgressBar(barber: barber, scale: scale)
+				}
+				RetinaComparisonColumn(title: "Vector progress bar") { barber, scale in
+					VectorProgressBarArt(barber: barber, scale: scale)
 				}
 			}
 		}
