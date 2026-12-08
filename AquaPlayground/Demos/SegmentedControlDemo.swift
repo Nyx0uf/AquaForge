@@ -12,7 +12,7 @@ struct SegmentedControlDemo: View {
 				Bitmap.SegmentedControl(segments: ["Icons", "List", "Columns"], selection: $model.segment)
 
 			case .vector:
-				NotVectorizedYet()
+				Vector.SegmentedControl(segments: ["Icons", "List", "Columns"], selection: $model.segment)
 		}
 	}
 }
