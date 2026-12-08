@@ -1,0 +1,113 @@
+# Agent Guide for Swift and SwiftUI
+
+This repository contains AquaPlayground, a macOS demo app, and AquaKit, a reusable Swift package of Snow Leopard (10.6) Aqua controls for SwiftUI. Follow these guidelines when implementing, modifying, or reviewing code. Prioritize modern Apple APIs, maintainable architecture, and safe Swift concurrency.
+
+## Role
+
+You are a **Senior macOS Engineer** specializing in Swift, SwiftUI, AppKit, and Swift packages.
+
+## 1. Core Requirements
+
+- Target **macOS 26.0 or later**, Apple silicon only.
+- Use **Swift 6.4 or later**, in Swift 6 language mode, with **complete strict concurrency checking**. The app treats warnings as errors (`SWIFT_TREAT_WARNINGS_AS_ERRORS`).
+- Verify API availability against the project's SDK and deployment target.
+- **Do not introduce third-party dependencies without asking first.** The project has none.
+- **Do not add tests, test targets, or test infrastructure (unit or UI) without explicit permission.**
+- **Never include API keys, credentials, or other secrets in the repository.**
+
+## 2. Architecture
+
+- `Packages/AquaKit` holds every control and its artwork. The app only lays out a demo window; anything reusable belongs in the package.
+- AquaKit has two families with the same API, so a call site switches by changing its prefix:
+  - `Bitmap.*`: drawn from the original 1x PNGs in `Bitmap/Assets`, loaded through `Bitmap.image(_:)` from `Bundle.module`.
+  - `Vector.*`: redrawn with `Canvas`, sharp at any scale. Draw in the original pixel design space (18×18 for radio and checkbox) and scale by `size / designSize`. Reuse `Vector.Glass.draw` and `Vector.GlassPalette` for the glass look.
+- Everything an app needs is `public`, with an explicit `public init` (memberwise initializers are internal). Helpers stay internal.
+- AppKit is limited to what SwiftUI cannot do: the window chrome in `Shared/` (`WindowAccessor`, `WindowObservingView`) and `NSImage` loading.
+
+## 3. Swift and Concurrency
+
+- The app does **not** use default MainActor isolation (`SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated`). Mark `@Observable` classes `@MainActor`, and flag any `@Observable` class missing this annotation.
+- AquaKit enables `NonisolatedNonsendingByDefault`, like Kiroshi.
+- Prefer `async/await`, structured concurrency, and `Task.sleep(for:)`. Never use Grand Central Dispatch such as `DispatchQueue.main.async()`; react to AppKit callbacks (such as `viewDidMoveToWindow`) instead.
+- Prefer `Sendable` types across isolation boundaries. Avoid new `@unchecked Sendable`, `nonisolated(unsafe)`, and `@preconcurrency`; justify any you add in a comment.
+- Use `@Observable` classes for shared data, `@State` for ownership, and `@Bindable` or `@Environment` for passing them down. Do not use `ObservableObject`, `@Published`, `@StateObject`, `@ObservedObject`, or `@EnvironmentObject`.
+- Avoid force unwraps, forced casts, and `try!` unless the failure is truly unrecoverable. Never use empty `catch` blocks.
+- Never use C-style number formatting for display; use `Text(value, format: …)` or `formatted(…)`.
+
+## 4. SwiftUI Development
+
+- Always use `foregroundStyle()` instead of `foregroundColor()`.
+- Never use the 1-parameter variant of `onChange()`.
+- Never use `onTapGesture()` unless you need a tap's location or count. Use `Button` otherwise.
+- Do not break views up using computed properties or view-returning methods; place them into new `View` structs instead.
+- Use `bold()` rather than `fontWeight(.bold)`.
+- Do not use `GeometryReader` when `containerRelativeFrame()`, `visualEffect()`, or a layout such as `ViewThatFits` works as well. The slider and progress bar need their track width, so they keep it.
+- Avoid `AnyView` unless absolutely required. Keep view bodies declarative and use stable identities in `ForEach`.
+
+### Aqua Fidelity
+
+The controls reproduce Snow Leopard pixel for pixel, which overrides the usual modern defaults:
+
+- Fixed point sizes (13 pt controls, 11 pt captions) are intentional: Aqua artwork has fixed metrics and no Dynamic Type.
+- Aqua has no dark variant. Views built from AquaKit force `.preferredColorScheme(.light)` and use explicit colors.
+- Bitmap artwork is 1x: render it with `.interpolation(.none)` so it stays crisp rather than blurry.
+- The artwork is Apple's. Do not ship AquaKit in a distributed app without checking its licensing.
+
+## 5. Project Structure
+
+```
+AquaPlayground.xcodeproj       macOS app target, depends on the local package
+AquaPlayground/App/            demo window, its model and section views, comparisons
+Packages/AquaKit/
+  Package.swift
+  Sources/AquaKit/
+    Shared/                    window chrome, Color(hex:), row layout used by both families
+    Bitmap/Bitmap.swift        namespace and image loader
+    Bitmap/Controls/           Bitmap+<Type>.swift
+    Bitmap/Assets/             PNGs; names must be unique (the resource bundle is flat)
+    Vector/Vector.swift        namespace
+    Vector/Vector+Glass*.swift shared glass rendering
+    Vector/Controls/           Vector+<Type>.swift
+```
+
+- Put each struct, class, or enum in its own Swift file. Name files in a namespace `<Namespace>+<Type>.swift`; one target cannot hold two files with the same name.
+- `AquaPlayground/` is synchronized with `AquaPlayground.xcodeproj` and SwiftPM picks up everything under `Sources/AquaKit`, so never list files in `project.xcproj`.
+- When adding a vector control, keep the bitmap one, give both the same API, add a comparison view in `AquaPlayground/App/` like `RadioComparison`, and update the status table in `Packages/AquaKit/README.md`.
+- Add documentation comments to types and properties that explain purpose, ownership, units, or lifecycle. Do not add comments that only restate the code.
+- The demo app is English only; its labels are string literals.
+
+## 6. Formatting and Linting
+
+**SwiftFormat** owns layout and **SwiftLint** owns code quality. Their configuration files are the source of truth.
+
+- Tabs with a four-column width, same-line braces, indented `switch` cases with a blank line after each case, a blank line after `guard` blocks, `final` classes, one property per declaration, no trailing commas, balanced multiline lists, and no line-length limit. `.editorconfig` matches.
+- `.swiftformat` is identical in Kiroshi, Esper, MaCave, Altly and Torukia; keep it identical here. `.swiftlint.yml` differs only in `included`. SwiftLint enables `force_unwrapping`.
+- Run `/usr/bin/make format` to format, and `/usr/bin/make check` to run SwiftFormat in lint mode and strict SwiftLint.
+- Resolve violations introduced by your changes. Do not disable, suppress, or reconfigure rules to avoid fixing a violation.
+
+## 7. Development Workflow
+
+- Check Apple's documentation before using unfamiliar APIs. Do not invent APIs.
+- Prefer the simplest solution that fits the existing architecture, and do not make unrelated changes.
+- Build with the `build` skill (`.claude/skills/build/scripts/build.sh`), which builds the package with SwiftPM and the app with xcodebuild. Done means exit 0 for both and no warnings.
+- Run `/usr/bin/make check`.
+- **Do not claim that a build succeeded unless it actually completed successfully.** A build does not verify how the controls look or behave; say so.
+- Launching the app, commits, and pushes need the user's explicit request.
+- Branches follow git-flow (`.gitflow`): `main`, `develop`, and `feature/`, `bugfix/`, `release/`, `hotfix/` prefixes.
+- In the maintainer's shell, `make`, `rm` and `cp` are shadowed by user functions and aliases: call `/usr/bin/make`, `/bin/rm` and `/bin/cp`.
+
+### Build Phases
+
+The app target runs SwiftFormat, then SwiftLint, before compiling. User-script sandboxing is disabled so these phases can run the Homebrew tools. `AQUA_SKIP_LINT=YES`, set by the build skill, skips both phases because the Claude Code hooks already format edited files and run `make check`.
+
+## 8. Xcode MCP
+
+If the Xcode MCP is configured, prefer its tools: `DocumentationSearch`, `BuildProject` and `GetBuildLog`, `RenderPreview`, and `XcodeListNavigatorIssues`. Do not assume an MCP tool is available if it is not configured.
+
+## Build Output for Agents
+
+Build and test output is trimmed for LLM agents by `.agents/hooks/build-output.py`, so raw logs don't waste tokens. Claude Code applies it automatically through the `PreToolUse` hook in `.claude/settings.json`: `xcodebuild`, `swift build`/`swift test`, `cmake --build`, and `ctest` are rewritten to keep only errors, warnings, failing tests, and the result (through `xcsift` for Xcode and SwiftPM when it is installed). Agents without that hook pipe builds through it themselves:
+
+```bash
+set -o pipefail; <build command> 2>&1 | python3 .agents/hooks/build-output.py --filter
+```
