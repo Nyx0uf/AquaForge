@@ -2,7 +2,8 @@ import AquaKit
 import SwiftUI
 
 /// Original 1x bitmaps next to their vector redraws, at 1x and magnified 4x, one row per redrawn control.
-/// Each column shows the control off then on (for the slider knob: normal then pressed).
+/// Each column shows the control off then on (for the slider knob: normal then pressed; for the push
+/// button: regular then default, 48 points wide and stacked because it is wide).
 struct RetinaComparison: View {
 	var body: some View {
 		VStack(alignment: .leading, spacing: 14) {
@@ -28,6 +29,15 @@ struct RetinaComparison: View {
 				}
 				RetinaComparisonColumn(title: "Vector slider knob") { pressed, scale in
 					Vector.SliderKnob(pressed: pressed, size: 21 * scale)
+				}
+			}
+			VStack(alignment: .leading, spacing: 14) {
+				RetinaComparisonColumn(title: "Bitmap push button") { isDefault, scale in
+					PixelatedPushButton(isDefault: isDefault, scale: scale)
+				}
+				RetinaComparisonColumn(title: "Vector push button") { isDefault, scale in
+					Vector.PushButtonGlyph(isDefault: isDefault)
+						.frame(width: 48 * scale, height: 32 * scale)
 				}
 			}
 		}

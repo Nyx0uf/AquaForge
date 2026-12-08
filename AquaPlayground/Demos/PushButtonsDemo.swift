@@ -18,7 +18,13 @@ struct PushButtonsDemo: View {
 				}
 
 			case .vector:
-				NotVectorizedYet()
+				HStack(spacing: 4) {
+					Button("Cancel") {}.buttonStyle(Vector.PushButtonStyle())
+					Button("Disabled") {}.buttonStyle(Vector.PushButtonStyle()).disabled(true)
+					Button("OK") { model.busy.toggle() }
+						.buttonStyle(Vector.PushButtonStyle(isDefault: true))
+						.keyboardShortcut(.defaultAction)
+				}
 		}
 	}
 }
