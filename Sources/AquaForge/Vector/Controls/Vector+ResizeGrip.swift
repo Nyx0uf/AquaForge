@@ -6,10 +6,15 @@ extension Vector {
 	/// The grooves are drawn as whole design pixels, so they stay as crisp as the original at any scale.
 	public struct ResizeGrip: View {
 		var size: CGFloat
+		/// Whether to draw the white square with its light top and left edge, or only the grooves.
+		var showsBackground: Bool
 
-		/// - Parameter size: side of the square, 15 points at 1x like the bitmap.
-		public init(size: CGFloat = 15) {
+		/// - Parameters:
+		///   - size: side of the square, 15 points at 1x like the bitmap.
+		///   - showsBackground: `false` draws only the grooves, so the grip sits on the window's own background.
+		public init(size: CGFloat = 15, showsBackground: Bool = true) {
 			self.size = size
+			self.showsBackground = showsBackground
 		}
 
 		/// Groove colours by position along the staircase, sampled from resize_grip: light, dark, lighter. The fourth
@@ -20,10 +25,12 @@ extension Vector {
 			Canvas { ctx, canvasSize in
 				let s = canvasSize.width / 15
 				ctx.scaleBy(x: s, y: s)
-				ctx.fill(Path(CGRect(x: 0, y: 0, width: 15, height: 15)), with: .color(.white))
-				let edge = GraphicsContext.Shading.color(Color(artworkHex: 0xE0E0E0))
-				ctx.fill(Path(CGRect(x: 0, y: 0, width: 15, height: 1)), with: edge)
-				ctx.fill(Path(CGRect(x: 0, y: 1, width: 1, height: 14)), with: edge)
+				if showsBackground {
+					ctx.fill(Path(CGRect(x: 0, y: 0, width: 15, height: 15)), with: .color(.white))
+					let edge = GraphicsContext.Shading.color(Color(artworkHex: 0xE0E0E0))
+					ctx.fill(Path(CGRect(x: 0, y: 0, width: 15, height: 1)), with: edge)
+					ctx.fill(Path(CGRect(x: 0, y: 1, width: 1, height: 14)), with: edge)
+				}
 
 				// The grooves are pixel staircases, drawn square by square as in the original: along x + y = 16, 20 and
 				// 24 a light pixel, then a dark one, then a lighter one, inside rows and columns 1…13.

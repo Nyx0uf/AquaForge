@@ -26,6 +26,8 @@ extension Vector {
 			.offset(y: -1)
 			.frame(height: 22)
 			.background { SearchFieldBezel() }
+			// The field is white Aqua artwork in any window: keep its text and placeholder dark.
+			.environment(\.colorScheme, .light)
 		}
 	}
 }

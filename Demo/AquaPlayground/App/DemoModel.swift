@@ -20,4 +20,6 @@ final class DemoModel {
 	var busy = true
 	/// Draws the vector controls, window chrome included, in Graphite instead of blue.
 	var graphite = false
+	/// Light, dark, or the system's appearance for the window around the controls.
+	var colorScheme = DemoColorScheme.system
 }

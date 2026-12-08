@@ -8,11 +8,18 @@
 - Titles of `Checkbox`, `RadioGroup` and `SegmentedControl` written as string literals are looked up in the
   app's string table, as with SwiftUI's `Text`; `String` values are shown as they are.
 - Graphite appearance: `.aquaAppearance(.graphite)`. `Bitmap` uses Snow Leopard's Graphite artwork (38 more PNGs);
-  `Vector` recolours its blue glass with a colour matrix fitted to that artwork.
+  `Vector` draws palettes fitted to that artwork, state by state.
 - The package's own strings (search placeholder, VoiceOver labels) come from its `Localizable.xcstrings`.
 - The code is available under the MIT License; Apple's artwork is not covered by it.
+- `Window(title:dirty:content:)`: an Aqua titlebar with the traffic lights and a centred title above the content.
+- `ResizeGrip(showsBackground: false)` draws only the grooves, for a window's own background. `Bitmap` uses
+  resize_grip_grooves.png, made from the original by making everything but the grooves transparent.
+- The demo has a System / Light / Dark appearance switch.
 
 ### Changed
+
+- The `Vector` controls match the original artwork more closely: palettes fitted per state, and per window button.
+- The demo window follows the system appearance; the controls and titlebar keep their light Aqua artwork.
 
 - With Reduce Motion, barber poles stay still and spinners step 3 times a second instead of 12.
 - The vector barber pole is throttled to 40 frames a second, like the bitmap one.

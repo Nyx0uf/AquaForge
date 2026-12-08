@@ -5,7 +5,8 @@ Snow Leopard (10.6) Aqua controls for SwiftUI on macOS 26+.
 Two families with the same API, so a call site can switch by changing the prefix:
 
 - **`Bitmap.*`**: drawn from the original 1x PNGs, extracted from the Mac OS X 10.6 Snow Leopard install media
-  (pixel-exact, soft on Retina).
+  (pixel-exact, soft on Retina). One is derived: resize_grip_grooves.png is resize_grip.png with everything but
+  the grooves made transparent.
 - **`Vector.*`**: redrawn with `Canvas`, sharp at any scale.
 
 ![The AquaPlayground demo showing every control from the 10.6 originals and the vectorized family side by side](docs/side-by-side.png)
@@ -42,7 +43,7 @@ struct Prefs: View {
             Bitmap.ProgressBar(value: nil)          // barber pole
             Button("OK") {}.buttonStyle(Bitmap.PushButtonStyle(isDefault: true))
         }
-        .preferredColorScheme(.light)               // Aqua has no dark variant
+        .preferredColorScheme(.light)               // optional: Aqua had no dark mode
     }
 }
 ```
@@ -52,16 +53,17 @@ As with SwiftUI's `Text`, titles written as string literals are looked up in you
 come from its `Localizable.xcstrings`.
 
 Graphite: `.aquaAppearance(.graphite)` switches both families to Snow Leopard's Graphite appearance. `Bitmap`
-draws the original Graphite artwork; `Vector` recolours its blue glass with a colour matrix fitted to that artwork.
+draws the original Graphite artwork; `Vector` draws palettes fitted to that artwork, state by state.
 
-Custom Aqua window chrome: `WindowAccessor` (hides the system traffic lights),
-`Vector.TrafficLights(window:dirty:)`, `AquaTitlebarBackground()`, `Vector.ResizeGrip()`
-(or their `Bitmap` versions).
+Custom Aqua window chrome: `Vector.Window(title:dirty:content:)` puts an Aqua titlebar with the traffic lights and a
+centred title above your content, and hides the system traffic lights. The pieces are public too: `WindowAccessor`,
+`Vector.TrafficLights(window:dirty:)`, `AquaTitlebarBackground()`, `Vector.ResizeGrip()` (or their `Bitmap` versions).
 
 ## Controls
 
 | Control | Bitmap | Vector |
 | --- | :---: | :---: |
+| Window (titlebar with traffic lights and title) | ✓ | ✓ |
 | Traffic lights | ✓ | ✓ |
 | Push button (pulsing default) | ✓ | ✓ |
 | Checkbox | ✓ | ✓ |

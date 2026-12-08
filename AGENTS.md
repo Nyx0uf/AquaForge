@@ -49,7 +49,7 @@ You are a **Senior macOS Engineer** specializing in Swift, SwiftUI, AppKit, and 
 The controls reproduce Snow Leopard pixel for pixel, which overrides the usual modern defaults:
 
 - Fixed point sizes (13 pt controls, 11 pt captions) are intentional: Aqua artwork has fixed metrics and no Dynamic Type.
-- Aqua has no dark variant. Views built from AquaForge force `.preferredColorScheme(.light)` and use explicit colors.
+- Aqua has no dark variant: controls keep their light artwork and use explicit colors in any appearance. Text drawn on artwork (push buttons, segments, the search field, the titlebar) stays dark; only text that sits on the window, such as checkbox and radio titles, turns white in a dark window. The demo window uses the system background and follows the system appearance, or the light or dark override in its toolbar; in light mode it must look exactly like Snow Leopard.
 - Bitmap artwork is 1x: render it with `.interpolation(.none)` so it stays crisp rather than blurry.
 - The artwork is Apple's. Do not ship AquaForge in a distributed app without checking its licensing.
 
@@ -69,7 +69,7 @@ Demo/
   AquaPlayground.xcodeproj       macOS app target, depends on the package at "../../AquaForge"
   AquaPlayground/
     App/                         app entry, ContentView, DemoModel, DemoTab, DemoControl, ControlFamily
-    Chrome/                      Snow Leopard titlebar; its segmented control switches tabs
+    Chrome/                      toolbar row inside the window: tab switcher and Graphite checkbox
     Demos/                       <Control>Demo views, each rendering either family; ControlDemo dispatches
     Tabs/                        Bitmap/Vector galleries (FamilyGallery), CompareTab, RetinaTab with RetinaComparison (1x vs 4x per redrawn control)
 ```
@@ -78,7 +78,7 @@ Demo/
 - The demo project refers to the package as `../../AquaForge`, because Xcode identifies a local package by its folder name. The repository folder must therefore be named `AquaForge`, as `git clone` names it.
 - `Demo/AquaPlayground/` is synchronized with `Demo/AquaPlayground.xcodeproj` and SwiftPM picks up everything under `Sources/AquaForge`, so never list files in `project.xcproj`.
 - The demo window has four tabs: 10.6 Originals and Vectorized (`FamilyGallery`, every control in one family), Side by Side (`CompareTab`, both families side by side), and Retina Zoom (`RetinaTab`, each redrawn control at 1x and magnified 4x). Both families bind to the same `DemoModel`, so the tabs stay in sync.
-- The window chrome (traffic lights, tab switcher, resize grip) uses the `Vector` family.
+- The demo window is a `Vector.Window` (titlebar with traffic lights and title) with a `Vector.ResizeGrip`; its toolbar row (tab switcher, Graphite checkbox) is ordinary content.
 - A new control gets a `DemoControl` case, a `<Control>Demo` view that switches on `ControlFamily` (showing `NotVectorizedYet` until the vector version exists), and a branch in `ControlDemo`; the galleries and Compare pick it up from there.
 - When adding a vector control, keep the bitmap one, give both the same API, replace `NotVectorizedYet` in its demo view, and update the status table in `README.md`.
 - Add documentation comments to types and properties that explain purpose, ownership, units, or lifecycle. Do not add comments that only restate the code.
