@@ -18,7 +18,9 @@ extension Vector {
 			// 1. Drop shadow beneath the glass.
 			ctx.drawLayer { layer in
 				layer.addFilter(.blur(radius: shadow.blur))
-				layer.translateBy(x: 0, y: shadow.offset)
+				layer.translateBy(x: rect.midX, y: shadow.offset)
+				layer.scaleBy(x: max(rect.width - 2 * shadow.inset, 0) / rect.width, y: 1)
+				layer.translateBy(x: -rect.midX, y: 0)
 				layer.fill(shape, with: .color(.black.opacity(shadow.opacity)))
 			}
 
@@ -68,7 +70,7 @@ extension Vector {
 			ctx.stroke(
 				shape,
 				with: .linearGradient(
-					Gradient(stops: [
+					Gradient(stops: p.rim ?? [
 						.init(color: p.borderTop, location: 0),
 						.init(color: p.borderTop.opacity(0.75), location: 0.55),
 						.init(color: p.borderBottom, location: 1)

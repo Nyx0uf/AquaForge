@@ -15,6 +15,8 @@ extension Vector {
 		public var edgeOpacity: Double
 		/// Opacity of the white specular highlight at its top.
 		public var highlightOpacity: Double
+		/// Rim colours from the top of the shape (0) to its bottom (1). Nil uses `borderTop` fading to `borderBottom`.
+		public var rim: [Gradient.Stop]?
 
 		public init(
 			fill: [Gradient.Stop],
@@ -25,7 +27,8 @@ extension Vector {
 			pressedShade: Double = 0.18,
 			edgeStart: CGFloat = 0.62,
 			edgeOpacity: Double = 0.85,
-			highlightOpacity: Double = 0.95
+			highlightOpacity: Double = 0.95,
+			rim: [Gradient.Stop]? = nil
 		) {
 			self.fill = fill
 			self.edge = edge
@@ -36,6 +39,7 @@ extension Vector {
 			self.edgeStart = edgeStart
 			self.edgeOpacity = edgeOpacity
 			self.highlightOpacity = highlightOpacity
+			self.rim = rim
 		}
 
 		/// Unselected / "clear" Aqua glass.
@@ -66,41 +70,74 @@ extension Vector {
 			borderBottom: Color(hex: 0x1C5496, opacity: 0.35)
 		)
 
-		/// Unchecked checkbox glass, sampled from cb_clear_active+off: near-white with a grey waist.
+		/// Unchecked checkbox glass, sampled from cb_clear_active+off: near-white with a grey waist,
+		/// a light inner row along the bottom, and a dark grey bottom rim.
+		/// Colours use the artwork initializers so they reach the screen at the PNG's values.
 		public static let checkboxClear = GlassPalette(
 			fill: [
-				.init(color: Color(white: 0.99), location: 0),
-				.init(color: Color(white: 0.95), location: 0.38),
-				.init(color: Color(white: 0.91), location: 0.44),
-				.init(color: Color(white: 0.91), location: 0.52),
-				.init(color: Color(white: 0.95), location: 0.62),
-				.init(color: Color(white: 0.99), location: 0.76),
-				.init(color: .white, location: 1)
+				.init(color: Color(artworkWhite: 0.99), location: 0),
+				.init(color: Color(artworkWhite: 0.98), location: 0.19),
+				.init(color: Color(artworkWhite: 0.95), location: 0.35),
+				.init(color: Color(artworkWhite: 0.91), location: 0.44),
+				.init(color: Color(artworkWhite: 0.92), location: 0.54),
+				.init(color: Color(artworkWhite: 0.97), location: 0.68),
+				.init(color: Color(artworkWhite: 1), location: 0.79),
+				.init(color: Color(artworkWhite: 1), location: 0.85),
+				.init(color: Color(artworkHex: 0xE5E5E5), location: 0.87)
 			],
-			edge: Color(white: 0.93),
-			glow: .white,
-			borderTop: Color(white: 0.48),
-			borderBottom: Color(white: 0.8),
-			pressedShade: 0.09
+			edge: Color(artworkWhite: 0.93),
+			glow: .clear,
+			borderTop: Color(artworkWhite: 0.51),
+			borderBottom: Color(artworkWhite: 0.46),
+			pressedShade: 0.09,
+			highlightOpacity: 0.5,
+			rim: [
+				.init(color: Color(artworkHex: 0x838383), location: 0.07),
+				.init(color: Color(artworkHex: 0x8C8C8C), location: 0.32),
+				.init(color: Color(artworkHex: 0x9C9C9C), location: 0.46),
+				.init(color: Color(artworkHex: 0xACACAC), location: 0.61),
+				.init(color: Color(artworkHex: 0xBCBCBC), location: 0.75),
+				.init(color: Color(artworkHex: 0x969696), location: 0.82),
+				.init(color: Color(artworkHex: 0x878787), location: 0.89),
+				.init(color: Color(artworkHex: 0x757575), location: 0.93)
+			]
 		)
 
-		/// Checked or mixed checkbox glass, sampled from cb_blue_active+onchecked and +mixed.
+		/// Checked or mixed checkbox glass, sampled from cb_blue_active+onchecked and +mixed:
+		/// a navy top rim, saturated blue sides, a light cyan inner row, and a dark grey bottom rim.
 		public static let checkboxBlue = GlassPalette(
 			fill: [
-				.init(color: Color(hex: 0xD8E7F4), location: 0),
-				.init(color: Color(hex: 0xBCD6EE), location: 0.15),
-				.init(color: Color(hex: 0xA0C9EC), location: 0.3),
-				.init(color: Color(hex: 0x69A9E2), location: 0.46),
-				.init(color: Color(hex: 0x78B5E9), location: 0.55),
-				.init(color: Color(hex: 0x9BCEFB), location: 0.7),
-				.init(color: Color(hex: 0xC4F3FF), location: 0.85),
-				.init(color: Color(hex: 0xC8F6FB), location: 1)
+				.init(color: Color(artworkHex: 0xDEEBF6), location: 0.07),
+				.init(color: Color(artworkHex: 0xC4DBF0), location: 0.18),
+				.init(color: Color(artworkHex: 0xACCFEE), location: 0.25),
+				.init(color: Color(artworkHex: 0x9DC7EB), location: 0.32),
+				.init(color: Color(artworkHex: 0x6BA8DD), location: 0.43),
+				.init(color: Color(artworkHex: 0x79B6EA), location: 0.54),
+				.init(color: Color(artworkHex: 0x8DC3F2), location: 0.61),
+				.init(color: Color(artworkHex: 0x9FD2FE), location: 0.68),
+				.init(color: Color(artworkHex: 0xB6E5FF), location: 0.75),
+				.init(color: Color(artworkHex: 0xC8F7FF), location: 0.82),
+				.init(color: Color(artworkHex: 0xC6F4FB), location: 0.89)
 			],
-			edge: Color(hex: 0x6FA6DC),
-			glow: Color(hex: 0xC8F7FF),
-			borderTop: Color(hex: 0x2E3793),
-			borderBottom: Color(hex: 0x4A8ACD, opacity: 0.5),
-			pressedShade: 0.1
+			edge: Color(artworkHex: 0x4A96D8),
+			glow: Color(artworkHex: 0xC8F7FF),
+			borderTop: Color(artworkHex: 0x2E3793),
+			borderBottom: Color(artworkHex: 0x757575),
+			pressedShade: 0.1,
+			edgeStart: 0.8,
+			edgeOpacity: 0.35,
+			highlightOpacity: 0,
+			rim: [
+				.init(color: Color(artworkHex: 0x2E3793), location: 0.07),
+				.init(color: Color(artworkHex: 0x173996), location: 0.18),
+				.init(color: Color(artworkHex: 0x0B44A3), location: 0.32),
+				.init(color: Color(artworkHex: 0x1557AF), location: 0.46),
+				.init(color: Color(artworkHex: 0x236BBD), location: 0.61),
+				.init(color: Color(artworkHex: 0x4B8BCD), location: 0.75),
+				.init(color: Color(artworkHex: 0x6B85A2), location: 0.82),
+				.init(color: Color(artworkHex: 0x878888), location: 0.89),
+				.init(color: Color(artworkHex: 0x757575), location: 0.93)
+			]
 		)
 
 		/// Round blue slider knob, sampled from slider_knob_active: pale top, saturated blue rim, cyan bottom.

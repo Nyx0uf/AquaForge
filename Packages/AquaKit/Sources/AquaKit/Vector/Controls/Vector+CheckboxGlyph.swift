@@ -32,13 +32,15 @@ extension Vector {
 			.accessibilityHidden(true)
 		}
 
-		/// The box: 14×13 points at (2, 2), with barely rounded corners and a 1-point rim.
-		private static let box = CGRect(x: 2, y: 2, width: 14, height: 13)
-		private static let boxPath = Path(roundedRect: box.insetBy(dx: 0.5, dy: 0.5), cornerRadius: 1.2)
+		/// The box: 14×14 points at (2, 2), with corners rounded to about 2.5 points outside the rim, and a 1-point rim.
+		/// Its bottom rim row is the dark grey line the original draws under the glass.
+		private static let box = CGRect(x: 2, y: 2, width: 14, height: 14)
+		private static let boxPath = Path(roundedRect: box.insetBy(dx: 0.5, dy: 0.5), cornerRadius: 2)
 		private static let rimWidth: CGFloat = 1
 
-		/// Ink of the check mark and mixed dash.
-		private static let markColor = Color(hex: 0x1A2B3A)
+		/// Ink of the check mark and mixed dash: translucent black, so the glass shows through as in the
+		/// original (darker over the glass's waist, and see-through where the check overshoots the box).
+		private static let markColor = Color.black.opacity(0.78)
 
 		private func drawEnabled(in ctx: inout GraphicsContext) {
 			let filled = isOn || mixed
@@ -88,10 +90,10 @@ extension Vector {
 		/// The check's right arm overshoots the box's top-right corner, as in the original artwork.
 		private func drawCheck(in ctx: inout GraphicsContext, color: Color) {
 			var check = Path()
-			check.move(to: CGPoint(x: 4.9, y: 6.4))
-			check.addLine(to: CGPoint(x: 8.7, y: 10.6))
-			check.addLine(to: CGPoint(x: 15.3, y: 0.7))
-			ctx.stroke(check, with: .color(color), style: StrokeStyle(lineWidth: 2.1, lineCap: .butt, lineJoin: .miter))
+			check.move(to: CGPoint(x: 5.1, y: 6.3))
+			check.addLine(to: CGPoint(x: 8.9, y: 10.8))
+			check.addLine(to: CGPoint(x: 15.8, y: 0.4))
+			ctx.stroke(check, with: .color(color), style: StrokeStyle(lineWidth: 2, lineCap: .butt, lineJoin: .miter))
 		}
 
 		private func drawDash(in ctx: inout GraphicsContext, color: Color) {
