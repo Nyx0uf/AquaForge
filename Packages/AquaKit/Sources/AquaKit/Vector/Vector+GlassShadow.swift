@@ -23,6 +23,9 @@ extension Vector {
 		/// the circle that also shows at its lower sides.
 		public static let radio = GlassShadow(offset: 1.2, blur: 0.7, opacity: 0.78, inset: -0.5)
 
+		/// Shadow of the slider knob, sampled from slider_knob_active: a soft grey row under the knob.
+		public static let knob = GlassShadow(offset: 1, blur: 0.6, opacity: 0.65)
+
 		/// Faint one-row shadow under square controls (checkboxes), sampled from cb_clear_active+off.
 		public static let crisp = GlassShadow(offset: 0.8, blur: 0.5, opacity: 0.5, inset: 0.1)
 	}

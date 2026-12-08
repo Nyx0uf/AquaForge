@@ -17,10 +17,12 @@ extension Vector {
 				ctx.scaleBy(x: s, y: s)
 				let rect = CGRect(x: 3, y: 2, width: 15, height: 15)
 				Glass.draw(
-					Path(ellipseIn: rect.insetBy(dx: 0.4, dy: 0.4)),
+					Path(ellipseIn: rect.insetBy(dx: 0.5, dy: 0.5)),
 					in: rect,
 					palette: .sliderKnob,
 					pressed: pressed,
+					shadow: .knob,
+					rimWidth: 1,
 					context: &ctx
 				)
 			}

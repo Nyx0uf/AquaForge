@@ -13,6 +13,8 @@ extension Vector {
 		public var edgeStart: CGFloat
 		/// Opacity of `edge` at the rim.
 		public var edgeOpacity: Double
+		/// Vertical stretch of the rim darkening: 1 darkens evenly all round, more darkens mostly the sides.
+		public var edgeStretch: CGFloat
 		/// Opacity of the white specular highlight at its top.
 		public var highlightOpacity: Double
 		/// Rim colours from the top of the shape (0) to its bottom (1). Nil uses `borderTop` fading to `borderBottom`.
@@ -27,6 +29,7 @@ extension Vector {
 			pressedShade: Double = 0.18,
 			edgeStart: CGFloat = 0.62,
 			edgeOpacity: Double = 0.85,
+			edgeStretch: CGFloat = 1,
 			highlightOpacity: Double = 0.95,
 			rim: [Gradient.Stop]? = nil
 		) {
@@ -38,6 +41,7 @@ extension Vector {
 			self.pressedShade = pressedShade
 			self.edgeStart = edgeStart
 			self.edgeOpacity = edgeOpacity
+			self.edgeStretch = edgeStretch
 			self.highlightOpacity = highlightOpacity
 			self.rim = rim
 		}
@@ -161,26 +165,48 @@ extension Vector {
 			]
 		)
 
-		/// Round blue slider knob, sampled from slider_knob_active: pale top, saturated blue rim, cyan bottom.
+		/// Round blue slider knob, sampled row by row from slider_knob_active: a white top, a deep blue
+		/// waist, saturated blue toward the edges, and a navy rim all the way round.
+		/// Colours use the artwork initializers so they reach the screen at the PNG's values.
 		public static let sliderKnob = GlassPalette(
 			fill: [
-				.init(color: Color(hex: 0xE6ECF4), location: 0.05),
-				.init(color: Color(hex: 0xC7DBF0), location: 0.2),
-				.init(color: Color(hex: 0xA9CDEC), location: 0.33),
-				.init(color: Color(hex: 0x7DB6E6), location: 0.47),
-				.init(color: Color(hex: 0x7AB5E6), location: 0.53),
-				.init(color: Color(hex: 0x90C5F3), location: 0.67),
-				.init(color: Color(hex: 0xBDECFF), location: 0.8),
-				.init(color: Color(hex: 0xCAF9FF), location: 0.93)
+				.init(color: Color(artworkHex: 0xF4F7FA), location: 0.03),
+				.init(color: Color(artworkHex: 0xEEF3F8), location: 0.09),
+				.init(color: Color(artworkHex: 0xE1EBF6), location: 0.16),
+				.init(color: Color(artworkHex: 0xCBDFF2), location: 0.22),
+				.init(color: Color(artworkHex: 0xBBD6EF), location: 0.28),
+				.init(color: Color(artworkHex: 0xACCFED), location: 0.34),
+				.init(color: Color(artworkHex: 0x9BC5EB), location: 0.41),
+				.init(color: Color(artworkHex: 0x82B8E7), location: 0.47),
+				.init(color: Color(artworkHex: 0x7DB6E7), location: 0.53),
+				.init(color: Color(artworkHex: 0x83BBEB), location: 0.59),
+				.init(color: Color(artworkHex: 0x93C7F4), location: 0.66),
+				.init(color: Color(artworkHex: 0xA8D9FF), location: 0.72),
+				.init(color: Color(artworkHex: 0xBFEEFF), location: 0.78),
+				.init(color: Color(artworkHex: 0xCAF9FF), location: 0.84),
+				.init(color: Color(artworkHex: 0xCAF9FF), location: 1)
 			],
-			edge: Color(hex: 0x0066BC),
-			glow: Color(hex: 0xCAF9FF),
-			borderTop: Color(hex: 0x243091),
-			borderBottom: Color(hex: 0x4B60B4),
+			edge: Color(artworkHex: 0x0050B0),
+			glow: .clear,
+			borderTop: Color(artworkHex: 0x3842A1),
+			borderBottom: Color(artworkHex: 0x5064B6),
 			pressedShade: 0.12,
-			edgeStart: 0.42,
+			edgeStart: 0.33,
 			edgeOpacity: 1,
-			highlightOpacity: 0.55
+			edgeStretch: 3,
+			highlightOpacity: 0,
+			rim: [
+				.init(color: Color(artworkHex: 0x3842A1), location: 0.03),
+				.init(color: Color(artworkHex: 0x3B479E), location: 0.16),
+				.init(color: Color(artworkHex: 0x0E3AA3), location: 0.28),
+				.init(color: Color(artworkHex: 0x132B8C), location: 0.41),
+				.init(color: Color(artworkHex: 0x10349F), location: 0.5),
+				.init(color: Color(artworkHex: 0x1D3B99), location: 0.6),
+				.init(color: Color(artworkHex: 0x3C4883), location: 0.66),
+				.init(color: Color(artworkHex: 0x425199), location: 0.72),
+				.init(color: Color(artworkHex: 0x47539A), location: 0.84),
+				.init(color: Color(artworkHex: 0x5064B6), location: 0.97)
+			]
 		)
 	}
 }

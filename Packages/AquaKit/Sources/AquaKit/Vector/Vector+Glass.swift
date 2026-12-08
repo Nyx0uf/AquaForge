@@ -32,8 +32,12 @@ extension Vector {
 					startPoint: CGPoint(x: center.x, y: rect.minY),
 					endPoint: CGPoint(x: center.x, y: rect.maxY)
 				))
-				// rim darkening
-				g.fill(shape, with: .radialGradient(
+				// rim darkening, stretched vertically by `edgeStretch` so it can favour the sides
+				var edge = g
+				edge.translateBy(x: center.x, y: center.y)
+				edge.scaleBy(x: 1, y: p.edgeStretch)
+				edge.translateBy(x: -center.x, y: -center.y)
+				edge.fill(Path(rect.insetBy(dx: -rect.width, dy: -rect.height)), with: .radialGradient(
 					Gradient(stops: [
 						.init(color: p.edge.opacity(0), location: p.edgeStart),
 						.init(color: p.edge.opacity(p.edgeOpacity), location: 1)
