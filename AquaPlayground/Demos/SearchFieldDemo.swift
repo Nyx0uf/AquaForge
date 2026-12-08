@@ -12,7 +12,7 @@ struct SearchFieldDemo: View {
 				Bitmap.SearchField(text: $model.search).frame(width: 200)
 
 			case .vector:
-				NotVectorizedYet()
+				Vector.SearchField(text: $model.search).frame(width: 200)
 		}
 	}
 }
