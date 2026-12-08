@@ -9,6 +9,12 @@ extension Vector {
 		public var borderBottom: Color
 		/// Opacity of the black wash over the body while the control is pressed.
 		public var pressedShade: Double
+		/// Where the rim darkening starts, as a fraction of the radius from the center.
+		public var edgeStart: CGFloat
+		/// Opacity of `edge` at the rim.
+		public var edgeOpacity: Double
+		/// Opacity of the white specular highlight at its top.
+		public var highlightOpacity: Double
 
 		public init(
 			fill: [Gradient.Stop],
@@ -16,7 +22,10 @@ extension Vector {
 			glow: Color,
 			borderTop: Color,
 			borderBottom: Color,
-			pressedShade: Double = 0.18
+			pressedShade: Double = 0.18,
+			edgeStart: CGFloat = 0.62,
+			edgeOpacity: Double = 0.85,
+			highlightOpacity: Double = 0.95
 		) {
 			self.fill = fill
 			self.edge = edge
@@ -24,6 +33,9 @@ extension Vector {
 			self.borderTop = borderTop
 			self.borderBottom = borderBottom
 			self.pressedShade = pressedShade
+			self.edgeStart = edgeStart
+			self.edgeOpacity = edgeOpacity
+			self.highlightOpacity = highlightOpacity
 		}
 
 		/// Unselected / "clear" Aqua glass.
@@ -89,6 +101,28 @@ extension Vector {
 			borderTop: Color(hex: 0x2E3793),
 			borderBottom: Color(hex: 0x4A8ACD, opacity: 0.5),
 			pressedShade: 0.1
+		)
+
+		/// Round blue slider knob, sampled from slider_knob_active: pale top, saturated blue rim, cyan bottom.
+		public static let sliderKnob = GlassPalette(
+			fill: [
+				.init(color: Color(hex: 0xE6ECF4), location: 0.05),
+				.init(color: Color(hex: 0xC7DBF0), location: 0.2),
+				.init(color: Color(hex: 0xA9CDEC), location: 0.33),
+				.init(color: Color(hex: 0x7DB6E6), location: 0.47),
+				.init(color: Color(hex: 0x7AB5E6), location: 0.53),
+				.init(color: Color(hex: 0x90C5F3), location: 0.67),
+				.init(color: Color(hex: 0xBDECFF), location: 0.8),
+				.init(color: Color(hex: 0xCAF9FF), location: 0.93)
+			],
+			edge: Color(hex: 0x0066BC),
+			glow: Color(hex: 0xCAF9FF),
+			borderTop: Color(hex: 0x243091),
+			borderBottom: Color(hex: 0x4B60B4),
+			pressedShade: 0.12,
+			edgeStart: 0.42,
+			edgeOpacity: 1,
+			highlightOpacity: 0.55
 		)
 	}
 }

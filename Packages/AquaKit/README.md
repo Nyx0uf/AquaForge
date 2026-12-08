@@ -53,7 +53,7 @@ Custom Aqua window chrome: `WindowAccessor` (hides the system traffic lights),
 | Push button (pulsing default) | ✓ | |
 | Checkbox | ✓ | ✓ |
 | Radio button | ✓ | ✓ |
-| Slider | ✓ | |
+| Slider | ✓ | ✓ |
 | Progress bar / barber pole / spinner | ✓ | |
 | Segmented control | ✓ | |
 | Search field | ✓ | |

@@ -33,8 +33,8 @@ extension Vector {
 				// rim darkening
 				g.fill(shape, with: .radialGradient(
 					Gradient(stops: [
-						.init(color: p.edge.opacity(0), location: 0.62),
-						.init(color: p.edge.opacity(0.85), location: 1)
+						.init(color: p.edge.opacity(0), location: p.edgeStart),
+						.init(color: p.edge.opacity(p.edgeOpacity), location: 1)
 					]),
 					center: center,
 					startRadius: 0,
@@ -55,7 +55,7 @@ extension Vector {
 					height: d * 0.40
 				)
 				g.fill(Path(ellipseIn: hl), with: .linearGradient(
-					Gradient(colors: [.white.opacity(0.95), .white.opacity(0.15)]),
+					Gradient(colors: [.white.opacity(p.highlightOpacity), .white.opacity(p.highlightOpacity * 0.16)]),
 					startPoint: CGPoint(x: hl.midX, y: hl.minY),
 					endPoint: CGPoint(x: hl.midX, y: hl.maxY)
 				))
