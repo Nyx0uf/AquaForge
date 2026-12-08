@@ -10,10 +10,10 @@ Two families with the same API, so a call site can switch by changing the prefix
 ## Install
 
 Xcode: *File › Add Package Dependencies…* and enter `https://github.com/Nyx0uf/AquaForge.git`.
-In `Package.swift`, pin a release tag (or `branch: "main"` before the first one):
+In `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/Nyx0uf/AquaForge.git", from: "<version>"),
+.package(url: "https://github.com/Nyx0uf/AquaForge.git", from: "2026.1.0"),
 // target:
 .product(name: "AquaForge", package: "AquaForge"),
 ```
@@ -85,6 +85,8 @@ Demo/                    AquaPlayground, the demo app (not part of the package)
 - Vector controls draw in the original pixel design space (e.g. 18×18) and scale by `size / designSize`.
 
 The artwork is Apple's; check its licensing before shipping AquaForge in a distributed app.
+
+Release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Demo app
 
