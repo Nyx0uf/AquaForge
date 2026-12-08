@@ -40,7 +40,7 @@ extension Vector {
 					]),
 					center: center,
 					startRadius: 0,
-					endRadius: d / 2
+					endRadius: max(rect.width, rect.height) / 2
 				))
 				// bottom caustic glow
 				g.fill(shape, with: .radialGradient(

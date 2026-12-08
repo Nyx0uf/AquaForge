@@ -13,23 +13,28 @@ extension Vector {
 			self.size = size
 		}
 
+		/// Ink of the selection dot. Plain hex, darkened to land on the artwork's 14293A on screen;
+		/// the artwork initializer overshoots this dark.
+		private static let dotColor = Color(hex: 0x14202D)
+
 		public var body: some View {
 			Canvas { ctx, canvasSize in
 				let s = canvasSize.width / 18
 				ctx.scaleBy(x: s, y: s)
-				let rect = CGRect(x: 2, y: 1.2, width: 14, height: 14)
+				// Half a point taller than wide: the original's glass runs one row lower than its rim suggests.
+				let rect = CGRect(x: 2, y: 1, width: 14, height: 14.5)
 				Glass.draw(
-					Path(ellipseIn: rect.insetBy(dx: 0.4, dy: 0.4)),
+					Path(ellipseIn: rect.insetBy(dx: 0.5, dy: 0.5)),
 					in: rect,
 					palette: isOn ? .blue : .clear,
 					pressed: pressed,
+					shadow: .radio,
+					rimWidth: 1,
 					context: &ctx
 				)
 				if isOn {
-					let dot = Path(ellipseIn: CGRect(x: 7, y: 6.2, width: 4, height: 4))
-					ctx.fill(dot, with: .color(Color(hex: 0x16293A)))
-					// faint bevel on the dot, like the original's lighter rim pixels
-					ctx.stroke(dot, with: .color(Color(hex: 0x597D9D, opacity: 0.6)), lineWidth: 0.35)
+					// The dot fills a 4×4 pixel block, its antialiased corners lighter, as in the original.
+					ctx.fill(Path(ellipseIn: CGRect(x: 7, y: 6, width: 4, height: 4)), with: .color(Self.dotColor))
 				}
 			}
 			.frame(width: size, height: size)

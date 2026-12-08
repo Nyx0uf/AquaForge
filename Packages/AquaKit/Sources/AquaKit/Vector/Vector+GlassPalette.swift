@@ -42,32 +42,53 @@ extension Vector {
 			self.rim = rim
 		}
 
-		/// Unselected / "clear" Aqua glass.
+		/// Unselected radio glass, sampled from rb_clear_active+off: a dark grey rim that fades out
+		/// toward the bottom, where the radio's crisp shadow takes over.
+		/// Colours use the artwork initializers so they reach the screen at the PNG's values.
 		public static let clear = GlassPalette(
 			fill: [
-				.init(color: Color(white: 0.90), location: 0),
-				.init(color: Color(white: 0.89), location: 0.45),
-				.init(color: Color(white: 0.97), location: 0.80),
-				.init(color: .white, location: 1)
+				.init(color: Color(artworkWhite: 0.90), location: 0),
+				.init(color: Color(artworkWhite: 0.89), location: 0.45),
+				.init(color: Color(artworkWhite: 0.97), location: 0.80),
+				.init(color: Color(artworkWhite: 1), location: 1)
 			],
-			edge: Color(white: 0.70),
+			edge: Color(artworkWhite: 0.70),
 			glow: .white,
-			borderTop: Color(white: 0.30),
-			borderBottom: Color(white: 0.75, opacity: 0)
+			borderTop: Color(artworkWhite: 0.42),
+			borderBottom: Color(artworkWhite: 0.75, opacity: 0),
+			rim: [
+				.init(color: Color(artworkHex: 0x6B6B6B), location: 0.04),
+				.init(color: Color(artworkHex: 0x777777), location: 0.2),
+				.init(color: Color(artworkHex: 0x828282), location: 0.39),
+				.init(color: Color(artworkHex: 0x939393), location: 0.54),
+				.init(color: Color(artworkHex: 0x8C8C8C), location: 0.7),
+				.init(color: Color(artworkHex: 0x9A9A9A, opacity: 0), location: 0.84)
+			]
 		)
 
-		/// Selected / "blue" Aqua glass.
+		/// Selected radio glass, sampled from rb_blue_active+on: a navy rim turning saturated blue
+		/// down the sides, then grey-blue and fading out toward the bottom.
 		public static let blue = GlassPalette(
 			fill: [
-				.init(color: Color(hex: 0x3F86D3), location: 0),
-				.init(color: Color(hex: 0x5AA6E4), location: 0.45),
-				.init(color: Color(hex: 0x9DD0FC), location: 0.75),
-				.init(color: Color(hex: 0xC8F6FF), location: 1)
+				.init(color: Color(artworkHex: 0x3F86D3), location: 0),
+				.init(color: Color(artworkHex: 0x5AA6E4), location: 0.45),
+				.init(color: Color(artworkHex: 0x9DD0FC), location: 0.75),
+				.init(color: Color(artworkHex: 0xC8F6FF), location: 1)
 			],
-			edge: Color(hex: 0x0B5FB0),
-			glow: Color(hex: 0xD0FEFF),
-			borderTop: Color(hex: 0x10226E),
-			borderBottom: Color(hex: 0x1C5496, opacity: 0.35)
+			edge: Color(artworkHex: 0x0B5FB0),
+			glow: Color(artworkHex: 0xD0FEFF),
+			borderTop: Color(artworkHex: 0x10226E),
+			borderBottom: Color(artworkHex: 0x1C5496, opacity: 0.35),
+			rim: [
+				.init(color: Color(artworkHex: 0x2D398A), location: 0.04),
+				.init(color: Color(artworkHex: 0x0F3592), location: 0.18),
+				.init(color: Color(artworkHex: 0x0D52AB), location: 0.32),
+				.init(color: Color(artworkHex: 0x1659A8), location: 0.46),
+				.init(color: Color(artworkHex: 0x1963B0), location: 0.54),
+				.init(color: Color(artworkHex: 0x436D9E), location: 0.61),
+				.init(color: Color(artworkHex: 0x647081), location: 0.7),
+				.init(color: Color(artworkHex: 0x6D7A8A, opacity: 0), location: 0.84)
+			]
 		)
 
 		/// Unchecked checkbox glass, sampled from cb_clear_active+off: near-white with a grey waist,

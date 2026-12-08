@@ -6,7 +6,7 @@ extension Vector {
 		public var offset: CGFloat
 		public var blur: CGFloat
 		public var opacity: Double
-		/// How far the shadow is pulled in on the left and right, so it shows mostly below the shape.
+		/// How far the shadow is pulled in on the left and right (negative widens it).
 		public var inset: CGFloat
 
 		public init(offset: CGFloat, blur: CGFloat, opacity: Double, inset: CGFloat = 0) {
@@ -18,6 +18,10 @@ extension Vector {
 
 		/// Diffuse shadow of round controls (radio buttons).
 		public static let soft = GlassShadow(offset: 0.9, blur: 0.9, opacity: 0.42)
+
+		/// Crisp shadow of radio buttons, sampled from rb_clear_active+off: a dark crescent right under
+		/// the circle that also shows at its lower sides.
+		public static let radio = GlassShadow(offset: 1.2, blur: 0.7, opacity: 0.78, inset: -0.5)
 
 		/// Faint one-row shadow under square controls (checkboxes), sampled from cb_clear_active+off.
 		public static let crisp = GlassShadow(offset: 0.8, blur: 0.5, opacity: 0.5, inset: 0.1)
