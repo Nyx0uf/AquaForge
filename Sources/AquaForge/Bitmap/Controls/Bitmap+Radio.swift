@@ -6,6 +6,7 @@ extension Bitmap {
 		var isOn: Bool
 		var pressed: Bool
 		@Environment(\.aquaAppearance) private var appearance
+		@Environment(\.isEnabled) private var isEnabled
 
 		public init(isOn: Bool, pressed: Bool = false) {
 			self.isOn = isOn
@@ -13,11 +14,17 @@ extension Bitmap {
 		}
 
 		public var body: some View {
-			Bitmap.image(Self.assetName(isOn: isOn, pressed: pressed, appearance: appearance)).interpolation(.none)
+			Bitmap.image(Self.assetName(isOn: isOn, pressed: pressed, isEnabled: isEnabled, appearance: appearance)).interpolation(.none)
 		}
 
 		/// Name of the bundled 18×18 image for a radio state.
-		public static func assetName(isOn: Bool, pressed: Bool = false, appearance: AquaAppearance = .blue) -> String {
+		public static func assetName(
+			isOn: Bool,
+			pressed: Bool = false,
+			isEnabled: Bool = true,
+			appearance: AquaAppearance = .blue
+		) -> String {
+			if !isEnabled { return "rb_clear_disabled+\(isOn ? "on" : "off")" }
 			let tint = appearance == .graphite ? "graphite" : "blue"
 			return isOn
 				? (pressed ? "rb_\(tint)_on+pressed" : "rb_\(tint)_active+on")

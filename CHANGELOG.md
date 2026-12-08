@@ -15,10 +15,13 @@
 - `ResizeGrip(showsBackground: false)` draws only the grooves, for a window's own background. `Bitmap` uses
   resize_grip_grooves.png, made from the original by making everything but the grooves transparent.
 - The demo has a System / Light / Dark appearance switch.
+- Disabled radios: `Bitmap.Radio` uses the original disabled artwork, and the demo shows a disabled group.
 
 ### Changed
 
 - The `Vector` controls match the original artwork more closely: palettes fitted per state, and per window button.
+- Disabled `Vector` checkboxes and radios are drawn as the original's flat translucent grey, fitted row by row;
+  the disabled checkbox was too opaque and too light, and the radio had no disabled look.
 - The demo window follows the system appearance; the controls keep their light Aqua artwork.
 - In a dark appearance, `AquaTitlebarBackground` and `Window` draw a dark version of the Aqua titlebar gradient,
   with a light engraved title. Aqua had no dark titlebar: this one is invented, not taken from the artwork.
