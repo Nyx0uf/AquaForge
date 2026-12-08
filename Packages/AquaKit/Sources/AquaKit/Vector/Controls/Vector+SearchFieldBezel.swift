@@ -20,36 +20,50 @@ extension Vector {
 				// 1. White field.
 				ctx.fill(capsule.path(in: rect), with: .color(.white))
 
-				// 2. Inner shadow: two rows deep along the top (d8, then fa), deeper down the rounded ends.
-				ctx.drawLayer { layer in
-					layer.clip(to: capsule.path(in: rect))
-					layer.addFilter(.blur(radius: 0.7))
-					layer.stroke(
-						capsule.path(in: rect.insetBy(dx: 1, dy: 1)),
+				// 2. Three crisp one-pixel rings, inside out, with colours sampled from the artwork.
+				// Each ring is a vertical gradient: the light ones fade to white down the ends.
+				let third = [(0xFAFAFA, 0.0), (0xFEFEFE, 0.35), (0xFFFFFF, 0.5)]
+				let second = [(0xD8D8D8, 0.0), (0xEDEDED, 0.35), (0xF7F7F7, 0.5), (0xF1F1F1, 0.62), (0xFEFEFE, 0.9)]
+				let rim = [
+					(0x848484, 0.0),
+					(0x848484, 0.25),
+					(0x9A9A9A, 0.4),
+					(0xBCBCBC, 0.5),
+					(0xA8A8A8, 0.62),
+					(0xA4A4A4, 0.8),
+					(0xACACAC, 1.0)
+				]
+				for (inset, stops) in [(2.5, third), (1.5, second), (0.5, rim)] {
+					ctx.stroke(
+						capsule.path(in: rect.insetBy(dx: inset, dy: inset)),
 						with: .linearGradient(
-							Gradient(stops: [
-								.init(color: Color(hex: 0xBDBDBD), location: 0.05),
-								.init(color: Color(hex: 0xD8D8D8), location: 0.2),
-								.init(color: Color(hex: 0xF0F0F0), location: 0.4),
-								.init(color: .white, location: 0.55)
-							]),
+							Gradient(stops: stops.map { .init(color: Color(artworkHex: UInt32($0.0)), location: $0.1) }),
 							startPoint: top,
 							endPoint: bottom
 						),
-						lineWidth: 2
+						lineWidth: 1
 					)
 				}
 
-				// 3. Rim: dark grey at the top, lightening to the bottom.
-				ctx.stroke(
-					capsule.path(in: rect.insetBy(dx: 0.5, dy: 0.5)),
-					with: .linearGradient(
-						Gradient(colors: [Color(hex: 0x838383), Color(hex: 0xBFBFBF), Color(hex: 0xE1E1E1)]),
-						startPoint: top,
-						endPoint: bottom
-					),
-					lineWidth: 1
-				)
+				// 3. The rim stays dark round the bottom corners, but the flat bottom run is light.
+				let w = rect.width
+				ctx.drawLayer { b in
+					b.clip(to: capsule.path(in: rect))
+					let light = Color(artworkHex: 0xE1E1E1)
+					b.fill(
+						Path(CGRect(x: 0, y: rect.maxY - 1, width: w, height: 1)),
+						with: .linearGradient(
+							Gradient(stops: [
+								.init(color: light.opacity(0), location: 7 / w),
+								.init(color: light, location: 12 / w),
+								.init(color: light, location: 1 - 12 / w),
+								.init(color: light.opacity(0), location: 1 - 7 / w)
+							]),
+							startPoint: CGPoint(x: 0, y: rect.maxY),
+							endPoint: CGPoint(x: w, y: rect.maxY)
+						)
+					)
+				}
 			}
 			// Decorative: the control drawing this glyph describes itself to VoiceOver.
 			.accessibilityHidden(true)

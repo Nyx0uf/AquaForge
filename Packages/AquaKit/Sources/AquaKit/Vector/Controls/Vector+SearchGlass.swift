@@ -14,12 +14,15 @@ extension Vector {
 			Canvas { ctx, canvasSize in
 				let s = canvasSize.width / 21
 				ctx.scaleBy(x: s, y: s)
-				let ink = GraphicsContext.Shading.color(.black.opacity(0.58))
-				ctx.stroke(Path(ellipseIn: CGRect(x: 4.9, y: 3.9, width: 5.2, height: 5.2)), with: ink, lineWidth: 1.6)
+				let ink = GraphicsContext.Shading.color(.black.opacity(0.56))
+				let lens = Path(ellipseIn: CGRect(x: 4.9, y: 3.9, width: 5.2, height: 5.6))
+				// The original lens is faintly shaded inside the ring.
+				ctx.fill(lens, with: .color(.black.opacity(0.07)))
+				ctx.stroke(lens, with: ink, lineWidth: 1.7)
 				var handle = Path()
-				handle.move(to: CGPoint(x: 9.7, y: 8.7))
-				handle.addLine(to: CGPoint(x: 11.9, y: 10.9))
-				ctx.stroke(handle, with: ink, style: StrokeStyle(lineWidth: 1.7, lineCap: .round))
+				handle.move(to: CGPoint(x: 9.6, y: 8.8))
+				handle.addLine(to: CGPoint(x: 12.9, y: 11.9))
+				ctx.stroke(handle, with: .color(.black.opacity(0.66)), lineWidth: 1.7)
 			}
 			.frame(width: 21 * scale, height: 15 * scale)
 			// Decorative: the control drawing this glyph describes itself to VoiceOver.
