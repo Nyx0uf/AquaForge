@@ -25,7 +25,7 @@ struct WindowFrame<Lights: View, Content: View>: View {
 						radius: 0,
 						y: colorScheme == .dark ? -1 : 1
 					)
-					.padding(.horizontal, 70)
+					.padding(.horizontal, 80)
 				HStack {
 					lights(window)
 					Spacer()
