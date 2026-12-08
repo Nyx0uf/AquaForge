@@ -8,6 +8,8 @@ Two families with the same API, so a call site can switch by changing the prefix
   (pixel-exact, soft on Retina).
 - **`Vector.*`**: redrawn with `Canvas`, sharp at any scale.
 
+![The AquaPlayground demo showing every control from the 10.6 originals and the vectorized family side by side](docs/side-by-side.png)
+
 ## Install
 
 Xcode: *File › Add Package Dependencies…* and enter `https://github.com/Nyx0uf/AquaForge.git`.
