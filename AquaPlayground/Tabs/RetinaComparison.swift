@@ -2,8 +2,15 @@ import AquaKit
 import SwiftUI
 
 /// Original 1x bitmaps next to their vector redraws, at 1x and magnified 4x, one row per redrawn control.
-/// Each column shows the control off then on (for the slider knob: normal then pressed; for the push
-/// button: regular then default; for segments: first then second selected; for the search field: empty then with its clear button. Wide controls are stacked.
+/// Each column shows two states:
+/// - radio, checkbox: off, then on
+/// - slider knob: normal, then pressed
+/// - push button: regular, then default
+/// - segments: first, then second selected
+/// - search field: empty, then with its clear button
+/// - traffic lights: at rest, then on rollover
+///
+/// Wide controls are stacked rather than side by side.
 struct RetinaComparison: View {
 	var body: some View {
 		VStack(alignment: .leading, spacing: 14) {
@@ -50,6 +57,12 @@ struct RetinaComparison: View {
 				}
 				RetinaComparisonColumn(title: "Vector search field") { showsCancel, scale in
 					VectorSearchFieldArt(showsCancel: showsCancel, scale: scale)
+				}
+				RetinaComparisonColumn(title: "Bitmap traffic lights") { hovering, scale in
+					PixelatedTrafficLights(hovering: hovering, scale: scale)
+				}
+				RetinaComparisonColumn(title: "Vector traffic lights") { hovering, scale in
+					VectorTrafficLightGlyphs(hovering: hovering, scale: scale)
 				}
 			}
 		}

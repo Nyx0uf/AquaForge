@@ -8,6 +8,9 @@ struct ControlDemo: View {
 
 	var body: some View {
 		switch control {
+			case .trafficLights:
+				TrafficLightsDemo(family: family, model: model)
+
 			case .pushButtons:
 				PushButtonsDemo(family: family, model: model)
 

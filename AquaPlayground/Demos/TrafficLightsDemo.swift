@@ -1,0 +1,27 @@
+import AquaKit
+import SwiftUI
+
+/// Window buttons in an active window (hover for the symbols; "Unsaved changes" shows the dirty dot)
+/// and in an inactive one. They have no window, so clicking them does nothing.
+struct TrafficLightsDemo: View {
+	let family: ControlFamily
+	@Bindable var model: DemoModel
+
+	var body: some View {
+		switch family {
+			case .bitmap:
+				HStack(spacing: 24) {
+					Bitmap.TrafficLights(window: nil, dirty: model.dirty)
+					Bitmap.TrafficLights(window: nil, dirty: model.dirty)
+						.environment(\.controlActiveState, .inactive)
+				}
+
+			case .vector:
+				HStack(spacing: 24) {
+					Vector.TrafficLights(window: nil, dirty: model.dirty)
+					Vector.TrafficLights(window: nil, dirty: model.dirty)
+						.environment(\.controlActiveState, .inactive)
+				}
+		}
+	}
+}

@@ -49,7 +49,7 @@ Custom Aqua window chrome: `WindowAccessor` (hides the system traffic lights),
 
 | Control | Bitmap | Vector |
 | --- | :---: | :---: |
-| Traffic lights | ✓ | |
+| Traffic lights | ✓ | ✓ |
 | Push button (pulsing default) | ✓ | ✓ |
 | Checkbox | ✓ | ✓ |
 | Radio button | ✓ | ✓ |

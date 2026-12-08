@@ -1,6 +1,7 @@
 /// Every control the demo shows, in display order. Galleries and the Compare tab iterate this list,
 /// so a new control appears everywhere once it has a case and a demo view.
 enum DemoControl: CaseIterable {
+	case trafficLights
 	case pushButtons
 	case checkboxes
 	case radioButtons
@@ -11,6 +12,9 @@ enum DemoControl: CaseIterable {
 
 	var title: String {
 		switch self {
+			case .trafficLights:
+				"Traffic Lights"
+
 			case .pushButtons:
 				"Push Buttons"
 
