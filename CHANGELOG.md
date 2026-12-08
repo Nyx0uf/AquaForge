@@ -19,7 +19,9 @@
 ### Changed
 
 - The `Vector` controls match the original artwork more closely: palettes fitted per state, and per window button.
-- The demo window follows the system appearance; the controls and titlebar keep their light Aqua artwork.
+- The demo window follows the system appearance; the controls keep their light Aqua artwork.
+- In a dark appearance, `AquaTitlebarBackground` and `Window` draw a dark version of the Aqua titlebar gradient,
+  with a light engraved title. Aqua had no dark titlebar: this one is invented, not taken from the artwork.
 
 - With Reduce Motion, barber poles stay still and spinners step 3 times a second instead of 12.
 - The vector barber pole is throttled to 40 frames a second, like the bitmap one.

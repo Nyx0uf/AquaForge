@@ -10,27 +10,33 @@ struct WindowFrame<Lights: View, Content: View>: View {
 	let content: Content
 	/// The hosting window, reported by `WindowAccessor`; the traffic lights close, minimize and zoom it.
 	@State private var window: NSWindow?
+	@Environment(\.colorScheme) private var colorScheme
 
 	var body: some View {
 		VStack(spacing: 0) {
 			ZStack {
+				// Engraved title: a light shadow below dark text, or a dark shadow above light text.
 				title
 					.font(.system(size: 13))
 					.lineLimit(1)
-					.foregroundStyle(Color(white: 0.2))
-					.shadow(color: .white.opacity(0.8), radius: 0, y: 1)
+					.foregroundStyle(Color(white: colorScheme == .dark ? 0.86 : 0.2))
+					.shadow(
+						color: colorScheme == .dark ? .black.opacity(0.6) : .white.opacity(0.8),
+						radius: 0,
+						y: colorScheme == .dark ? -1 : 1
+					)
 					.padding(.horizontal, 70)
 				HStack {
 					lights(window)
 					Spacer()
 				}
-				.padding(.horizontal, 8)
+				.padding(.horizontal, 16)
+				// The traffic lights are Aqua artwork, light in any appearance.
+				.environment(\.colorScheme, .light)
 			}
 			.frame(maxWidth: .infinity)
-			.frame(height: 22)
+			.frame(height: 28)
 			.background(AquaTitlebarBackground())
-			// The Aqua titlebar is light in any appearance.
-			.environment(\.colorScheme, .light)
 			content
 		}
 		.background(WindowAccessor(window: $window))

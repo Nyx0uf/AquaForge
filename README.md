@@ -58,6 +58,8 @@ draws the original Graphite artwork; `Vector` draws palettes fitted to that artw
 Custom Aqua window chrome: `Vector.Window(title:dirty:content:)` puts an Aqua titlebar with the traffic lights and a
 centred title above your content, and hides the system traffic lights. The pieces are public too: `WindowAccessor`,
 `Vector.TrafficLights(window:dirty:)`, `AquaTitlebarBackground()`, `Vector.ResizeGrip()` (or their `Bitmap` versions).
+In a dark appearance the titlebar draws a darker version of its gradient, with a light title. Aqua never had one;
+the traffic lights keep their artwork.
 
 ## Controls
 
