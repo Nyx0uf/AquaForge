@@ -13,12 +13,12 @@ struct SliderFrame<Track: View, Knob: View>: View {
 
 	var body: some View {
 		GeometryReader { geo in
-			let travel = geo.size.width - knobSize
+			let travel = max(geo.size.width - knobSize, 1)
 			ZStack(alignment: .leading) {
 				track()
 					.padding(.horizontal, knobSize / 2 - 2)
 				knob(dragging)
-					.offset(x: travel * value)
+					.offset(x: travel * min(max(value, 0), 1))
 			}
 			.frame(height: geo.size.height)
 			.contentShape(Rectangle())
@@ -32,5 +32,9 @@ struct SliderFrame<Track: View, Knob: View>: View {
 			)
 		}
 		.frame(height: 22)
+		// VoiceOver sees and adjusts a standard slider; the Aqua artwork is only drawn.
+		.accessibilityRepresentation {
+			Slider(value: $value, in: 0...1)
+		}
 	}
 }

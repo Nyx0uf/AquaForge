@@ -4,6 +4,8 @@ extension Vector {
 	/// One window button of `Vector.TrafficLights`; `hovering` comes from the whole group, like in Aqua.
 	struct TrafficLightButton: View {
 		let kind: TrafficLightKind
+		/// What VoiceOver calls the button.
+		let title: String
 		let hovering: Bool
 		let dirty: Bool
 		let action: () -> Void
@@ -17,6 +19,8 @@ extension Vector {
 					inactive: activeState == .inactive,
 					dirty: dirty
 				))
+				.accessibilityLabel(title)
+				.accessibilityValue(dirty ? "unsaved changes" : "")
 		}
 	}
 }

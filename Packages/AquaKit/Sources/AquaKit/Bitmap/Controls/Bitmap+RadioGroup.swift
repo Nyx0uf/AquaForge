@@ -1,6 +1,7 @@
 import SwiftUI
 
 extension Bitmap {
+	/// Vertical group of titled radio buttons; `selection` is the index of the chosen option.
 	public struct RadioGroup: View {
 		let options: [String]
 		@Binding var selection: Int
@@ -17,8 +18,10 @@ extension Bitmap {
 						.buttonStyle(GlyphRowStyle { pressed in
 							Radio(isOn: selection == i, pressed: pressed)
 						})
+						.accessibilityAddTraits(selection == i ? .isSelected : [])
 				}
 			}
+			.accessibilityElement(children: .contain)
 		}
 	}
 }

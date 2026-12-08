@@ -7,17 +7,20 @@ extension Bitmap {
 		let isDefault: Bool
 		let enabled: Bool
 		@Environment(\.controlActiveState) private var activeState
+		@Environment(\.accessibilityReduceMotion) private var reduceMotion
 
 		var body: some View {
-			let throbbing = isDefault && enabled && !pressed && activeState != .inactive
+			// With Reduce Motion the default button stays solid blue instead of pulsing.
+			let throbbing = isDefault && enabled && !pressed && activeState != .inactive && !reduceMotion
+			let resting = PushButtonStyle.assetPrefix(
+				isDefault: isDefault && activeState != .inactive,
+				pressed: pressed,
+				isEnabled: enabled
+			)
 			ZStack {
-				if !enabled {
-					ThreeSlice("push_clear_disabled", height: 32)
-				} else if pressed {
-					ThreeSlice("push_blue_pressed", height: 32)
-				} else if throbbing {
-					// Cross-fade blue ↔ pulsed artwork.
-					TimelineView(.animation) { ctx in
+				if throbbing {
+					// Cross-fade blue ↔ pulsed artwork. The fade takes 1.8 s, so 30 frames a second is plenty.
+					TimelineView(.animation(minimumInterval: 1.0 / 30)) { ctx in
 						let t = ctx.date.timeIntervalSinceReferenceDate
 						let phase = (sin(t * .pi / 0.9) + 1) / 2
 						ZStack {
@@ -26,7 +29,7 @@ extension Bitmap {
 						}
 					}
 				} else {
-					ThreeSlice("push_clear_Untagged", height: 32)
+					ThreeSlice(resting, height: 32)
 				}
 				label
 					.font(.system(size: 13))

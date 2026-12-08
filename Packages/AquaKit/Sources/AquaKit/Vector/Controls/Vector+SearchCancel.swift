@@ -24,6 +24,8 @@ extension Vector {
 				ctx.stroke(cross, with: .color(.white), lineWidth: 1.1)
 			}
 			.frame(width: 15 * scale, height: 15 * scale)
+			// Decorative: the control drawing this glyph describes itself to VoiceOver.
+			.accessibilityHidden(true)
 		}
 	}
 }

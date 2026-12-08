@@ -22,6 +22,13 @@ extension Vector {
 				}
 			}
 			.frame(height: 18)
+			.accessibilityRepresentation {
+				if let value {
+					ProgressView(value: min(max(value, 0), 1))
+				} else {
+					ProgressView()
+				}
+			}
 		}
 	}
 }

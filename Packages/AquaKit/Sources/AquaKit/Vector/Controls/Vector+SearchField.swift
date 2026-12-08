@@ -18,6 +18,7 @@ extension Vector {
 				if !text.isEmpty {
 					Button { text = "" } label: { SearchCancel() }
 						.buttonStyle(.plain)
+						.accessibilityLabel("Clear")
 				}
 			}
 			.padding(.leading, 4)

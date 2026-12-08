@@ -20,6 +20,8 @@ extension Vector {
 					endPoint: .bottom
 				))
 				.frame(height: 5)
+				// Decorative: the control drawing this glyph describes itself to VoiceOver.
+				.accessibilityHidden(true)
 		}
 	}
 }

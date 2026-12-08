@@ -63,6 +63,8 @@ extension Vector {
 			.frame(width: 14 * scale, height: 16 * scale)
 			// The inactive artwork is translucent as a whole, shadow included.
 			.opacity(grey ? 0.6 : 1)
+			// Decorative: the control drawing this glyph describes itself to VoiceOver.
+			.accessibilityHidden(true)
 		}
 
 		static func draw(

@@ -28,6 +28,8 @@ extension Vector {
 				}
 			}
 			.frame(width: size, height: size)
+			// Decorative: the control drawing this glyph describes itself to VoiceOver.
+			.accessibilityHidden(true)
 		}
 
 		/// The box: 14×13 points at (2, 2), with barely rounded corners and a 1-point rim.

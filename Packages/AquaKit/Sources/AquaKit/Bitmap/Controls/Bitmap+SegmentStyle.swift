@@ -2,7 +2,14 @@ import SwiftUI
 
 extension Bitmap {
 	struct SegmentStyle: ButtonStyle {
-		enum Position { case first, middle, last }
+		enum Position {
+			case first
+			case middle
+			case last
+			/// The only segment: both end caps.
+			case only
+		}
+
 		let position: Position
 		let selected: Bool
 
@@ -17,9 +24,13 @@ extension Bitmap {
 				.frame(minWidth: 64)
 				.background {
 					HStack(spacing: 0) {
-						if position == .first { Bitmap.image("\(p)_1").interpolation(.none) }
+						if position == .first || position == .only {
+							Bitmap.image("\(p)_1").interpolation(.none)
+						}
 						Bitmap.image("\(p)_2").resizable(resizingMode: .stretch).interpolation(.none)
-						if position == .last { Bitmap.image("\(p)_3").interpolation(.none) }
+						if position == .last || position == .only {
+							Bitmap.image("\(p)_3").interpolation(.none)
+						}
 					}
 					.frame(height: 24)
 				}

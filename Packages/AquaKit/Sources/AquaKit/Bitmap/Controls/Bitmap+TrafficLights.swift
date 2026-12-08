@@ -6,7 +6,6 @@ extension Bitmap {
 	public struct TrafficLights: View {
 		let window: NSWindow?
 		var dirty: Bool
-		@Environment(\.controlActiveState) private var activeState
 		@State private var hovering = false
 
 		/// - Parameter dirty: shows the unsaved-document dot in the close button.
@@ -17,21 +16,12 @@ extension Bitmap {
 
 		public var body: some View {
 			HStack(spacing: 7) {
-				light("close", dirty: dirty) { window?.performClose(nil) }
-				light("min") { window?.miniaturize(nil) }
-				light("zoom") { window?.zoom(nil) }
+				TrafficLightButton(kind: "close", title: "Close", hovering: hovering, dirty: dirty) { window?.performClose(nil) }
+				TrafficLightButton(kind: "min", title: "Minimize", hovering: hovering, dirty: false) { window?.miniaturize(nil) }
+				TrafficLightButton(kind: "zoom", title: "Zoom", hovering: hovering, dirty: false) { window?.zoom(nil) }
 			}
 			.onHover { hovering = $0 }
-		}
-
-		private func light(_ kind: String, dirty: Bool = false, action: @escaping () -> Void) -> some View {
-			Button(action: action) { EmptyView() }
-				.buttonStyle(TrafficLightStyle(
-					kind: kind,
-					hovering: hovering,
-					inactive: activeState == .inactive,
-					dirty: dirty
-				))
+			.accessibilityElement(children: .contain)
 		}
 	}
 }

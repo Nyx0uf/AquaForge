@@ -51,6 +51,8 @@ extension Vector {
 					lineWidth: 1
 				)
 			}
+			// Decorative: the control drawing this glyph describes itself to VoiceOver.
+			.accessibilityHidden(true)
 		}
 	}
 }

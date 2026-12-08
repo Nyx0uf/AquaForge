@@ -15,6 +15,9 @@ extension Vector {
 				SpinnerGlyph(step: Int(ctx.date.timeIntervalSinceReferenceDate * 12) % 12, size: size)
 			}
 			.frame(width: size, height: size)
+			.accessibilityRepresentation {
+				ProgressView()
+			}
 		}
 	}
 }

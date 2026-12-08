@@ -22,6 +22,8 @@ extension Vector {
 				ctx.stroke(handle, with: ink, style: StrokeStyle(lineWidth: 1.7, lineCap: .round))
 			}
 			.frame(width: 21 * scale, height: 15 * scale)
+			// Decorative: the control drawing this glyph describes itself to VoiceOver.
+			.accessibilityHidden(true)
 		}
 	}
 }

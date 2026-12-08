@@ -21,9 +21,11 @@ extension Vector {
 						Text(segments[i]).font(.system(size: 13))
 					}
 					.buttonStyle(SegmentStyle(position: position(of: i), selected: selection == i))
+					.accessibilityAddTraits(selection == i ? .isSelected : [])
 				}
 			}
 			.fixedSize()
+			.accessibilityElement(children: .contain)
 		}
 
 		private func position(of i: Int) -> SegmentPosition {

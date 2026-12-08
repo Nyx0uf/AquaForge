@@ -45,6 +45,8 @@ extension Vector {
 					context: &ctx
 				)
 			}
+			// Decorative: the control drawing this glyph describes itself to VoiceOver.
+			.accessibilityHidden(true)
 		}
 
 		/// Draws a segment `width` design points wide; `leading` and `trailing` round that end.

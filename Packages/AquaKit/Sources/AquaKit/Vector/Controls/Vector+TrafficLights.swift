@@ -17,11 +17,12 @@ extension Vector {
 
 		public var body: some View {
 			HStack(spacing: 7) {
-				TrafficLightButton(kind: .close, hovering: hovering, dirty: dirty) { window?.performClose(nil) }
-				TrafficLightButton(kind: .minimize, hovering: hovering, dirty: false) { window?.miniaturize(nil) }
-				TrafficLightButton(kind: .zoom, hovering: hovering, dirty: false) { window?.zoom(nil) }
+				TrafficLightButton(kind: .close, title: "Close", hovering: hovering, dirty: dirty) { window?.performClose(nil) }
+				TrafficLightButton(kind: .minimize, title: "Minimize", hovering: hovering, dirty: false) { window?.miniaturize(nil) }
+				TrafficLightButton(kind: .zoom, title: "Zoom", hovering: hovering, dirty: false) { window?.zoom(nil) }
 			}
 			.onHover { hovering = $0 }
+			.accessibilityElement(children: .contain)
 		}
 	}
 }

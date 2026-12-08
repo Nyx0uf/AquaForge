@@ -1,6 +1,7 @@
 import SwiftUI
 
 extension Bitmap {
+	/// Rounded Aqua search field with a magnifying glass and, once there is text, a clear button.
 	public struct SearchField: View {
 		@Binding var text: String
 
@@ -19,6 +20,7 @@ extension Bitmap {
 					if !text.isEmpty {
 						Button { text = "" } label: { Bitmap.image("search_cancel").interpolation(.none) }
 							.buttonStyle(.plain)
+							.accessibilityLabel("Clear")
 					}
 				}
 				.padding(.leading, 4)

@@ -18,6 +18,7 @@ extension Vector {
 				.buttonStyle(GlyphRowStyle { pressed in
 					CheckboxGlyph(isOn: isOn, mixed: mixed, pressed: pressed)
 				})
+				.checkboxAccessibility(isOn: isOn, mixed: mixed)
 		}
 	}
 }

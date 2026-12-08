@@ -11,6 +11,9 @@ extension Bitmap {
 				Bitmap.image("spinner").rotationEffect(.degrees(Double(step) * 30))
 			}
 			.frame(width: 32, height: 32)
+			.accessibilityRepresentation {
+				ProgressView()
+			}
 		}
 	}
 }

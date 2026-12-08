@@ -11,6 +11,8 @@ extension Vector {
 				ctx.scaleBy(x: s, y: s)
 				SegmentGlyph.draw(width: canvasSize.width / s, leading: false, trailing: false, palette: .separator, context: &ctx)
 			}
+			// Decorative: the control drawing this glyph describes itself to VoiceOver.
+			.accessibilityHidden(true)
 		}
 	}
 }

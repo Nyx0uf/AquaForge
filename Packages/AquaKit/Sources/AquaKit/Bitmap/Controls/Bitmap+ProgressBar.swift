@@ -17,9 +17,10 @@ extension Bitmap {
 						Bitmap.image("prog_fill")
 							.resizable(resizingMode: .tile)
 							.interpolation(.none)
-							.frame(width: max(0, geo.size.width * value))
+							.frame(width: geo.size.width * min(max(value, 0), 1))
 					} else {
-						TimelineView(.animation) { ctx in
+						// 40 frames a second moves the 1x stripes exactly one pixel per frame.
+						TimelineView(.animation(minimumInterval: 1.0 / 40)) { ctx in
 							let t = ctx.date.timeIntervalSinceReferenceDate
 							let shift = CGFloat((t * 40).truncatingRemainder(dividingBy: 34))
 							Bitmap.image("prog_barber")
@@ -35,6 +36,13 @@ extension Bitmap {
 				.padding(.horizontal, 1)
 			}
 			.frame(height: 18)
+			.accessibilityRepresentation {
+				if let value {
+					ProgressView(value: min(max(value, 0), 1))
+				} else {
+					ProgressView()
+				}
+			}
 		}
 	}
 }

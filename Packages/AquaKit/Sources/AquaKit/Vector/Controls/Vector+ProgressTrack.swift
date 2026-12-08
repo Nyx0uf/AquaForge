@@ -28,7 +28,7 @@ extension Vector {
 				if let value {
 					let filled = CGRect(x: inner.minX, y: inner.minY, width: inner.width * min(max(value, 0), 1), height: inner.height)
 					ctx.fill(Path(filled), with: .linearGradient(
-						Gradient(stops: rows(Self.fill)),
+						Self.fillGradient,
 						startPoint: CGPoint(x: 0, y: inner.minY),
 						endPoint: CGPoint(x: 0, y: inner.maxY)
 					))
@@ -36,6 +36,8 @@ extension Vector {
 					Self.drawBarber(in: inner, phase: phase, context: &ctx)
 				}
 			}
+			// Decorative: the control drawing this glyph describes itself to VoiceOver.
+			.accessibilityHidden(true)
 		}
 
 		/// White track with a grey top edge, 1-point grey ends, and a translucent line underneath.
@@ -74,7 +76,7 @@ extension Vector {
 		static func drawBarber(in rect: CGRect, phase: CGFloat, context ctx: inout GraphicsContext) {
 			let vertical = (start: CGPoint(x: 0, y: rect.minY), end: CGPoint(x: 0, y: rect.maxY))
 			ctx.fill(Path(rect), with: .linearGradient(
-				Gradient(stops: rows(barberDark)),
+				barberDarkGradient,
 				startPoint: vertical.start,
 				endPoint: vertical.end
 			))
@@ -98,12 +100,17 @@ extension Vector {
 					mask.fill(bands, with: .color(.black))
 				}
 				layer.fill(Path(rect), with: .linearGradient(
-					Gradient(stops: rows(barberLight)),
+					barberLightGradient,
 					startPoint: vertical.start,
 					endPoint: vertical.end
 				))
 			}
 		}
+
+		/// Gradients built once from the sampled rows below, since the barber pole redraws every frame.
+		static let fillGradient = Gradient(stops: rows(fill))
+		static let barberDarkGradient = Gradient(stops: rows(barberDark))
+		static let barberLightGradient = Gradient(stops: rows(barberLight))
 
 		/// Blue fill down its 16 rows, from prog_fill.
 		static let fill: [UInt32] = [

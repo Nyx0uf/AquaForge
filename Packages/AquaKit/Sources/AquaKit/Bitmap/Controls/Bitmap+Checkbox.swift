@@ -20,6 +20,7 @@ extension Bitmap {
 					Bitmap.image(Self.assetName(isOn: isOn, mixed: mixed, pressed: pressed, isEnabled: isEnabled))
 						.interpolation(.none)
 				})
+				.checkboxAccessibility(isOn: isOn, mixed: mixed)
 		}
 
 		/// Name of the bundled 18×18 image for a checkbox state.
