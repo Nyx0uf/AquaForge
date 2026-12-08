@@ -58,6 +58,8 @@ extension Vector {
 			let maxX: CGFloat = trailing ? width - 2 : width + 3
 			let rect = CGRect(x: minX, y: glassTop, width: maxX - minX, height: glassHeight)
 			let radius: CGFloat = 4
+			// The rim stops partway round the bottom curve, short of where it meets the flat bottom.
+			let rimEnd: CGFloat = 3.3
 			let shape = UnevenRoundedRectangle(
 				topLeadingRadius: leading ? radius : 0,
 				bottomLeadingRadius: leading ? radius : 0,
@@ -65,11 +67,12 @@ extension Vector {
 				topTrailingRadius: trailing ? radius : 0
 			)
 
-			// 1. Tight drop shadow along the bottom edge.
+			// 1. Crisp drop shadow: a dark line under the bottom edge and around the lower curve of each
+			// rounded end, but only a faint halo up the ends.
 			ctx.drawLayer { layer in
-				layer.addFilter(.blur(radius: 0.7))
-				layer.translateBy(x: 0, y: 1)
-				layer.fill(shape.path(in: rect), with: .color(.black.opacity(0.8)))
+				layer.addFilter(.blur(radius: 0.5))
+				layer.translateBy(x: 0, y: 1.3)
+				layer.fill(shape.path(in: rect), with: .color(.black.opacity(0.64)))
 			}
 
 			// 2. Glass body: the sampled vertical gradient, shaded just inside the rounded ends.
@@ -98,22 +101,52 @@ extension Vector {
 				}
 			}
 
-			// 3. Rim: dark along the top, lightening down the rounded ends, gone at the bottom.
-			ctx.stroke(
-				shape.inset(by: 0.5).path(in: rect),
-				with: .linearGradient(
+			// 3. Rim: dark along the top, lightening down the rounded ends, darker again round the bottom
+			// curve. It stops partway round the
+			// bottom curve; the flat bottom edge has no rim of its own, only the shadow line under it.
+			ctx.drawLayer { r in
+				let flatMinX = leading ? rect.minX + rimEnd : rect.minX
+				let flatMaxX = trailing ? rect.maxX - rimEnd : rect.maxX
+				r.clip(to: Path(CGRect(x: flatMinX, y: rect.maxY - 1, width: flatMaxX - flatMinX, height: 1)), options: .inverse)
+				r.stroke(
+					shape.inset(by: 0.5).path(in: rect),
+					with: .linearGradient(
+						Gradient(stops: [
+							.init(color: p.rimTop, location: 0),
+							.init(color: p.rimTop, location: 0.05),
+							.init(color: p.rimSideTop, location: 0.2),
+							.init(color: p.rimSideBottom, location: 0.82),
+							.init(color: p.rimSideBottom, location: 0.93),
+							.init(color: p.rimSideBottom.mix(with: .black, by: 0.4), location: 1)
+						]),
+						startPoint: CGPoint(x: rect.midX, y: rect.minY),
+						endPoint: CGPoint(x: rect.midX, y: rect.maxY)
+					),
+					lineWidth: 1
+				)
+			}
+
+			// 4. Just above the bottom curve, the outermost column of each rounded end turns dark. Kept to
+			// that one column so the curve itself stays a clean one-pixel diagonal.
+			ctx.drawLayer { d in
+				d.clip(to: shape.path(in: rect))
+				let dark = p.rimSideBottom.mix(with: .black, by: 0.45)
+				let darkening = GraphicsContext.Shading.linearGradient(
 					Gradient(stops: [
-						.init(color: p.rimTop, location: 0),
-						.init(color: p.rimTop, location: 0.05),
-						.init(color: p.rimSideTop, location: 0.2),
-						.init(color: p.rimSideBottom, location: 0.85),
-						.init(color: p.rimSideBottom.opacity(0), location: 0.95)
+						.init(color: p.rimSideBottom.opacity(0), location: 0),
+						.init(color: dark, location: 0.55),
+						.init(color: dark.opacity(0.4), location: 1)
 					]),
-					startPoint: CGPoint(x: rect.midX, y: rect.minY),
-					endPoint: CGPoint(x: rect.midX, y: rect.maxY)
-				),
-				lineWidth: 1
-			)
+					startPoint: CGPoint(x: 0, y: rect.maxY - 4),
+					endPoint: CGPoint(x: 0, y: rect.maxY - 1)
+				)
+				if leading {
+					d.fill(Path(CGRect(x: rect.minX, y: rect.maxY - 5, width: 1, height: 5)), with: darkening)
+				}
+				if trailing {
+					d.fill(Path(CGRect(x: rect.maxX - 1, y: rect.maxY - 5, width: 1, height: 5)), with: darkening)
+				}
+			}
 		}
 	}
 }

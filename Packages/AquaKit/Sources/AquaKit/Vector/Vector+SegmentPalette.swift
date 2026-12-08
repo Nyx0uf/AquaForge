@@ -9,7 +9,7 @@ extension Vector {
 		public var rimTop: Color
 		/// Rim colour at the top of the rounded ends.
 		public var rimSideTop: Color
-		/// Rim colour near the bottom of the rounded ends, before it fades into the shadow.
+		/// Rim colour low on the rounded ends, before it darkens into the bottom curve.
 		public var rimSideBottom: Color
 		/// Shading just inside the rounded ends, strongest at the rim.
 		public var endShade: Color
@@ -26,7 +26,7 @@ extension Vector {
 		static func rows(_ colors: [UInt32]) -> [Gradient.Stop] {
 			colors.enumerated().map { index, hex in
 				let y = 2.5 + CGFloat(index) - SegmentGlyph.glassTop
-				return .init(color: Color(hex: hex), location: y / SegmentGlyph.glassHeight)
+				return .init(color: Color(artworkHex: hex), location: y / SegmentGlyph.glassHeight)
 			}
 		}
 
@@ -53,9 +53,9 @@ extension Vector {
 				0xFFFEFF,
 				0xFFFEFF
 			]),
-			rimTop: Color(hex: 0x6B6B6B),
-			rimSideTop: Color(hex: 0x7B7B7B),
-			rimSideBottom: Color(hex: 0xC2C2C2),
+			rimTop: Color(artworkHex: 0x6B6B6B),
+			rimSideTop: Color(artworkHex: 0x7B7B7B),
+			rimSideBottom: Color(artworkHex: 0xC2C2C2),
 			endShade: Color.black.opacity(0.07)
 		)
 
@@ -82,9 +82,9 @@ extension Vector {
 				0xDFDFDF,
 				0xE1E1E1
 			]),
-			rimTop: Color(hex: 0x5F5F5F),
-			rimSideTop: Color(hex: 0x666666),
-			rimSideBottom: Color(hex: 0xA4A4A4),
+			rimTop: Color(artworkHex: 0x5F5F5F),
+			rimSideTop: Color(artworkHex: 0x666666),
+			rimSideBottom: Color(artworkHex: 0xA4A4A4),
 			endShade: Color.black.opacity(0.07)
 		)
 
@@ -111,10 +111,10 @@ extension Vector {
 				0xD1FEFF,
 				0xC5F2FF
 			]),
-			rimTop: Color(hex: 0x242E8F),
-			rimSideTop: Color(hex: 0x043299),
-			rimSideBottom: Color(hex: 0x1C77C6),
-			endShade: Color(hex: 0x1060C0, opacity: 0.4)
+			rimTop: Color(artworkHex: 0x242E8F),
+			rimSideTop: Color(artworkHex: 0x043299),
+			rimSideBottom: Color(artworkHex: 0x1C77C6),
+			endShade: Color(artworkHex: 0x1060C0, opacity: 0.4)
 		)
 
 		/// Selected segment while pressed, from seg_blue_pressed.
@@ -140,10 +140,10 @@ extension Vector {
 				0xBDECF6,
 				0xB1DDF6
 			]),
-			rimTop: Color(hex: 0x152288),
-			rimSideTop: Color(hex: 0x042A90),
-			rimSideBottom: Color(hex: 0x0666B5),
-			endShade: Color(hex: 0x0050A8, opacity: 0.4)
+			rimTop: Color(artworkHex: 0x152288),
+			rimSideTop: Color(artworkHex: 0x042A90),
+			rimSideBottom: Color(artworkHex: 0x0666B5),
+			endShade: Color(artworkHex: 0x0050A8, opacity: 0.4)
 		)
 
 		/// The 1-point divider between segments, from seg_sep.
@@ -169,7 +169,7 @@ extension Vector {
 				0xDEDEDE,
 				0xE0E0E0
 			]),
-			rimTop: Color(hex: 0x5E5E5E),
+			rimTop: Color(artworkHex: 0x5E5E5E),
 			rimSideTop: .clear,
 			rimSideBottom: .clear
 		)
