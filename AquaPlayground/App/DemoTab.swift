@@ -9,16 +9,16 @@ enum DemoTab: Int, CaseIterable {
 	var title: String {
 		switch self {
 			case .bitmap:
-				"Bitmap"
+				"10.6 Originals"
 
 			case .vector:
-				"Vector"
+				"Vectorized"
 
 			case .compare:
-				"Compare"
+				"Side by Side"
 
 			case .retina:
-				"Retina"
+				"Retina Zoom"
 		}
 	}
 }

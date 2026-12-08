@@ -58,6 +58,7 @@ Custom Aqua window chrome: `WindowAccessor` (hides the system traffic lights),
 | Spinner | ✓ | ✓ |
 | Segmented control | ✓ | ✓ |
 | Search field | ✓ | ✓ |
+| Resize grip | ✓ | ✓ |
 
 ## Layout and conventions
 

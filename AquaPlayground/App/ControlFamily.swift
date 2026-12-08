@@ -6,10 +6,10 @@ enum ControlFamily: CaseIterable {
 	var title: String {
 		switch self {
 			case .bitmap:
-				"Bitmap"
+				"10.6 Original"
 
 			case .vector:
-				"Vector"
+				"Vectorized"
 		}
 	}
 }

@@ -14,14 +14,14 @@ struct DemoTitlebar: View {
 					.foregroundStyle(Color(white: 0.2))
 					.shadow(color: .white.opacity(0.8), radius: 0, y: 1)
 				HStack {
-					Bitmap.TrafficLights(window: window, dirty: model.dirty)
+					Vector.TrafficLights(window: window, dirty: model.dirty)
 					Spacer()
 				}
 				.padding(.leading, 8)
 			}
 			.frame(height: 22)
 
-			Bitmap.SegmentedControl(segments: DemoTab.allCases.map(\.title), selection: tabIndex)
+			Vector.SegmentedControl(segments: DemoTab.allCases.map(\.title), selection: tabIndex)
 				.padding(.bottom, 8)
 		}
 		.frame(maxWidth: .infinity)

@@ -76,7 +76,8 @@ Packages/AquaKit/
 
 - Put each struct, class, or enum in its own Swift file. Name files in a namespace `<Namespace>+<Type>.swift`; one target cannot hold two files with the same name.
 - `AquaPlayground/` is synchronized with `AquaPlayground.xcodeproj` and SwiftPM picks up everything under `Sources/AquaKit`, so never list files in `project.xcproj`.
-- The demo window has four tabs: Bitmap and Vector (`FamilyGallery`, every control in one family), Compare (`CompareTab`, both families side by side), and Retina (`RetinaTab`, each redrawn control at 1x and magnified 4x). Both families bind to the same `DemoModel`, so the tabs stay in sync.
+- The demo window has four tabs: 10.6 Originals and Vectorized (`FamilyGallery`, every control in one family), Side by Side (`CompareTab`, both families side by side), and Retina Zoom (`RetinaTab`, each redrawn control at 1x and magnified 4x). Both families bind to the same `DemoModel`, so the tabs stay in sync.
+- The window chrome (traffic lights, tab switcher, resize grip) uses the `Vector` family.
 - A new control gets a `DemoControl` case, a `<Control>Demo` view that switches on `ControlFamily` (showing `NotVectorizedYet` until the vector version exists), and a branch in `ControlDemo`; the galleries and Compare pick it up from there.
 - When adding a vector control, keep the bitmap one, give both the same API, replace `NotVectorizedYet` in its demo view, and update the status table in `Packages/AquaKit/README.md`.
 - Add documentation comments to types and properties that explain purpose, ownership, units, or lifecycle. Do not add comments that only restate the code.

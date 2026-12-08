@@ -1,7 +1,7 @@
 import AquaKit
 import SwiftUI
 
-/// Demo window: Snow Leopard chrome around four tabs: one per control family, a side-by-side comparison,
+/// Demo window: Snow Leopard chrome, drawn with the vector controls, around four tabs: one per control family, a side-by-side comparison,
 /// and a magnified Retina comparison.
 struct ContentView: View {
 	/// The hosting window, driven by the Aqua traffic lights.
@@ -18,7 +18,7 @@ struct ContentView: View {
 		.background(Color(white: 0.93))
 		.background(WindowAccessor(window: $window))
 		.overlay(alignment: .bottomTrailing) {
-			Bitmap.ResizeGrip().padding(1)
+			Vector.ResizeGrip().padding(1)
 		}
 		.ignoresSafeArea()
 		.foregroundStyle(.black)
