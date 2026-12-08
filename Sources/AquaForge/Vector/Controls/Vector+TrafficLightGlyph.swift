@@ -13,6 +13,8 @@ extension Vector {
 		var scale: CGFloat
 
 		/// `scale` multiplies the original 14×16-point size. `dirty` only shows on the close button.
+		@Environment(\.aquaAppearance) private var appearance
+
 		public init(
 			kind: TrafficLightKind,
 			pressed: Bool = false,
@@ -37,8 +39,12 @@ extension Vector {
 			Canvas { ctx, canvasSize in
 				let s = canvasSize.width / 14
 				ctx.scaleBy(x: s, y: s)
+				Graphite.apply(to: &ctx, when: appearance == .graphite && !grey, source: .windowButton)
 				let palette: TrafficLightPalette = if grey {
 					.inactive
+				} else if appearance == .graphite {
+					// Graphite window buttons are all the same grey: draw the close button's glass for each.
+					.close
 				} else {
 					switch kind {
 						case .close:

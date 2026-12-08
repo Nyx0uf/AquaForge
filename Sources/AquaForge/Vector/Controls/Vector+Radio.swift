@@ -6,6 +6,7 @@ extension Vector {
 		var isOn: Bool
 		var pressed: Bool
 		var size: CGFloat
+		@Environment(\.aquaAppearance) private var appearance
 
 		public init(isOn: Bool, pressed: Bool = false, size: CGFloat = 18) {
 			self.isOn = isOn
@@ -21,6 +22,7 @@ extension Vector {
 			Canvas { ctx, canvasSize in
 				let s = canvasSize.width / 18
 				ctx.scaleBy(x: s, y: s)
+				Graphite.apply(to: &ctx, when: appearance == .graphite && isOn)
 				// Half a point taller than wide: the original's glass runs one row lower than its rim suggests.
 				let rect = CGRect(x: 2, y: 1, width: 14, height: 14.5)
 				Glass.draw(

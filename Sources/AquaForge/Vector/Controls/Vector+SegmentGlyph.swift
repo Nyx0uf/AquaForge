@@ -13,6 +13,7 @@ extension Vector {
 		/// Top and height of the glass body in the 24-point design space.
 		nonisolated static let glassTop: CGFloat = 1
 		nonisolated static let glassHeight: CGFloat = 20
+		@Environment(\.aquaAppearance) private var appearance
 
 		public init(position: SegmentPosition, selected: Bool = false, pressed: Bool = false) {
 			self.position = position
@@ -24,6 +25,7 @@ extension Vector {
 			Canvas { ctx, canvasSize in
 				let s = canvasSize.height / 24
 				ctx.scaleBy(x: s, y: s)
+				Graphite.apply(to: &ctx, when: appearance == .graphite && selected)
 				let palette: SegmentPalette = switch (selected, pressed) {
 					case (true, true):
 						.bluePressed

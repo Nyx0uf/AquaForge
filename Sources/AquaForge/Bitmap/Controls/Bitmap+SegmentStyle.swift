@@ -12,9 +12,10 @@ extension Bitmap {
 
 		let position: Position
 		let selected: Bool
+		@Environment(\.aquaAppearance) private var appearance
 
 		func makeBody(configuration: Configuration) -> some View {
-			let base = selected ? "seg_blue" : "seg_clear"
+			let base = selected ? (appearance == .graphite ? "seg_graphite" : "seg_blue") : "seg_clear"
 			let p = configuration.isPressed ? "\(base)_pressed" : base
 			return configuration.label
 				.foregroundStyle(selected ? Color.white : Color.black)

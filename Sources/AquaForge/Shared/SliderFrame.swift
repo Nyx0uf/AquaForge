@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Layout, drag and keyboard behavior shared by `Bitmap.Slider` and `Vector.Slider`: a track inset by half a
-/// knob on each side, and a knob that follows the pointer or the arrow keys.
+/// Layout and drag behavior shared by `Bitmap.Slider` and `Vector.Slider`: a track inset by half a knob on
+/// each side, and a knob that follows the pointer.
 struct SliderFrame<Track: View, Knob: View>: View {
 	@Binding var value: Double
 	/// The values the slider spans, from its left end to its right end.
@@ -36,12 +36,6 @@ struct SliderFrame<Track: View, Knob: View>: View {
 			)
 		}
 		.frame(height: 22)
-		.focusable()
-		.onKeyPress(keys: [.leftArrow, .downArrow, .rightArrow, .upArrow]) { press in
-			let direction: Double = press.key == .leftArrow || press.key == .downArrow ? -1 : 1
-			value = Self.value(nudging: value, by: direction, in: range, step: step)
-			return .handled
-		}
 		// VoiceOver sees and adjusts a standard slider; the Aqua artwork is only drawn.
 		.accessibilityRepresentation {
 			if let step {
@@ -66,12 +60,6 @@ struct SliderFrame<Track: View, Knob: View>: View {
 	static func value(atFraction fraction: Double, in range: ClosedRange<Double>, step: Double?) -> Double {
 		let raw = range.lowerBound + min(max(fraction, 0), 1) * (range.upperBound - range.lowerBound)
 		return snapped(raw, in: range, step: step)
-	}
-
-	/// The value one arrow-key press away from `value`: one `step`, or a twentieth of the range when continuous.
-	static func value(nudging value: Double, by direction: Double, in range: ClosedRange<Double>, step: Double?) -> Double {
-		let increment = step ?? (range.upperBound - range.lowerBound) / 20
-		return snapped(value + direction * increment, in: range, step: step)
 	}
 
 	private static func snapped(_ value: Double, in range: ClosedRange<Double>, step: Double?) -> Double {

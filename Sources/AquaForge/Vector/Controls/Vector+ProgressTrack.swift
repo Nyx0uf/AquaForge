@@ -12,6 +12,7 @@ extension Vector {
 
 		/// Length of one light and one blue barber stripe, in design points.
 		nonisolated static let barberPeriod: CGFloat = 34
+		@Environment(\.aquaAppearance) private var appearance
 
 		public init(value: Double?, phase: CGFloat = 0) {
 			self.value = value
@@ -24,6 +25,8 @@ extension Vector {
 				ctx.scaleBy(x: s, y: s)
 				let width = max(canvasSize.width / s, 2)
 				Self.drawTrack(width: width, context: &ctx)
+				// Only the fill and the barber pole are coloured; the track stays neutral.
+				Graphite.apply(to: &ctx, when: appearance == .graphite)
 				let inner = CGRect(x: 1, y: 1, width: width - 2, height: 16)
 				if let value {
 					let filled = CGRect(x: inner.minX, y: inner.minY, width: inner.width * min(max(value, 0), 1), height: inner.height)

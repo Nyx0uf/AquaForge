@@ -16,8 +16,9 @@ struct DemoTitlebar: View {
 				HStack {
 					Vector.TrafficLights(window: window, dirty: model.dirty)
 					Spacer()
+					Vector.Checkbox(title: "Graphite", isOn: $model.graphite)
 				}
-				.padding(.leading, 8)
+				.padding(.horizontal, 8)
 			}
 			.frame(height: 22)
 

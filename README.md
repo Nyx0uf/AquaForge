@@ -51,6 +51,9 @@ As with SwiftUI's `Text`, titles written as string literals are looked up in you
 `String` values are shown as they are. The package's own strings (the search placeholder and VoiceOver labels)
 come from its `Localizable.xcstrings`.
 
+Graphite: `.aquaAppearance(.graphite)` switches both families to Snow Leopard's Graphite appearance. `Bitmap`
+draws the original Graphite artwork; `Vector` recolours its blue glass with a colour matrix fitted to that artwork.
+
 Custom Aqua window chrome: `WindowAccessor` (hides the system traffic lights),
 `Vector.TrafficLights(window:dirty:)`, `AquaTitlebarBackground()`, `Vector.ResizeGrip()`
 (or their `Bitmap` versions).

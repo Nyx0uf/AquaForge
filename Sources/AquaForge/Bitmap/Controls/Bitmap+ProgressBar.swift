@@ -5,6 +5,7 @@ extension Bitmap {
 	public struct ProgressBar: View {
 		var value: Double?
 		@Environment(\.accessibilityReduceMotion) private var reduceMotion
+		@Environment(\.aquaAppearance) private var appearance
 
 		public init(value: Double?) {
 			self.value = value
@@ -15,7 +16,7 @@ extension Bitmap {
 				ThreeSlice("prog_track", height: 18)
 				GeometryReader { geo in
 					if let value {
-						Bitmap.image("prog_fill")
+						Bitmap.image(appearance == .graphite ? "prog_fill_graphite" : "prog_fill")
 							.resizable(resizingMode: .tile)
 							.interpolation(.none)
 							.frame(width: geo.size.width * min(max(value, 0), 1))
@@ -25,7 +26,7 @@ extension Bitmap {
 						TimelineView(.animation(minimumInterval: 1.0 / 40, paused: reduceMotion)) { ctx in
 							let t = ctx.date.timeIntervalSinceReferenceDate
 							let shift = CGFloat((t * 40).truncatingRemainder(dividingBy: 34))
-							Bitmap.image("prog_barber")
+							Bitmap.image(appearance == .graphite ? "prog_barber_graphite" : "prog_barber")
 								.resizable(resizingMode: .tile)
 								.interpolation(.none)
 								.frame(width: geo.size.width + 34)

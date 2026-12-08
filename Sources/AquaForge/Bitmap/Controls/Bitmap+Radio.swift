@@ -5,6 +5,7 @@ extension Bitmap {
 	public struct Radio: View {
 		var isOn: Bool
 		var pressed: Bool
+		@Environment(\.aquaAppearance) private var appearance
 
 		public init(isOn: Bool, pressed: Bool = false) {
 			self.isOn = isOn
@@ -12,12 +13,14 @@ extension Bitmap {
 		}
 
 		public var body: some View {
-			Bitmap.image(Self.assetName(isOn: isOn, pressed: pressed)).interpolation(.none)
+			Bitmap.image(Self.assetName(isOn: isOn, pressed: pressed, appearance: appearance)).interpolation(.none)
 		}
 
-		public static func assetName(isOn: Bool, pressed: Bool = false) -> String {
-			isOn
-				? (pressed ? "rb_blue_on+pressed" : "rb_blue_active+on")
+		/// Name of the bundled 18×18 image for a radio state.
+		public static func assetName(isOn: Bool, pressed: Bool = false, appearance: AquaAppearance = .blue) -> String {
+			let tint = appearance == .graphite ? "graphite" : "blue"
+			return isOn
+				? (pressed ? "rb_\(tint)_on+pressed" : "rb_\(tint)_active+on")
 				: (pressed ? "rb_clear_off+pressed" : "rb_clear_active+off")
 		}
 	}

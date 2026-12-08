@@ -21,6 +21,7 @@ struct ContentView: View {
 			Vector.ResizeGrip().padding(1)
 		}
 		.ignoresSafeArea()
+		.aquaAppearance(model.graphite ? .graphite : .blue)
 		.foregroundStyle(.black)
 		.preferredColorScheme(.light) // Aqua predates dark mode
 	}

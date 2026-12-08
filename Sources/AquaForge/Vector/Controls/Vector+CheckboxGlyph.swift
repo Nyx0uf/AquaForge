@@ -9,6 +9,7 @@ extension Vector {
 		var pressed: Bool
 		var size: CGFloat
 		@Environment(\.isEnabled) private var isEnabled
+		@Environment(\.aquaAppearance) private var appearance
 
 		public init(isOn: Bool, mixed: Bool = false, pressed: Bool = false, size: CGFloat = 18) {
 			self.isOn = isOn
@@ -21,6 +22,7 @@ extension Vector {
 			Canvas { ctx, canvasSize in
 				let s = canvasSize.width / 18
 				ctx.scaleBy(x: s, y: s)
+				Graphite.apply(to: &ctx, when: appearance == .graphite && isEnabled && (isOn || mixed))
 				if isEnabled {
 					drawEnabled(in: &ctx)
 				} else {
