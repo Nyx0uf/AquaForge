@@ -12,7 +12,7 @@ extension Vector {
 		var pulse: Double
 
 		/// Capsule of the glass body in the 32-point design space; x is the inset from each end.
-		nonisolated static let glassRect = CGRect(x: 5.75, y: 4, width: 0, height: 20)
+		nonisolated static let glassRect = CGRect(x: 5.25, y: 4, width: 0, height: 20)
 
 		public init(isDefault: Bool = false, pressed: Bool = false, isEnabled: Bool = true, pulse: Double = 0) {
 			self.isDefault = isDefault
@@ -57,12 +57,13 @@ extension Vector {
 		static func draw(in rect: CGRect, palette p: PushButtonPalette, shadow: Bool = true, context ctx: inout GraphicsContext) {
 			let capsule = Path(roundedRect: rect, cornerRadius: rect.height / 2)
 
-			// 1. Tight drop shadow along the bottom edge.
+			// 1. Crisp drop shadow: it darkens the lower curve of each end and leaves a dark line under the
+			// bottom edge (alpha 0.61, then 0.24, in the original), but only a faint halo up the ends.
 			if shadow {
 				ctx.drawLayer { layer in
-					layer.addFilter(.blur(radius: 0.8))
-					layer.translateBy(x: 0, y: 1)
-					layer.fill(capsule, with: .color(.black.opacity(0.85)))
+					layer.addFilter(.blur(radius: 0.6))
+					layer.translateBy(x: 0, y: 1.2)
+					layer.fill(capsule, with: .color(.black.opacity(0.72)))
 				}
 			}
 

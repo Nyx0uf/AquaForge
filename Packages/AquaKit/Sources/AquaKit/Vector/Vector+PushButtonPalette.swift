@@ -2,6 +2,7 @@ import SwiftUI
 
 extension Vector {
 	/// Colours of one push button look, sampled from the 20×32 / 8×32 `push_*` slices.
+	/// Colours use the artwork initializers so they reach the screen at the PNG's values.
 	public struct PushButtonPalette: Sendable {
 		/// Vertical body gradient, one stop per pixel row of the original (rows 5…23 below the rim).
 		public var fill: [Gradient.Stop]
@@ -23,7 +24,7 @@ extension Vector {
 		static func rows(_ colors: [UInt32], opacity: Double = 1) -> [Gradient.Stop] {
 			colors.enumerated().map { index, hex in
 				let y = 5.5 + CGFloat(index) - PushButtonGlyph.glassRect.minY
-				return .init(color: Color(hex: hex, opacity: opacity), location: y / PushButtonGlyph.glassRect.height)
+				return .init(color: Color(artworkHex: hex, opacity: opacity), location: y / PushButtonGlyph.glassRect.height)
 			}
 		}
 
@@ -50,8 +51,8 @@ extension Vector {
 				0xFFFEFF,
 				0xFFFEFF
 			]),
-			rimTop: Color(hex: 0x5B5B5B),
-			rimSide: Color(hex: 0x7E7E7E),
+			rimTop: Color(artworkHex: 0x5B5B5B),
+			rimSide: Color(artworkHex: 0x7E7E7E),
 			endShade: Color.black.opacity(0.2)
 		)
 
@@ -78,9 +79,9 @@ extension Vector {
 				0xD1FBFF,
 				0xD9FEFF
 			]),
-			rimTop: Color(hex: 0x3D47A5),
-			rimSide: Color(hex: 0x3259A2),
-			endShade: Color(hex: 0x2060C0, opacity: 0.32)
+			rimTop: Color(artworkHex: 0x3D47A5),
+			rimSide: Color(artworkHex: 0x3259A2),
+			endShade: Color(artworkHex: 0x2060C0, opacity: 0.32)
 		)
 
 		/// Default button at the darkest point of its pulse, from push_blue_pulsed.
@@ -106,9 +107,9 @@ extension Vector {
 				0xBCE8FF,
 				0xC4F0FF
 			]),
-			rimTop: Color(hex: 0x05198C),
-			rimSide: Color(hex: 0x1D4193),
-			endShade: Color(hex: 0x1050B0, opacity: 0.32)
+			rimTop: Color(artworkHex: 0x05198C),
+			rimSide: Color(artworkHex: 0x1D4193),
+			endShade: Color(artworkHex: 0x1050B0, opacity: 0.32)
 		)
 
 		/// Pressed button, from push_blue_pressed.
@@ -134,9 +135,9 @@ extension Vector {
 				0xACDAF7,
 				0xB4E2F7
 			]),
-			rimTop: Color(hex: 0x05198C),
-			rimSide: Color(hex: 0x12398D),
-			endShade: Color(hex: 0x0040A0, opacity: 0.35)
+			rimTop: Color(artworkHex: 0x05198C),
+			rimSide: Color(artworkHex: 0x12398D),
+			endShade: Color(artworkHex: 0x0040A0, opacity: 0.35)
 		)
 
 		/// Disabled button, from push_clear_disabled: flat grey, drawn at half opacity by the glyph.
@@ -162,8 +163,8 @@ extension Vector {
 				0x919191,
 				0x919191
 			]),
-			rimTop: Color(hex: 0x313131),
-			rimSide: Color(hex: 0x3B3B3B),
+			rimTop: Color(artworkHex: 0x313131),
+			rimSide: Color(artworkHex: 0x3B3B3B),
 			endShade: Color.black.opacity(0.05)
 		)
 	}
