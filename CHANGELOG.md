@@ -39,7 +39,3 @@ Every control comes in two families with the same API, so a call site switches b
 `Demo/AquaPlayground.xcodeproj` shows every control in four tabs: 10.6 Originals, Vectorized, Side by Side,
 and Retina Zoom (each redrawn control at 1x and magnified 4x). Its own window chrome uses the vector controls.
 The demo is not part of the package.
-
-### Notes
-
-- The bitmap family ships Apple's original artwork. Check its licensing before distributing an app that uses it.

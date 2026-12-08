@@ -4,7 +4,8 @@ Snow Leopard (10.6) Aqua controls for SwiftUI on macOS 26+.
 
 Two families with the same API, so a call site can switch by changing the prefix:
 
-- **`Bitmap.*`**: drawn from the original 1x PNGs (pixel-exact, soft on Retina).
+- **`Bitmap.*`**: drawn from the original 1x PNGs, extracted from the Mac OS X 10.6 Snow Leopard install media
+  (pixel-exact, soft on Retina).
 - **`Vector.*`**: redrawn with `Canvas`, sharp at any scale.
 
 ## Install
@@ -84,7 +85,8 @@ Demo/                    AquaPlayground, the demo app (not part of the package)
   with an explicit `public init` (memberwise inits are internal and not visible to apps).
 - Vector controls draw in the original pixel design space (e.g. 18×18) and scale by `size / designSize`.
 
-The artwork is Apple's; check its licensing before shipping AquaForge in a distributed app.
+The bitmap artwork comes from the original Snow Leopard install media and is Apple's; check its licensing
+before shipping AquaForge in a distributed app.
 
 Release notes are in [CHANGELOG.md](CHANGELOG.md).
 
@@ -94,17 +96,3 @@ Release notes are in [CHANGELOG.md](CHANGELOG.md).
 finds that package by its folder name, so keep the clone in a folder named `AquaForge` (the default). Its
 window has four tabs: 10.6 Originals and Vectorized (every control in one family), Side by Side (both
 families together), and Retina Zoom (each redrawn control at 1x and magnified 4x).
-
-## Tooling
-
-Same setup as MaCave, Kiroshi, Altly and Esper: SwiftFormat and SwiftLint (shared configs, also run as build
-phases), `make format` / `make check`, git-flow branches, and Claude Code hooks and a `build` skill
-(see [AGENTS.md](AGENTS.md)).
-
-```bash
-/usr/bin/make check
-```
-
-```bash
-.claude/skills/build/scripts/build.sh
-```
