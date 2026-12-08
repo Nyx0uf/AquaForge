@@ -8,6 +8,7 @@ extension Bitmap {
 		@Binding var isOn: Bool
 		var mixed: Bool
 		@Environment(\.isEnabled) private var isEnabled
+		@Environment(\.aquaAppearance) private var appearance
 
 		/// Creates a checkbox whose title is looked up in the app's string table.
 		public init(title: LocalizedStringKey, isOn: Binding<Bool>, mixed: Bool = false) {
@@ -28,17 +29,24 @@ extension Bitmap {
 		public var body: some View {
 			Button { isOn.toggle() } label: { title }
 				.buttonStyle(GlyphRowStyle { pressed in
-					Bitmap.image(Self.assetName(isOn: isOn, mixed: mixed, pressed: pressed, isEnabled: isEnabled))
+					Bitmap.image(Self.assetName(isOn: isOn, mixed: mixed, pressed: pressed, isEnabled: isEnabled, appearance: appearance))
 						.interpolation(.none)
 				})
 				.checkboxAccessibility(isOn: isOn, mixed: mixed)
 		}
 
 		/// Name of the bundled 18×18 image for a checkbox state.
-		public static func assetName(isOn: Bool, mixed: Bool = false, pressed: Bool = false, isEnabled: Bool = true) -> String {
+		public static func assetName(
+			isOn: Bool,
+			mixed: Bool = false,
+			pressed: Bool = false,
+			isEnabled: Bool = true,
+			appearance: AquaAppearance = .blue
+		) -> String {
+			let tint = appearance == .graphite ? "graphite" : "blue"
 			if !isEnabled { return "cb_clear_disabled+\(isOn ? "onchecked" : "off")" }
-			if mixed { return pressed ? "cb_blue_mixed+pressed" : "cb_blue_active+mixed" }
-			if isOn { return pressed ? "cb_blue_onchecked+pressed" : "cb_blue_active+onchecked" }
+			if mixed { return pressed ? "cb_\(tint)_mixed+pressed" : "cb_\(tint)_active+mixed" }
+			if isOn { return pressed ? "cb_\(tint)_onchecked+pressed" : "cb_\(tint)_active+onchecked" }
 			return pressed ? "cb_clear_off+pressed" : "cb_clear_active+off"
 		}
 	}

@@ -13,6 +13,8 @@ extension Vector {
 		var scale: CGFloat
 
 		/// `scale` multiplies the original 14×16-point size. `dirty` only shows on the close button.
+		@Environment(\.aquaAppearance) private var appearance
+
 		public init(
 			kind: TrafficLightKind,
 			pressed: Bool = false,
@@ -37,26 +39,12 @@ extension Vector {
 			Canvas { ctx, canvasSize in
 				let s = canvasSize.width / 14
 				ctx.scaleBy(x: s, y: s)
-				let palette: TrafficLightPalette = if grey {
-					.inactive
-				} else {
-					switch kind {
-						case .close:
-							.close
-
-						case .minimize:
-							.minimize
-
-						case .zoom:
-							.zoom
-					}
-				}
+				let palette = Self.palette(kind: kind, pressed: pressed, hovering: hovering, grey: grey, appearance: appearance)
 				let showsSymbol = pressed || hovering
 				Self.draw(
 					palette: palette,
 					symbol: showsSymbol ? kind : nil,
 					dot: !showsSymbol && !grey && dirty && kind == .close,
-					pressed: pressed,
 					context: &ctx
 				)
 			}
@@ -67,21 +55,51 @@ extension Vector {
 			.accessibilityHidden(true)
 		}
 
+		/// Each state of each button has its own palette, fitted to its artwork: pressed and rollover are not
+		/// derived from the resting colours, and Graphite is not derived from blue.
+		private static func palette(
+			kind: TrafficLightKind,
+			pressed: Bool,
+			hovering: Bool,
+			grey: Bool,
+			appearance: AquaAppearance
+		) -> TrafficLightPalette {
+			let states: (normal: TrafficLightPalette, rollover: TrafficLightPalette, pressed: TrafficLightPalette, inactive: TrafficLightPalette) = switch (appearance, kind) {
+				case (.blue, .close):
+					(.close, .closeRollover, .closePressed, .inactiveClose)
+
+				case (.blue, .minimize):
+					(.minimize, .minimizeRollover, .minimizePressed, .inactiveMinimize)
+
+				case (.blue, .zoom):
+					(.zoom, .zoomRollover, .zoomPressed, .inactiveZoom)
+
+				case (.graphite, .close):
+					(.graphiteClose, .graphiteCloseRollover, .graphiteClosePressed, .graphiteInactiveClose)
+
+				case (.graphite, .minimize):
+					(.graphiteMinimize, .graphiteMinimizeRollover, .graphiteMinimizePressed, .graphiteInactiveMinimize)
+
+				case (.graphite, .zoom):
+					(.graphiteZoom, .graphiteZoomRollover, .graphiteZoomPressed, .graphiteInactiveZoom)
+			}
+			return grey ? states.inactive : pressed ? states.pressed : hovering ? states.rollover : states.normal
+		}
+
 		static func draw(
 			palette p: TrafficLightPalette,
 			symbol: TrafficLightKind?,
 			dot: Bool,
-			pressed: Bool,
 			context ctx: inout GraphicsContext
 		) {
-			let rect = CGRect(x: 0, y: 0, width: 14, height: 14)
+			let rect = CGRect(x: 0.15, y: 0.15, width: 13.7, height: 13.7)
 			let circle = Path(ellipseIn: rect)
 			let center = CGPoint(x: 7, y: 7)
 
 			// 1. Grey shadow peeking out under the bottom edge.
 			ctx.drawLayer { layer in
-				layer.addFilter(.blur(radius: 0.7))
-				layer.translateBy(x: 0, y: 1.35)
+				layer.addFilter(.blur(radius: 0.55))
+				layer.translateBy(x: 0, y: 1.57)
 				layer.fill(circle, with: .color(p.shadow))
 			}
 
@@ -101,7 +119,7 @@ extension Vector {
 				))
 				g.drawLayer { shine in
 					shine.addFilter(.blur(radius: 0.5))
-					let highlight = CGRect(x: 5.1, y: 1.8, width: 3.8, height: 4.4)
+					let highlight = CGRect(x: 5.1, y: 1.9, width: 3.95, height: 3.95)
 					shine.fill(Path(ellipseIn: highlight), with: .linearGradient(
 						Gradient(stops: [
 							.init(color: .white.opacity(p.highlight), location: 0),
@@ -136,26 +154,23 @@ extension Vector {
 				} else if dot {
 					g.fill(Path(ellipseIn: CGRect(x: 4, y: 4, width: 6, height: 6)), with: .color(Color(artworkHex: 0x862C27)))
 				}
-				if pressed {
-					g.fill(circle, with: .color(.black.opacity(0.13)))
-				}
+				// 5. Rim: dark at the top, lighter and greyer at the bottom. Drawn inside the clipped layer, so the
+				// outer edge is anti-aliased once rather than by both the body and the stroke.
+				g.stroke(
+					Path(ellipseIn: rect.insetBy(dx: 0.5, dy: 0.5)),
+					with: .linearGradient(
+						Gradient(stops: [
+							.init(color: p.rimTop, location: 0),
+							.init(color: p.rimSide, location: 0.45),
+							.init(color: p.rimBottom, location: 0.8),
+							.init(color: p.rimBottom.opacity(0), location: 1)
+						]),
+						startPoint: CGPoint(x: 7, y: 0),
+						endPoint: CGPoint(x: 7, y: 14)
+					),
+					lineWidth: 1
+				)
 			}
-
-			// 5. Rim: dark at the top, lighter and greyer at the bottom.
-			ctx.stroke(
-				Path(ellipseIn: rect.insetBy(dx: 0.5, dy: 0.5)),
-				with: .linearGradient(
-					Gradient(stops: [
-						.init(color: p.rimTop, location: 0),
-						.init(color: p.rimSide, location: 0.45),
-						.init(color: p.rimBottom, location: 0.8),
-						.init(color: p.rimBottom.opacity(0), location: 1)
-					]),
-					startPoint: CGPoint(x: 7, y: 0),
-					endPoint: CGPoint(x: 7, y: 14)
-				),
-				lineWidth: 1
-			)
 		}
 
 		private static func drawSymbol(_ kind: TrafficLightKind, color: Color, context ctx: inout GraphicsContext) {
@@ -169,7 +184,9 @@ extension Vector {
 					ctx.stroke(cross, with: .color(color), lineWidth: 1.5)
 
 				case .minimize:
-					ctx.fill(Path(CGRect(x: 3.5, y: 6, width: 7, height: 2)), with: .color(color))
+					ctx.fill(Path(CGRect(x: 3.2, y: 6, width: 7.6, height: 2)), with: .color(color))
+					// The artwork's bar casts a soft shadow on the row below it.
+					ctx.fill(Path(CGRect(x: 3.2, y: 8, width: 7.6, height: 1)), with: .color(.black.opacity(0.2)))
 
 				case .zoom:
 					ctx.fill(Path(CGRect(x: 3, y: 6, width: 8, height: 2)), with: .color(color))

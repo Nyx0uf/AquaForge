@@ -6,6 +6,7 @@ extension Bitmap {
 		let hovering: Bool
 		let inactive: Bool
 		let dirty: Bool
+		@Environment(\.aquaAppearance) private var appearance
 
 		func makeBody(configuration: Configuration) -> some View {
 			let state = if configuration.isPressed {
@@ -19,7 +20,8 @@ extension Bitmap {
 			} else {
 				"Untagged"
 			}
-			return Bitmap.image("tl_\(kind)_\(state)").interpolation(.none)
+			let prefix = appearance == .graphite ? "tl_graphite" : "tl"
+			return Bitmap.image("\(prefix)_\(kind)_\(state)").interpolation(.none)
 		}
 	}
 }

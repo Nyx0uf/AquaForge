@@ -8,6 +8,7 @@ extension Bitmap {
 		let enabled: Bool
 		@Environment(\.controlActiveState) private var activeState
 		@Environment(\.accessibilityReduceMotion) private var reduceMotion
+		@Environment(\.aquaAppearance) private var appearance
 
 		var body: some View {
 			// With Reduce Motion the default button stays solid blue instead of pulsing.
@@ -15,8 +16,10 @@ extension Bitmap {
 			let resting = PushButtonStyle.assetPrefix(
 				isDefault: isDefault && activeState != .inactive,
 				pressed: pressed,
-				isEnabled: enabled
+				isEnabled: enabled,
+				appearance: appearance
 			)
+			let tint = appearance == .graphite ? "graphite" : "blue"
 			ZStack {
 				if throbbing {
 					// Cross-fade blue ↔ pulsed artwork. The fade takes 1.8 s, so 30 frames a second is plenty.
@@ -24,8 +27,8 @@ extension Bitmap {
 						let t = ctx.date.timeIntervalSinceReferenceDate
 						let phase = (sin(t * .pi / 0.9) + 1) / 2
 						ZStack {
-							ThreeSlice("push_blue_Untagged", height: 32)
-							ThreeSlice("push_blue_pulsed", height: 32).opacity(phase)
+							ThreeSlice("push_\(tint)_Untagged", height: 32)
+							ThreeSlice("push_\(tint)_pulsed", height: 32).opacity(phase)
 						}
 					}
 				} else {

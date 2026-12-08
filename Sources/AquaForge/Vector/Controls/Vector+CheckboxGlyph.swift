@@ -9,6 +9,7 @@ extension Vector {
 		var pressed: Bool
 		var size: CGFloat
 		@Environment(\.isEnabled) private var isEnabled
+		@Environment(\.aquaAppearance) private var appearance
 
 		public init(isOn: Bool, mixed: Bool = false, pressed: Bool = false, size: CGFloat = 18) {
 			self.isOn = isOn
@@ -42,13 +43,37 @@ extension Vector {
 		/// original (darker over the glass's waist, and see-through where the check overshoots the box).
 		private static let markColor = Color.black.opacity(0.78)
 
+		/// The glass for an enabled box in the given state and appearance.
+		private static func palette(filled: Bool, pressed: Bool, appearance: AquaAppearance) -> GlassPalette {
+			switch (filled, pressed, appearance) {
+				case (false, false, _):
+					.checkboxClear
+
+				case (false, true, _):
+					.checkboxClearPressed
+
+				case (true, false, .blue):
+					.checkboxBlue
+
+				case (true, true, .blue):
+					.checkboxBluePressed
+
+				case (true, false, .graphite):
+					.checkboxGraphite
+
+				case (true, true, .graphite):
+					.checkboxGraphitePressed
+			}
+		}
+
 		private func drawEnabled(in ctx: inout GraphicsContext) {
 			let filled = isOn || mixed
 			Glass.draw(
 				Self.boxPath,
 				in: Self.box,
-				palette: filled ? .checkboxBlue : .checkboxClear,
-				pressed: pressed,
+				palette: Self.palette(filled: filled, pressed: pressed, appearance: appearance),
+				// Each state has its own fitted palette, pressed ones included.
+				pressed: false,
 				shadow: .crisp,
 				rimWidth: Self.rimWidth,
 				context: &ctx

@@ -8,11 +8,11 @@ extension Bitmap {
 		let range: ClosedRange<Double>
 		/// Distance between allowed values, or `nil` for a continuous slider.
 		let step: Double?
+		@Environment(\.aquaAppearance) private var appearance
 
 		/// - Parameters:
 		///   - range: the values from the left end to the right end, 0...1 by default.
-		///   - step: distance between allowed values, and how far an arrow key moves the knob; `nil` for a
-		///     continuous slider, whose arrow keys move a twentieth of the range.
+		///   - step: distance between allowed values, or `nil` for a continuous slider.
 		public init(value: Binding<Double>, in range: ClosedRange<Double> = 0...1, step: Double? = nil) {
 			self._value = value
 			self.range = range
@@ -23,13 +23,14 @@ extension Bitmap {
 			SliderFrame(value: $value, range: range, step: step, knobSize: 21) {
 				ThreeSlice("slider_track", height: 5)
 			} knob: { pressed in
-				Bitmap.image(Self.knobAssetName(pressed: pressed)).interpolation(.none)
+				Bitmap.image(Self.knobAssetName(pressed: pressed, appearance: appearance)).interpolation(.none)
 			}
 		}
 
 		/// Name of the bundled 21×21 knob image.
-		public static func knobAssetName(pressed: Bool) -> String {
-			pressed ? "slider_knob_pressed" : "slider_knob_active"
+		public static func knobAssetName(pressed: Bool, appearance: AquaAppearance = .blue) -> String {
+			let tint = appearance == .graphite ? "_graphite" : ""
+			return pressed ? "slider_knob\(tint)_pressed" : "slider_knob\(tint)_active"
 		}
 	}
 }

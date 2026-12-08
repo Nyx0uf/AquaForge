@@ -18,4 +18,6 @@ final class DemoModel {
 	var segment = 1
 	/// Whether the barber pole and spinner are animating.
 	var busy = true
+	/// Draws the vector controls, window chrome included, in Graphite instead of blue.
+	var graphite = false
 }

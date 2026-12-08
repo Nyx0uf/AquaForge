@@ -4,10 +4,11 @@
 
 ### Added
 
-- `Slider` takes a range and an optional step (`Slider(value:in:step:)`), snaps to the step while dragging,
-  and moves with the arrow keys once focused.
+- `Slider` takes a range and an optional step (`Slider(value:in:step:)`) and snaps to the step while dragging.
 - Titles of `Checkbox`, `RadioGroup` and `SegmentedControl` written as string literals are looked up in the
   app's string table, as with SwiftUI's `Text`; `String` values are shown as they are.
+- Graphite appearance: `.aquaAppearance(.graphite)`. `Bitmap` uses Snow Leopard's Graphite artwork (38 more PNGs);
+  `Vector` recolours its blue glass with a colour matrix fitted to that artwork.
 - The package's own strings (search placeholder, VoiceOver labels) come from its `Localizable.xcstrings`.
 - The code is available under the MIT License; Apple's artwork is not covered by it.
 

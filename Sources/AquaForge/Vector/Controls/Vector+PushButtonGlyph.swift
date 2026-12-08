@@ -13,6 +13,7 @@ extension Vector {
 
 		/// Capsule of the glass body in the 32-point design space; x is the inset from each end.
 		nonisolated static let glassRect = CGRect(x: 5.25, y: 4, width: 0, height: 20)
+		@Environment(\.aquaAppearance) private var appearance
 
 		public init(isDefault: Bool = false, pressed: Bool = false, isEnabled: Bool = true, pulse: Double = 0) {
 			self.isDefault = isDefault
@@ -25,6 +26,7 @@ extension Vector {
 			Canvas { ctx, canvasSize in
 				let s = canvasSize.height / 32
 				ctx.scaleBy(x: s, y: s)
+				Graphite.apply(to: &ctx, when: appearance == .graphite && isEnabled && (pressed || isDefault), source: .pushButton, pressed: pressed)
 				let width = canvasSize.width / s
 				let rect = CGRect(
 					x: Self.glassRect.minX,
