@@ -39,7 +39,6 @@ extension Vector {
 			Canvas { ctx, canvasSize in
 				let s = canvasSize.width / 14
 				ctx.scaleBy(x: s, y: s)
-				let palette = Self.palette(kind: kind, pressed: pressed, hovering: hovering, grey: grey, appearance: appearance)
 				let showsSymbol = pressed || hovering
 				Self.draw(
 					palette: palette,
@@ -57,13 +56,12 @@ extension Vector {
 
 		/// Each state of each button has its own palette, fitted to its artwork: pressed and rollover are not
 		/// derived from the resting colours, and Graphite is not derived from blue.
-		private static func palette(
-			kind: TrafficLightKind,
-			pressed: Bool,
-			hovering: Bool,
-			grey: Bool,
-			appearance: AquaAppearance
-		) -> TrafficLightPalette {
+		private var palette: TrafficLightPalette {
+			// Unsaved changes darken the whole close button, not just its centre.
+			if dirty, kind == .close, !pressed, !hovering, !grey {
+				return appearance == .graphite ? .graphiteCloseDirty : .closeDirty
+			}
+
 			let states: (normal: TrafficLightPalette, rollover: TrafficLightPalette, pressed: TrafficLightPalette, inactive: TrafficLightPalette) = switch (appearance, kind) {
 				case (.blue, .close):
 					(.close, .closeRollover, .closePressed, .inactiveClose)
@@ -152,7 +150,7 @@ extension Vector {
 				if let symbol {
 					drawSymbol(symbol, color: p.symbol, context: &g)
 				} else if dot {
-					g.fill(Path(ellipseIn: CGRect(x: 4, y: 4, width: 6, height: 6)), with: .color(Color(artworkHex: 0x862C27)))
+					g.fill(Path(ellipseIn: CGRect(x: 4, y: 4, width: 6, height: 6)), with: .color(p.dot))
 				}
 				// 5. Rim: dark at the top, lighter and greyer at the bottom. Drawn inside the clipped layer, so the
 				// outer edge is anti-aliased once rather than by both the body and the stroke.

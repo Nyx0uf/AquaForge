@@ -314,6 +314,33 @@ extension Vector.TrafficLightPalette {
 		shadow: Color(artworkHex: 0x5F5F5F, opacity: 0.80)
 	)
 
+	/// From tl_close_dirty.
+	public static let closeDirty = Vector.TrafficLightPalette(
+		fill: rows([
+			0x89484A,
+			0xAF3F40,
+			0xC73335,
+			0xDC3133,
+			0xEF3536,
+			0xF74040,
+			0xFF4F4F,
+			0xFF5C5C,
+			0xFF6566,
+			0xFF7071,
+			0xF17E7E,
+			0xD19BA0,
+			0xAE8686
+		]),
+		rimTop: Color(artworkHex: 0x8E3535),
+		rimSide: Color(artworkHex: 0x9B3134),
+		rimBottom: Color(artworkHex: 0xAB5B5B),
+		symbol: Color(artworkHex: 0x9B3A35),
+		glow: Color(artworkHex: 0xFE8F91),
+		highlight: 1.000,
+		shadow: Color(artworkHex: 0x777777, opacity: 0.80),
+		dot: Color(artworkHex: 0x8B3333)
+	)
+
 	/// From tl_graphite_close_Untagged.
 	public static let graphiteClose = Vector.TrafficLightPalette(
 		fill: rows([
@@ -624,5 +651,32 @@ extension Vector.TrafficLightPalette {
 		glow: Color(artworkHex: 0x9A9B9A),
 		highlight: 0.338,
 		shadow: Color(artworkHex: 0x5F5F5F, opacity: 0.80)
+	)
+
+	/// From tl_graphite_close_dirty.
+	public static let graphiteCloseDirty = Vector.TrafficLightPalette(
+		fill: rows([
+			0x656A76,
+			0x727880,
+			0x888E95,
+			0x979CA1,
+			0xA3A7AC,
+			0xADB2B6,
+			0xB8BCC0,
+			0xC3C6CA,
+			0xCACDD1,
+			0xD3D6DB,
+			0xCFD3D9,
+			0xBBBDCE,
+			0x616162
+		]),
+		rimTop: Color(artworkHex: 0x4A515C),
+		rimSide: Color(artworkHex: 0x71798A),
+		rimBottom: Color(artworkHex: 0x7B8390),
+		symbol: Color(artworkHex: 0x9B3A35),
+		glow: Color(artworkHex: 0xDADBDF),
+		highlight: 1.000,
+		shadow: Color(artworkHex: 0x797979, opacity: 0.80),
+		dot: Color(artworkHex: 0x696F79)
 	)
 }

@@ -20,6 +20,8 @@ extension Vector {
 		public var highlight: Double
 		/// Shadow peeking out under the bottom edge; mid grey unless given.
 		public var shadow: Color
+		/// Colour of the dot the close button shows for unsaved changes; only the dirty palettes set it.
+		public var dot: Color
 
 		public init(
 			fill: [Gradient.Stop],
@@ -29,7 +31,8 @@ extension Vector {
 			symbol: Color,
 			glow: Color,
 			highlight: Double = 1,
-			shadow: Color? = nil
+			shadow: Color? = nil,
+			dot: Color = .clear
 		) {
 			self.fill = fill
 			self.rimTop = rimTop
@@ -39,6 +42,7 @@ extension Vector {
 			self.glow = glow
 			self.highlight = highlight
 			self.shadow = shadow ?? Color(artworkWhite: 0.6, opacity: 0.7)
+			self.dot = dot
 		}
 
 		/// Builds the body gradient from rows 1…13 of the 14-point circle. The fitted palettes of every state
