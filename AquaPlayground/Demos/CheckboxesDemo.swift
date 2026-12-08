@@ -18,7 +18,13 @@ struct CheckboxesDemo: View {
 				}
 
 			case .vector:
-				NotVectorizedYet()
+				VStack(alignment: .leading, spacing: 4) {
+					Vector.Checkbox(title: "Shuffle", isOn: $model.shuffle)
+					Vector.Checkbox(title: "Repeat all", isOn: $model.repeatAll)
+					Vector.Checkbox(title: "Unsaved changes", isOn: $model.dirty)
+					Vector.Checkbox(title: "Mixed state", isOn: .constant(false), mixed: true)
+					Vector.Checkbox(title: "Disabled", isOn: .constant(true)).disabled(true)
+				}
 		}
 	}
 }

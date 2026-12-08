@@ -28,8 +28,8 @@ struct CompareTab: View {
 					}
 				}
 
-				DemoSection("Retina test: radio, 1x and 4x") {
-					RadioComparison()
+				DemoSection("Retina test: 1x and 4x") {
+					RetinaComparison()
 				}
 			}
 			.padding(20)

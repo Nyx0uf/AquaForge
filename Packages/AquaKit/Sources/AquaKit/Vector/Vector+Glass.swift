@@ -2,22 +2,24 @@ import SwiftUI
 
 extension Vector {
 	public enum Glass {
-		/// Draws an Aqua glass blob filling `shape` (circle today; capsule / rounded rect next).
+		/// Draws an Aqua glass blob filling `shape` (a circle for radios, a rounded square for checkboxes).
 		public static func draw(
 			_ shape: Path,
 			in rect: CGRect,
 			palette p: GlassPalette,
 			pressed: Bool,
+			shadow: GlassShadow = .soft,
+			rimWidth: CGFloat = 0.8,
 			context ctx: inout GraphicsContext
 		) {
 			let d = min(rect.width, rect.height)
 			let center = CGPoint(x: rect.midX, y: rect.midY)
 
-			// 1. Soft drop shadow beneath the glass.
+			// 1. Drop shadow beneath the glass.
 			ctx.drawLayer { layer in
-				layer.addFilter(.blur(radius: 0.9))
-				layer.translateBy(x: 0, y: 0.9)
-				layer.fill(shape, with: .color(.black.opacity(0.42)))
+				layer.addFilter(.blur(radius: shadow.blur))
+				layer.translateBy(x: 0, y: shadow.offset)
+				layer.fill(shape, with: .color(.black.opacity(shadow.opacity)))
 			}
 
 			// 2. Glass body, clipped to the shape.
@@ -58,7 +60,7 @@ extension Vector {
 					endPoint: CGPoint(x: hl.midX, y: hl.maxY)
 				))
 				if pressed {
-					g.fill(shape, with: .color(.black.opacity(0.18)))
+					g.fill(shape, with: .color(.black.opacity(p.pressedShade)))
 				}
 			}
 
@@ -74,7 +76,7 @@ extension Vector {
 					startPoint: CGPoint(x: center.x, y: rect.minY),
 					endPoint: CGPoint(x: center.x, y: rect.maxY)
 				),
-				style: StrokeStyle(lineWidth: 0.8)
+				style: StrokeStyle(lineWidth: rimWidth)
 			)
 		}
 	}

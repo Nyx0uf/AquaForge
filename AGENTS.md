@@ -61,7 +61,7 @@ AquaPlayground/
   App/                         app entry, ContentView, DemoModel, DemoTab, DemoControl, ControlFamily
   Chrome/                      Snow Leopard titlebar; its segmented control switches tabs
   Demos/                       <Control>Demo views, each rendering either family; ControlDemo dispatches
-  Tabs/                        Bitmap/Vector galleries (FamilyGallery), CompareTab, RadioComparison
+  Tabs/                        Bitmap/Vector galleries (FamilyGallery), CompareTab, RetinaComparison (1x vs 4x per redrawn control)
 Packages/AquaKit/
   Package.swift
   Sources/AquaKit/

@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// One family's radio glyphs, off and on, at 1x and 4x.
-struct RadioComparisonColumn<Glyph: View>: View {
+/// One family's glyphs for a control, off and on, at 1x and 4x.
+struct RetinaComparisonColumn<Glyph: View>: View {
 	let title: String
 	/// Builds a glyph for a selection state and a scale factor.
 	@ViewBuilder let glyph: (_ isOn: Bool, _ scale: CGFloat) -> Glyph

@@ -1,6 +1,7 @@
 import SwiftUI
 
 extension Bitmap {
+	/// Titled Aqua checkbox drawn from the original 18×18 bitmaps; toggles `isOn`.
 	public struct Checkbox: View {
 		let title: String
 		@Binding var isOn: Bool
@@ -16,11 +17,13 @@ extension Bitmap {
 		public var body: some View {
 			Button { isOn.toggle() } label: { Text(title) }
 				.buttonStyle(GlyphRowStyle { pressed in
-					Bitmap.image(asset(pressed: pressed)).interpolation(.none)
+					Bitmap.image(Self.assetName(isOn: isOn, mixed: mixed, pressed: pressed, isEnabled: isEnabled))
+						.interpolation(.none)
 				})
 		}
 
-		private func asset(pressed: Bool) -> String {
+		/// Name of the bundled 18×18 image for a checkbox state.
+		public static func assetName(isOn: Bool, mixed: Bool = false, pressed: Bool = false, isEnabled: Bool = true) -> String {
 			if !isEnabled { return "cb_clear_disabled+\(isOn ? "onchecked" : "off")" }
 			if mixed { return pressed ? "cb_blue_mixed+pressed" : "cb_blue_active+mixed" }
 			if isOn { return pressed ? "cb_blue_onchecked+pressed" : "cb_blue_active+onchecked" }
