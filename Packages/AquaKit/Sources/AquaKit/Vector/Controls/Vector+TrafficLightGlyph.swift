@@ -80,19 +80,40 @@ extension Vector {
 
 			// 1. Grey shadow peeking out under the bottom edge.
 			ctx.drawLayer { layer in
-				layer.addFilter(.blur(radius: 0.45))
-				layer.translateBy(x: 0, y: 1)
+				layer.addFilter(.blur(radius: 0.7))
+				layer.translateBy(x: 0, y: 1.35)
 				layer.fill(circle, with: .color(p.shadow))
 			}
 
 			ctx.drawLayer { g in
 				g.clip(to: circle)
-				// 2. Body: the sampled middle column (top highlight, saturated waist, bottom glow).
+				// 2. Body: the saturated base, a narrow white highlight across the top, a glow centred low down.
 				g.fill(circle, with: .linearGradient(
 					Gradient(stops: p.fill),
 					startPoint: CGPoint(x: 7, y: 0),
 					endPoint: CGPoint(x: 7, y: 14)
 				))
+				g.fill(circle, with: .radialGradient(
+					Gradient(colors: [p.glow, p.glow.opacity(0)]),
+					center: CGPoint(x: 7, y: 11),
+					startRadius: 0,
+					endRadius: 4.6
+				))
+				g.drawLayer { shine in
+					shine.addFilter(.blur(radius: 0.5))
+					let highlight = CGRect(x: 5.1, y: 1.8, width: 3.8, height: 4.4)
+					shine.fill(Path(ellipseIn: highlight), with: .linearGradient(
+						Gradient(stops: [
+							.init(color: .white.opacity(p.highlight), location: 0),
+							.init(color: .white.opacity(0.95 * p.highlight), location: 0.15),
+							.init(color: .white.opacity(0.54 * p.highlight), location: 0.36),
+							.init(color: .white.opacity(0.23 * p.highlight), location: 0.6),
+							.init(color: .white.opacity(0), location: 0.88)
+						]),
+						startPoint: CGPoint(x: 7, y: highlight.minY),
+						endPoint: CGPoint(x: 7, y: highlight.maxY)
+					))
+				}
 				// 3. Darkening toward the rim, stretched vertically: the sampled column already fades at the top
 				// and bottom, so this mostly shades the sides.
 				g.drawLayer { edge in
@@ -100,8 +121,8 @@ extension Vector {
 					edge.scaleBy(x: 1, y: 1.6)
 					edge.fill(Path(CGRect(x: -7, y: -7, width: 14, height: 14)), with: .radialGradient(
 						Gradient(stops: [
-							.init(color: p.rimSide.opacity(0), location: 0.45),
-							.init(color: p.rimSide.opacity(0.8), location: 0.78),
+							.init(color: p.rimSide.opacity(0), location: 0.55),
+							.init(color: p.rimSide.opacity(0.6), location: 0.86),
 							.init(color: p.rimSide, location: 1)
 						]),
 						center: .zero,
@@ -113,7 +134,7 @@ extension Vector {
 				if let symbol {
 					drawSymbol(symbol, color: p.symbol, context: &g)
 				} else if dot {
-					g.fill(Path(ellipseIn: CGRect(x: 4, y: 4, width: 6, height: 6)), with: .color(Color(hex: 0x862C27)))
+					g.fill(Path(ellipseIn: CGRect(x: 4, y: 4, width: 6, height: 6)), with: .color(Color(artworkHex: 0x862C27)))
 				}
 				if pressed {
 					g.fill(circle, with: .color(.black.opacity(0.13)))
@@ -127,8 +148,8 @@ extension Vector {
 					Gradient(stops: [
 						.init(color: p.rimTop, location: 0),
 						.init(color: p.rimSide, location: 0.45),
-						.init(color: p.rimBottom, location: 0.85),
-						.init(color: p.rimBottom.opacity(0.4), location: 1)
+						.init(color: p.rimBottom, location: 0.8),
+						.init(color: p.rimBottom.opacity(0), location: 1)
 					]),
 					startPoint: CGPoint(x: 7, y: 0),
 					endPoint: CGPoint(x: 7, y: 14)
