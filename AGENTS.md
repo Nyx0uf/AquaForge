@@ -57,7 +57,11 @@ The controls reproduce Snow Leopard pixel for pixel, which overrides the usual m
 
 ```
 AquaPlayground.xcodeproj       macOS app target, depends on the local package
-AquaPlayground/App/            demo window, its model and section views, comparisons
+AquaPlayground/
+  App/                         app entry, ContentView, DemoModel, DemoTab, DemoControl, ControlFamily
+  Chrome/                      Snow Leopard titlebar; its segmented control switches tabs
+  Demos/                       <Control>Demo views, each rendering either family; ControlDemo dispatches
+  Tabs/                        Bitmap/Vector galleries (FamilyGallery), CompareTab, RadioComparison
 Packages/AquaKit/
   Package.swift
   Sources/AquaKit/
@@ -72,7 +76,9 @@ Packages/AquaKit/
 
 - Put each struct, class, or enum in its own Swift file. Name files in a namespace `<Namespace>+<Type>.swift`; one target cannot hold two files with the same name.
 - `AquaPlayground/` is synchronized with `AquaPlayground.xcodeproj` and SwiftPM picks up everything under `Sources/AquaKit`, so never list files in `project.xcproj`.
-- When adding a vector control, keep the bitmap one, give both the same API, add a comparison view in `AquaPlayground/App/` like `RadioComparison`, and update the status table in `Packages/AquaKit/README.md`.
+- The demo window has three tabs: Bitmap and Vector (`FamilyGallery`, every control in one family) and Compare (`CompareTab`, both families side by side). Both families bind to the same `DemoModel`, so the tabs stay in sync.
+- A new control gets a `DemoControl` case, a `<Control>Demo` view that switches on `ControlFamily` (showing `NotVectorizedYet` until the vector version exists), and a branch in `ControlDemo`; the galleries and Compare pick it up from there.
+- When adding a vector control, keep the bitmap one, give both the same API, replace `NotVectorizedYet` in its demo view, and update the status table in `Packages/AquaKit/README.md`.
 - Add documentation comments to types and properties that explain purpose, ownership, units, or lifecycle. Do not add comments that only restate the code.
 - The demo app is English only; its labels are string literals.
 

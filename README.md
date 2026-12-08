@@ -4,7 +4,7 @@ Demo app for **AquaKit**, the reusable Aqua controls package in [`Packages/AquaK
 
 ```
 AquaPlayground.xcodeproj    macOS app target, depends on the local AquaKit package
-AquaPlayground/App/         demo window (ContentView) and comparisons (RadioComparison)
+AquaPlayground/             demo window: Bitmap, Vector and Compare tabs
 Packages/AquaKit/           the Swift package: all controls and their assets
 ```
 

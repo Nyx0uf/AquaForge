@@ -1,9 +1,12 @@
 import Observation
 
-/// State shared by the demo window's controls.
+/// State shared by the demo window's controls. Both families bind to the same values,
+/// so a change in one tab shows in the others and the Compare tab stays in sync.
 @MainActor
 @Observable
 final class DemoModel {
+	/// The selected tab.
+	var tab = DemoTab.bitmap
 	var search = ""
 	var shuffle = true
 	var repeatAll = false

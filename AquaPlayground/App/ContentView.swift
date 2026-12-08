@@ -1,21 +1,24 @@
 import AquaKit
 import SwiftUI
 
-/// Demo window mixing both control families inside custom Snow Leopard window chrome.
+/// Demo window: Snow Leopard chrome around three tabs, one per control family plus a side-by-side comparison.
 struct ContentView: View {
 	/// The hosting window, driven by the Aqua traffic lights.
 	@State private var window: NSWindow?
-	/// Shared demo state, so the controls can interact with each other.
+	/// Shared demo state, so the controls stay in sync across tabs.
 	@State private var model = DemoModel()
 
 	var body: some View {
 		VStack(spacing: 0) {
 			DemoTitlebar(window: window, model: model)
-			DemoContent(model: model)
+			DemoTabContent(model: model)
 		}
-		.frame(minWidth: 620, maxWidth: .infinity, minHeight: 700, maxHeight: .infinity, alignment: .top)
+		.frame(minWidth: 720, maxWidth: .infinity, minHeight: 640, maxHeight: .infinity, alignment: .top)
 		.background(Color(white: 0.93))
 		.background(WindowAccessor(window: $window))
+		.overlay(alignment: .bottomTrailing) {
+			Bitmap.ResizeGrip().padding(1)
+		}
 		.ignoresSafeArea()
 		.foregroundStyle(.black)
 		.preferredColorScheme(.light) // Aqua predates dark mode

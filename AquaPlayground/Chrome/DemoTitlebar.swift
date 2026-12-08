@@ -1,7 +1,7 @@
 import AquaKit
 import SwiftUI
 
-/// Unified titlebar and toolbar, Snow Leopard style.
+/// Unified titlebar and toolbar, Snow Leopard style. The toolbar's segmented control switches tabs.
 struct DemoTitlebar: View {
 	let window: NSWindow?
 	@Bindable var model: DemoModel
@@ -21,14 +21,18 @@ struct DemoTitlebar: View {
 			}
 			.frame(height: 22)
 
-			HStack(spacing: 10) {
-				Bitmap.SegmentedControl(segments: ["Icons", "List", "Columns"], selection: $model.segment)
-				Spacer()
-				Bitmap.SearchField(text: $model.search).frame(width: 180)
-			}
-			.padding(.horizontal, 10)
-			.padding(.bottom, 8)
+			Bitmap.SegmentedControl(segments: DemoTab.allCases.map(\.title), selection: tabIndex)
+				.padding(.bottom, 8)
 		}
+		.frame(maxWidth: .infinity)
 		.background(AquaTitlebarBackground())
+	}
+
+	/// Bridges the segmented control's index to the model's `DemoTab`.
+	private var tabIndex: Binding<Int> {
+		Binding(
+			get: { model.tab.rawValue },
+			set: { model.tab = DemoTab(rawValue: $0) ?? .bitmap }
+		)
 	}
 }

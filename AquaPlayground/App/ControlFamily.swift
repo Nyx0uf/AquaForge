@@ -1,0 +1,15 @@
+/// Which AquaKit family a demo view renders: `Bitmap.*` (original 1x artwork) or `Vector.*` (redraws).
+enum ControlFamily: CaseIterable {
+	case bitmap
+	case vector
+
+	var title: String {
+		switch self {
+			case .bitmap:
+				"Bitmap"
+
+			case .vector:
+				"Vector"
+		}
+	}
+}
