@@ -2,7 +2,6 @@ import AquaKit
 import SwiftUI
 
 /// Determinate bar (follows the slider), then the barber pole and spinner while busy.
-/// The spinner has no vector redraw yet, so the vector demo shows the bitmap one.
 struct ProgressDemo: View {
 	let family: ControlFamily
 	let model: DemoModel
@@ -27,7 +26,7 @@ struct ProgressDemo: View {
 					HStack(spacing: 12) {
 						Vector.ProgressBar(value: model.busy ? nil : 1)
 						if model.busy {
-							Bitmap.Spinner()
+							Vector.Spinner()
 						}
 					}
 					.frame(height: 32)

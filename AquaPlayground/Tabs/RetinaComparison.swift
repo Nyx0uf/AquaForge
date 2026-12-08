@@ -10,6 +10,7 @@ import SwiftUI
 /// - search field: empty, then with its clear button
 /// - traffic lights: at rest, then on rollover
 /// - progress bar: half filled, then the barber pole
+/// - spinner: first frame, then the next one
 ///
 /// Wide controls are stacked rather than side by side.
 struct RetinaComparison: View {
@@ -70,6 +71,12 @@ struct RetinaComparison: View {
 				}
 				RetinaComparisonColumn(title: "Vector progress bar") { barber, scale in
 					VectorProgressBarArt(barber: barber, scale: scale)
+				}
+				RetinaComparisonColumn(title: "Bitmap spinner") { next, scale in
+					SpinnerFrame(family: .bitmap, step: next ? 1 : 0, scale: scale)
+				}
+				RetinaComparisonColumn(title: "Vector spinner") { next, scale in
+					SpinnerFrame(family: .vector, step: next ? 1 : 0, scale: scale)
 				}
 			}
 		}
