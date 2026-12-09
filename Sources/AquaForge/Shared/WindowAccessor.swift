@@ -8,6 +8,7 @@ public struct WindowAccessor: NSViewRepresentable {
 	/// Receives the window once the view is installed in it.
 	@Binding var window: NSWindow?
 
+	/// - Parameter window: set to the hosting window once the view is installed, and to `nil` when it leaves it.
 	public init(window: Binding<NSWindow?>) {
 		self._window = window
 	}

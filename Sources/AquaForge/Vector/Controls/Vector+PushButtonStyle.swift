@@ -6,6 +6,7 @@ extension Vector {
 		var isDefault: Bool
 		@Environment(\.isEnabled) private var isEnabled
 
+		/// - Parameter isDefault: draws the pulsing default button. It does not bind Return; add `.keyboardShortcut(.defaultAction)` for that.
 		public init(isDefault: Bool = false) {
 			self.isDefault = isDefault
 		}

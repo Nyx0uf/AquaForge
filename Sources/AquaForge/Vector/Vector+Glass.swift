@@ -1,8 +1,12 @@
 import SwiftUI
 
 extension Vector {
+	/// Shared renderer for the Aqua glass look (radio, checkbox, slider knob): body gradient, rim darkening,
+	/// specular highlight, bottom glow and drop shadow, all drawn in the caller's design space.
 	public enum Glass {
 		/// Draws an Aqua glass blob filling `shape` (a circle for radios, a rounded square for checkboxes).
+		/// `pressed` darkens the body by `palette.pressedShade`; the built-in controls pass `false` and a pressed palette instead.
+		/// `rimWidth` is in design-space points.
 		public static func draw(
 			_ shape: Path,
 			in rect: CGRect,

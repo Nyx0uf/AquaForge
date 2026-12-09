@@ -3,10 +3,13 @@ import SwiftUI
 extension Vector {
 	/// Drop shadow under an Aqua glass shape, in the control's design-space points.
 	public struct GlassShadow: Sendable {
+		/// Downward offset, in design-space points.
 		public var offset: CGFloat
+		/// Blur radius, in design-space points.
 		public var blur: CGFloat
+		/// Opacity of the black shadow, from 0 to 1.
 		public var opacity: Double
-		/// How far the shadow is pulled in on the left and right (negative widens it).
+		/// How far the shadow is pulled in on the left and right, in design-space points (negative widens it).
 		public var inset: CGFloat
 
 		public init(offset: CGFloat, blur: CGFloat, opacity: Double, inset: CGFloat = 0) {

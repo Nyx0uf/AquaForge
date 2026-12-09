@@ -1,11 +1,17 @@
 import SwiftUI
 
 extension Vector {
+	/// Colours and strengths of one `Glass` look, such as a blue or graphite radio in one state.
 	public struct GlassPalette: Sendable {
-		public var fill: [Gradient.Stop] // vertical body gradient
-		public var edge: Color // darkening toward the rim
-		public var glow: Color // bright bottom "caustic" glow
+		/// Vertical body gradient, from the top of the shape (0) to its bottom (1).
+		public var fill: [Gradient.Stop]
+		/// Darkening toward the rim.
+		public var edge: Color
+		/// Bright "caustic" glow at the bottom of the body.
+		public var glow: Color
+		/// Rim colour at the top of the shape, when `rim` is nil.
 		public var borderTop: Color
+		/// Rim colour at the bottom of the shape, when `rim` is nil.
 		public var borderBottom: Color
 		/// Opacity of the black wash over the body while the control is pressed.
 		public var pressedShade: Double

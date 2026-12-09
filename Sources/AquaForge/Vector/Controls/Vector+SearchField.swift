@@ -5,6 +5,7 @@ extension Vector {
 	public struct SearchField: View {
 		@Binding var text: String
 
+		/// - Parameter text: the search string; the clear button empties it.
 		public init(text: Binding<String>) {
 			self._text = text
 		}
