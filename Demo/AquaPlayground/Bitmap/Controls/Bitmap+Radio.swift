@@ -1,8 +1,9 @@
+@_spi(Bitmap) import AquaForge
 import SwiftUI
 
 extension Bitmap {
 	/// Single radio glyph (18×18 bitmap).
-	public struct Radio: View {
+	struct Radio: View {
 		var isOn: Bool
 		var pressed: Bool
 		@Environment(\.aquaAppearance) private var appearance
@@ -12,17 +13,17 @@ extension Bitmap {
 		/// - Parameters:
 		///   - isOn: shows the selected dot.
 		///   - pressed: shows the darker pressed state.
-		public init(isOn: Bool, pressed: Bool = false) {
+		init(isOn: Bool, pressed: Bool = false) {
 			self.isOn = isOn
 			self.pressed = pressed
 		}
 
-		public var body: some View {
+		var body: some View {
 			Bitmap.image(Self.assetName(isOn: isOn, pressed: pressed, isEnabled: isEnabled, appearance: appearance)).interpolation(.none)
 		}
 
 		/// Name of the bundled 18×18 image for a radio state.
-		public static func assetName(
+		static func assetName(
 			isOn: Bool,
 			pressed: Bool = false,
 			isEnabled: Bool = true,

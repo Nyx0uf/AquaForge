@@ -4,9 +4,9 @@ import CoreGraphics
 ///
 /// Measured from slider_thumb_south_Untagged (19×22): a pentagon whose point is at the top, at column 9 from row 2,
 /// with its body in rows 8 to 18 and a drop shadow below. The point faces up, so the tick marks sit above the track.
-enum PointedKnobMetrics {
+@_spi(Bitmap) public enum PointedKnobMetrics {
 	/// Width of the knob artwork.
-	static let width: CGFloat = 19
+	@_spi(Bitmap) public static let width: CGFloat = 19
 	/// Height of the knob artwork, its drop shadow included.
 	static let height: CGFloat = 22
 	/// Left edge of the 1-point column the point ends on, from the knob's left edge.

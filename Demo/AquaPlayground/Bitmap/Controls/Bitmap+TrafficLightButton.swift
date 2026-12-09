@@ -1,3 +1,4 @@
+@_spi(Bitmap) import AquaForge
 import SwiftUI
 
 extension Bitmap {
@@ -21,7 +22,7 @@ extension Bitmap {
 					dirty: dirty
 				))
 				.accessibilityLabel(title)
-				.accessibilityValue(dirty ? Text("unsaved changes", bundle: .module) : Text(verbatim: ""))
+				.accessibilityValue(dirty ? Text("unsaved changes") : Text(verbatim: ""))
 		}
 	}
 }

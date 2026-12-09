@@ -12,7 +12,7 @@ let package = Package(
 	targets: [
 		.target(
 			name: "AquaForge",
-			resources: [.process("Bitmap/Assets"), .process("Resources")],
+			resources: [.process("Resources")],
 			swiftSettings: [.enableUpcomingFeature("NonisolatedNonsendingByDefault")]
 		)
 	],

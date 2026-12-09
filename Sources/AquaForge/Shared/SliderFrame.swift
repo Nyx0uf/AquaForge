@@ -5,7 +5,7 @@ import SwiftUI
 ///
 /// Without tick marks the round knob and the track are centred in 22 points. With tick marks the pointed knob is
 /// laid out from `PointedKnobMetrics`, with the ticks above the track.
-struct SliderFrame<Track: View, Knob: View>: View {
+@_spi(Bitmap) public struct SliderFrame<Track: View, Knob: View>: View {
 	@Binding var value: Double
 	/// The values the slider spans, from its left end to its right end.
 	let range: ClosedRange<Double>
@@ -22,7 +22,25 @@ struct SliderFrame<Track: View, Knob: View>: View {
 	@GestureState private var dragging = false
 	@Environment(\.isEnabled) private var isEnabled
 
-	var body: some View {
+	@_spi(Bitmap) public init(
+		value: Binding<Double>,
+		range: ClosedRange<Double>,
+		step: Double?,
+		knobSize: CGFloat,
+		tickMarks: Int?,
+		@ViewBuilder track: @escaping () -> Track,
+		@ViewBuilder knob: @escaping (_ pressed: Bool) -> Knob
+	) {
+		_value = value
+		self.range = range
+		self.step = step
+		self.knobSize = knobSize
+		self.tickMarks = tickMarks
+		self.track = track
+		self.knob = knob
+	}
+
+	@_spi(Bitmap) public var body: some View {
 		GeometryReader { geo in
 			let travel = max(geo.size.width - knobSize, 1)
 			ZStack(alignment: tickMarks == nil ? .leading : .topLeading) {

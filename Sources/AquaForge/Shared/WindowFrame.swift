@@ -3,7 +3,7 @@ import SwiftUI
 
 /// Layout shared by the `Window` of both families: an Aqua titlebar holding the traffic lights and a centred title,
 /// above the window's content.
-struct WindowFrame<Lights: View, Content: View>: View {
+@_spi(Bitmap) public struct WindowFrame<Lights: View, Content: View>: View {
 	let title: Text
 	/// Builds the family's traffic lights for the hosting window, `nil` until the view is installed in one.
 	let lights: (NSWindow?) -> Lights
@@ -13,7 +13,13 @@ struct WindowFrame<Lights: View, Content: View>: View {
 	@Environment(\.colorScheme) private var colorScheme
 	@Environment(\.controlActiveState) private var activeState
 
-	var body: some View {
+	@_spi(Bitmap) public init(title: Text, lights: @escaping (NSWindow?) -> Lights, content: Content) {
+		self.title = title
+		self.lights = lights
+		self.content = content
+	}
+
+	@_spi(Bitmap) public var body: some View {
 		VStack(spacing: 0) {
 			ZStack {
 				// Engraved title: a light shadow below dark text, or a dark shadow above light text.

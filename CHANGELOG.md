@@ -34,6 +34,9 @@
 
 ### Changed
 
+- **Breaking:** the package is `Vector` only and contains no Apple artwork. `Bitmap.*` and the original PNGs moved
+  into the demo app, which still compares both families; the shared layout it needs is `@_spi(Bitmap)`.
+
 - The `Vector` controls match the original artwork more closely: palettes fitted per state, and per window button.
 - Disabled `Vector` checkboxes and radios are drawn as the original's flat translucent grey, fitted row by row;
   the disabled checkbox was too opaque and too light, and the radio had no disabled look.
