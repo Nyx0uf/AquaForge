@@ -1,7 +1,8 @@
 import AquaForge
 import SwiftUI
 
-/// Volume slider with its value; it also drives the determinate progress bar. Below it, a disabled slider.
+/// Volume slider with its value; it also drives the determinate progress bar. Below it, a disabled slider and
+/// one in an inactive window.
 struct SliderDemo: View {
 	let family: ControlFamily
 	@Bindable var model: DemoModel
@@ -21,7 +22,7 @@ struct SliderDemo: View {
 					.monospacedDigit()
 					.frame(width: 34, alignment: .trailing)
 			}
-			// The disabled slider is as wide as the live one, which leaves room for its value.
+			// The other sliders are as wide as the live one, which leaves room for its value.
 			Group {
 				switch family {
 					case .bitmap:
@@ -32,6 +33,18 @@ struct SliderDemo: View {
 				}
 			}
 			.disabled(true)
+			.padding(.trailing, 42)
+			Group {
+				switch family {
+					case .bitmap:
+						Bitmap.Slider(value: .constant(0.6))
+
+					case .vector:
+						Vector.Slider(value: .constant(0.6))
+				}
+			}
+			.environment(\.controlActiveState, .inactive)
+			.allowsHitTesting(false)
 			.padding(.trailing, 42)
 		}
 	}

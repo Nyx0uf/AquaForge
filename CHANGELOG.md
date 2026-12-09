@@ -19,6 +19,9 @@
 - In an inactive window, checked and mixed checkboxes lose their tint: clear glass with a dark mark. `Bitmap` uses the
   cb_clear checked and mixed artwork, which was bundled but unused; `Vector` draws its clear glass under the mark.
   `Bitmap.Checkbox.assetName` takes `isActive`. Radios keep their tint: there is no clear selected radio artwork.
+- In an inactive window a selected segment shows the darker clear glass with dark text, and the slider knob loses its
+  colour. There is no artwork for either: the segment uses Apple's clear pressed glass, and the knob is the active
+  knob desaturated, since even the pointed knob is blue.
 
 ### Changed
 
