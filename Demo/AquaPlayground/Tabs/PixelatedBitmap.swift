@@ -1,4 +1,3 @@
-import AquaForge
 import SwiftUI
 
 /// An Aqua bitmap scaled with nearest-neighbor sampling, to show what the 1x art looks like magnified.

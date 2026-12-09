@@ -1,10 +1,10 @@
 import SwiftUI
 
-/// One family's glyphs for a control, off and on, at 1x and 4x.
+/// One family's glyphs for a control in two states (off and on, normal and pressed, short and long…), at 1x and 4x.
 struct RetinaComparisonColumn<Glyph: View>: View {
 	let title: String
-	/// Builds a glyph for a selection state and a scale factor.
-	@ViewBuilder let glyph: (_ isOn: Bool, _ scale: CGFloat) -> Glyph
+	/// Builds a glyph for the first (`false`) or second (`true`) state and a scale factor.
+	@ViewBuilder let glyph: (_ secondState: Bool, _ scale: CGFloat) -> Glyph
 
 	var body: some View {
 		VStack(alignment: .leading, spacing: 4) {

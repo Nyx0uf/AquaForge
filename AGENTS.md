@@ -61,7 +61,8 @@ Sources/AquaForge/
   Resources/                     Localizable.xcstrings (search placeholder, VoiceOver labels)
   Vector/Vector.swift            namespace
   Vector/Vector+Glass*.swift     shared glass rendering
-  Vector/Vector+*Palette*.swift   push button, segment and traffic-light palettes; Vector+Graphite.swift recolours to Graphite
+  Vector/Vector+*Palette*.swift   push button, segment, traffic-light and pointed-knob palettes; Vector+Graphite.swift recolours to Graphite
+  Vector/Vector+DarkArtwork.swift dims the artwork in a dark window
   Vector/Controls/               Vector+<Type>.swift
 Demo/
   AquaPlayground.xcodeproj       macOS app target, depends on the package at "../../AquaForge"
@@ -80,8 +81,8 @@ Demo/
 - `Demo/AquaPlayground/` is synchronized with `Demo/AquaPlayground.xcodeproj` and SwiftPM picks up everything under `Sources/AquaForge`, so never list files in `project.xcproj`.
 - The demo window has four tabs: 10.6 Originals and Vectorized (`FamilyGallery`, every control in one family), Side by Side (`CompareTab`, both families side by side), and Retina Zoom (`RetinaTab`, each redrawn control at 1x and magnified 4x). Both families bind to the same `DemoModel`, so the tabs stay in sync.
 - The demo window is a `Vector.Window` (titlebar with traffic lights and title) with a `Vector.ResizeGrip`; its toolbar row (System/Light/Dark switch, tab switcher, Graphite switch) is ordinary content. All three are native so they are not mistaken for controls on show; a `TabView` is not used because macOS draws its tab bar in the toolbar area, over the Aqua titlebar.
-- A new control gets a `DemoControl` case, a `<Control>Demo` view that switches on `ControlFamily` (showing `NotVectorizedYet` until the vector version exists), and a branch in `ControlDemo`; the galleries and Compare pick it up from there.
-- When adding a vector control, keep the bitmap one in the demo, give both the same API, replace `NotVectorizedYet` in its demo view, and update the status table in `README.md`.
+- A new control gets a `DemoControl` case, a `<Control>Demo` view that switches on `ControlFamily`, and a branch in `ControlDemo`; the galleries and Compare pick it up from there.
+- Every control has both families: a new one gets its `Vector` version in the package and its `Bitmap` version in the demo, with the same API, and a row in the status table in `README.md`.
 - Add documentation comments to types and properties that explain purpose, ownership, units, or lifecycle. Do not add comments that only restate the code.
 - The demo app is English only; its labels are string literals.
 

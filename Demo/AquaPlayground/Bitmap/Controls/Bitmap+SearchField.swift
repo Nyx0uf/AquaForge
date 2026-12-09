@@ -1,4 +1,3 @@
-@_spi(Bitmap) import AquaForge
 import SwiftUI
 
 extension Bitmap {

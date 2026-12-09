@@ -1,5 +1,5 @@
 /// The demo window's tabs, in toolbar order.
-enum DemoTab: Int, CaseIterable {
+enum DemoTab: CaseIterable {
 	case bitmap
 	case vector
 	case compare

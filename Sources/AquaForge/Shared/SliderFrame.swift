@@ -21,6 +21,7 @@ import SwiftUI
 	/// Whether a drag is in progress; resets on its own when the drag ends or is cancelled.
 	@GestureState private var dragging = false
 	@Environment(\.isEnabled) private var isEnabled
+	@Environment(\.displayScale) private var displayScale
 
 	@_spi(Bitmap) public init(
 		value: Binding<Double>,
@@ -50,8 +51,12 @@ import SwiftUI
 				track()
 					.padding(.horizontal, knobSize / 2 - 2)
 					.offset(y: tickMarks == nil ? 0 : PointedKnobMetrics.trackTop)
+				// With tick marks the knob snaps to the pixel grid as the ticks do, so its point stays on its tick.
 				knob(dragging)
-					.offset(x: travel * fraction, y: tickMarks == nil ? 0 : PointedKnobMetrics.knobTop)
+					.offset(
+						x: tickMarks == nil ? travel * fraction : PointedKnobMetrics.pixelAligned(travel * fraction, displayScale: displayScale),
+						y: tickMarks == nil ? 0 : PointedKnobMetrics.knobTop
+					)
 			}
 			// There is no disabled slider artwork. Disabled Aqua artwork is the untinted artwork at half opacity
 			// (checkboxes, radios, push buttons); there is no untinted round knob, so the knob keeps its tint.
@@ -97,8 +102,10 @@ import SwiftUI
 		var result = value
 		if let step, step > 0 {
 			result = range.lowerBound + ((value - range.lowerBound) / step).rounded() * step
-			// The last step may overshoot when the range is not a whole number of steps.
-			if result > range.upperBound {
+			// The last step may overshoot when the range is not a whole number of steps. Floating-point error can
+			// also put an exact last step a hair above the bound (3 × 0.1 > 0.3): that is not an overshoot, and the
+			// clamp below absorbs it.
+			if result - range.upperBound > step * 1e-9 {
 				result -= step
 			}
 		}

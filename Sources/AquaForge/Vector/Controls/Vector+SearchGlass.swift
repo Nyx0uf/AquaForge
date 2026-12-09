@@ -32,6 +32,9 @@ extension Vector {
 				ctx.stroke(handle, with: .color(.black.opacity(0.66)), lineWidth: 1.7)
 			}
 			.frame(width: size, height: size * 15 / 21)
+			// Dimmed in a dark window when used on its own; inside `SearchField`, which forces a light scheme and
+			// dims the whole field, this sees light and leaves it alone.
+			.modifier(DarkArtwork())
 			// Decorative: the control drawing this glyph describes itself to VoiceOver.
 			.accessibilityHidden(true)
 		}

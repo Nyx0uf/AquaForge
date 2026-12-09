@@ -1,8 +1,8 @@
 import SwiftUI
 
 extension Vector {
-	/// Vector redraw of one frame of the spinner (spinner.png, 32×32 design space): 12 dark spokes fading
-	/// anticlockwise from the darkest one.
+	/// Vector redraw of one frame of the spinner (spinner.png, 32×32 design space): 12 spokes fading anticlockwise
+	/// from the darkest one, near-black in a light window and light grey in a dark one.
 	public struct SpinnerGlyph: View {
 		var step: Int
 		var size: CGFloat

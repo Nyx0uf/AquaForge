@@ -1,4 +1,3 @@
-@_spi(Bitmap) import AquaForge
 import AppKit
 import SwiftUI
 
