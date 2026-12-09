@@ -41,7 +41,7 @@ struct Prefs: View {
             Vector.RadioGroup(options: ["Small", "Large"], selection: $size)
             Bitmap.Slider(value: $volume)
             Bitmap.ProgressBar(value: nil)          // barber pole
-            Button("OK") {}.buttonStyle(Bitmap.PushButtonStyle(isDefault: true))
+            Button("OK") {}.buttonStyle(Bitmap.PushButtonStyle(isDefault: true))   // Return presses it
         }
         .preferredColorScheme(.light)               // optional: Aqua had no dark mode
     }
@@ -101,6 +101,7 @@ Demo/                    AquaPlayground, the demo app (not part of the package)
 - New control: `extension Bitmap { public struct X … }` / `extension Vector { public struct X … }`,
   with an explicit `public init` (memberwise inits are internal and not visible to apps).
 - Vector controls draw in the original pixel design space (e.g. 18×18) and scale by `size / designSize`.
+  A glyph with a fixed shape takes `size`, its width in points; the height follows the design.
 
 Release notes are in [CHANGELOG.md](CHANGELOG.md).
 

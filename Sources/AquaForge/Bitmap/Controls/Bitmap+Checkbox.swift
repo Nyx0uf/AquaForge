@@ -2,10 +2,16 @@ import SwiftUI
 
 extension Bitmap {
 	/// Titled Aqua checkbox drawn from the original 18×18 bitmaps; toggles `isOn`.
+	///
+	/// `mixed` shows a dash, and the caller owns it: a click toggles `isOn` but leaves the dash until the caller
+	/// clears `mixed`.
 	public struct Checkbox: View {
 		/// The label next to the box.
 		let title: Text
 		@Binding var isOn: Bool
+		/// Shows the dash for a partly selected set, whatever `isOn` is. The caller owns it: a click toggles `isOn`
+		/// but leaves the dash until the caller clears `mixed`, typically by watching `isOn` with `onChange(of:)`
+		/// and setting every item in the set.
 		var mixed: Bool
 		@Environment(\.isEnabled) private var isEnabled
 		@Environment(\.aquaAppearance) private var appearance

@@ -28,6 +28,11 @@
 - The titlebar is taller, the traffic lights sit further from its edge, and the title keeps clear of them.
 - `Window` makes the content run under the titlebar itself, so it no longer needs a hidden-titlebar window style.
 - `Bitmap.ThreeSlice` is internal: it is only a building block of the bitmap controls.
+- `PushButtonStyle(isDefault: true)` makes Return press the button, so `.keyboardShortcut(.defaultAction)` is no
+  longer needed. The style is now a `PrimitiveButtonStyle`; `.buttonStyle(...)` call sites are unchanged.
+- `Vector.SearchGlass`, `Vector.SearchCancel` and `Vector.TrafficLightGlyph` take `size`, their width in points, like
+  the other glyphs. `init(scale:)` is deprecated.
+- The checkbox documentation says that the caller owns `mixed`: a click toggles `isOn` and leaves the dash.
 - With Reduce Motion, barber poles stay still and spinners step 3 times a second instead of 12.
 - The vector barber pole is throttled to 40 frames a second, like the bitmap one.
 - The demo is a single window, built for Apple silicon only.

@@ -8,9 +8,9 @@ struct VectorTrafficLightGlyphs: View {
 
 	var body: some View {
 		HStack(spacing: 7 * scale) {
-			Vector.TrafficLightGlyph(kind: .close, hovering: hovering, scale: scale)
-			Vector.TrafficLightGlyph(kind: .minimize, hovering: hovering, scale: scale)
-			Vector.TrafficLightGlyph(kind: .zoom, hovering: hovering, scale: scale)
+			Vector.TrafficLightGlyph(kind: .close, hovering: hovering, size: 14 * scale)
+			Vector.TrafficLightGlyph(kind: .minimize, hovering: hovering, size: 14 * scale)
+			Vector.TrafficLightGlyph(kind: .zoom, hovering: hovering, size: 14 * scale)
 		}
 	}
 }

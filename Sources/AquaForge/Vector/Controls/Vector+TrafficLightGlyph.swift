@@ -10,25 +10,40 @@ extension Vector {
 		var hovering: Bool
 		var inactive: Bool
 		var dirty: Bool
-		var scale: CGFloat
+		/// Width in points; the height follows the 14×16 design.
+		var size: CGFloat
 
 		@Environment(\.aquaAppearance) private var appearance
 
-		/// `scale` multiplies the original 14×16-point size. `dirty` only shows on the close button.
+		/// `dirty` only shows on the close button.
+		/// - Parameter size: width in points, 14 at 1x; the height follows the 14×16 design.
 		public init(
 			kind: TrafficLightKind,
 			pressed: Bool = false,
 			hovering: Bool = false,
 			inactive: Bool = false,
 			dirty: Bool = false,
-			scale: CGFloat = 1
+			size: CGFloat = 14
 		) {
 			self.kind = kind
 			self.pressed = pressed
 			self.hovering = hovering
 			self.inactive = inactive
 			self.dirty = dirty
-			self.scale = scale
+			self.size = size
+		}
+
+		/// `scale` multiplies the original 14×16-point size. `dirty` only shows on the close button.
+		@available(*, deprecated, message: "Use init(kind:pressed:hovering:inactive:dirty:size:), with size = 14 × scale.")
+		public init(
+			kind: TrafficLightKind,
+			pressed: Bool = false,
+			hovering: Bool = false,
+			inactive: Bool = false,
+			dirty: Bool = false,
+			scale: CGFloat
+		) {
+			self.init(kind: kind, pressed: pressed, hovering: hovering, inactive: inactive, dirty: dirty, size: 14 * scale)
 		}
 
 		private var grey: Bool {
@@ -47,7 +62,7 @@ extension Vector {
 					context: &ctx
 				)
 			}
-			.frame(width: 14 * scale, height: 16 * scale)
+			.frame(width: size, height: size * 16 / 14)
 			// The inactive artwork is translucent as a whole, shadow included.
 			.opacity(grey ? 0.6 : 1)
 			// Decorative: the control drawing this glyph describes itself to VoiceOver.

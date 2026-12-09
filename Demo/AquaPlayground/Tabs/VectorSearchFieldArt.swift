@@ -11,10 +11,10 @@ struct VectorSearchFieldArt: View {
 		ZStack(alignment: .topLeading) {
 			Vector.SearchFieldBezel()
 				.frame(width: 60 * scale, height: 22 * scale)
-			Vector.SearchGlass(scale: scale)
+			Vector.SearchGlass(size: 21 * scale)
 				.offset(x: 4 * scale, y: 3 * scale)
 			if showsCancel {
-				Vector.SearchCancel(scale: scale)
+				Vector.SearchCancel(size: 15 * scale)
 					.offset(x: 40 * scale, y: 3 * scale)
 			}
 		}
