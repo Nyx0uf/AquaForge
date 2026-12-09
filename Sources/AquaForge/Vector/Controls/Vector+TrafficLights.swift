@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 extension Vector {
-	/// Vector counterpart of `Bitmap.TrafficLights`, with the same API: close, minimize and zoom, with rollover
+	/// The Aqua traffic lights: close, minimize and zoom, with rollover
 	/// symbols, pressed, inactive and dirty-document states.
 	public struct TrafficLights: View {
 		/// The window the buttons close, minimize and zoom; held weakly so the window can be deallocated once closed.

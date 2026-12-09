@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension Vector {
-	/// Vector counterpart of `Bitmap.SegmentedControl`, with the same API: one selected segment out of `segments`.
+	/// An Aqua segmented control: one selected segment out of `segments`.
 	public struct SegmentedControl: View {
 		/// One label per segment, left to right.
 		let segments: [Text]

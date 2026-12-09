@@ -48,7 +48,7 @@ extension Vector {
 			}
 			.frame(width: size, height: size)
 			// In an inactive window the knob loses its tint, as checkboxes do. There is no untinted knob artwork, so
-			// this is the active knob with its colour removed, as in `Bitmap.Slider`.
+			// this is the active knob with its colour removed.
 			.saturation(activeState == .inactive ? 0 : 1)
 			.modifier(DarkArtwork())
 			// Decorative: the control drawing this glyph describes itself to VoiceOver.

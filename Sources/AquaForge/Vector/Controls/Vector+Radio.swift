@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension Vector {
-	/// Vector redraw of `Bitmap.Radio`, sampled from rb_clear_active+off / rb_blue_active+on (18×18).
+	/// The Aqua radio button glyph, sampled from rb_clear_active+off / rb_blue_active+on (18×18).
 	public struct Radio: View {
 		var isOn: Bool
 		var pressed: Bool
