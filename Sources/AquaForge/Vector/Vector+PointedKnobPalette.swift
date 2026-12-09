@@ -15,12 +15,17 @@ extension Vector {
 		let innerSecond: [UInt32]
 		/// Opacity of the drop shadow in the row right under the knob, where it is darkest.
 		let shadow: Double
+		/// Opacity of the drop shadow in the next row down, where it fades out.
+		let shadowBelow: Double
 
 		/// A vertical gradient through `colors`, one stop at the middle of each pixel row, for a shading that runs
 		/// from y = 2 to y = 19 in the knob's design space.
+		///
+		/// The colours are the PNG's own values, drawn as sRGB: the bitmap knob loads as sRGB too, so the two match
+		/// on screen. The knob is flat fills, with no glass highlight to make up for `Color(artworkHex:)`'s darkening.
 		static func rows(_ colors: [UInt32]) -> Gradient {
 			Gradient(stops: colors.enumerated().map { index, hex in
-				Gradient.Stop(color: Color(artworkHex: hex), location: (CGFloat(index) + 0.5) / CGFloat(colors.count))
+				Gradient.Stop(color: Color(hex: hex), location: (CGFloat(index) + 0.5) / CGFloat(colors.count))
 			})
 		}
 	}

@@ -79,7 +79,8 @@ extension Vector.PointedKnobPalette {
 			0x8CC1F5,
 			0x6F7CAD
 		],
-		shadow: 0.22
+		shadow: 0.224,
+		shadowBelow: 0.024
 	)
 
 	/// Sampled from slider_thumb_south_pressed.
@@ -160,7 +161,8 @@ extension Vector.PointedKnobPalette {
 			0x73A5E5,
 			0x4B4C90
 		],
-		shadow: 0.40
+		shadow: 0.400,
+		shadowBelow: 0.078
 	)
 
 	/// Sampled from slider_thumb_south_graphite_Untagged, itself derived from the blue knob.
@@ -241,7 +243,8 @@ extension Vector.PointedKnobPalette {
 			0xC1CAD2,
 			0x97A3AF
 		],
-		shadow: 0.22
+		shadow: 0.224,
+		shadowBelow: 0.024
 	)
 
 	/// Sampled from slider_thumb_south_graphite_pressed, itself derived from the blue knob.
@@ -322,6 +325,7 @@ extension Vector.PointedKnobPalette {
 			0xA2ACB6,
 			0x768390
 		],
-		shadow: 0.40
+		shadow: 0.400,
+		shadowBelow: 0.078
 	)
 }
