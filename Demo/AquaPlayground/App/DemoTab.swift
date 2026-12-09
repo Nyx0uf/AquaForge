@@ -5,7 +5,7 @@ enum DemoTab: Int, CaseIterable {
 	case compare
 	case retina
 
-	/// Label shown in the toolbar's segmented control.
+	/// Label shown in the toolbar's native segmented control.
 	var title: String {
 		switch self {
 			case .bitmap:

@@ -70,7 +70,7 @@ Demo/
     Bitmap/Controls/             Bitmap+<Type>.swift
     Bitmap/Assets/               the original PNGs, copied into the app; names must be unique (the bundle is flat)
     App/                         app entry, ContentView, DemoModel, DemoTab, DemoControl, ControlFamily, DemoColorScheme
-    Chrome/                      toolbar row inside the window: tab switcher, Graphite checkbox, System/Light/Dark switch
+    Chrome/                      toolbar row inside the window: native System/Light/Dark switch, tab switcher and Graphite switch
     Demos/                       <Control>Demo views, each rendering either family; ControlDemo dispatches
     Tabs/                        Bitmap/Vector galleries (FamilyGallery), CompareTab, RetinaTab with RetinaComparison (1x vs 4x per redrawn control), and their Pixelated*/Vector*Art helpers
 ```
@@ -79,7 +79,7 @@ Demo/
 - The demo project refers to the package as `../../AquaForge`, because Xcode identifies a local package by its folder name. The repository folder must therefore be named `AquaForge`, as `git clone` names it.
 - `Demo/AquaPlayground/` is synchronized with `Demo/AquaPlayground.xcodeproj` and SwiftPM picks up everything under `Sources/AquaForge`, so never list files in `project.xcproj`.
 - The demo window has four tabs: 10.6 Originals and Vectorized (`FamilyGallery`, every control in one family), Side by Side (`CompareTab`, both families side by side), and Retina Zoom (`RetinaTab`, each redrawn control at 1x and magnified 4x). Both families bind to the same `DemoModel`, so the tabs stay in sync.
-- The demo window is a `Vector.Window` (titlebar with traffic lights and title) with a `Vector.ResizeGrip`; its toolbar row (tab switcher, Graphite checkbox, System/Light/Dark switch) is ordinary content.
+- The demo window is a `Vector.Window` (titlebar with traffic lights and title) with a `Vector.ResizeGrip`; its toolbar row (System/Light/Dark switch, tab switcher, Graphite switch) is ordinary content. All three are native so they are not mistaken for controls on show; a `TabView` is not used because macOS draws its tab bar in the toolbar area, over the Aqua titlebar.
 - A new control gets a `DemoControl` case, a `<Control>Demo` view that switches on `ControlFamily` (showing `NotVectorizedYet` until the vector version exists), and a branch in `ControlDemo`; the galleries and Compare pick it up from there.
 - When adding a vector control, keep the bitmap one in the demo, give both the same API, replace `NotVectorizedYet` in its demo view, and update the status table in `README.md`.
 - Add documentation comments to types and properties that explain purpose, ownership, units, or lifecycle. Do not add comments that only restate the code.
