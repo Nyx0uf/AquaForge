@@ -37,14 +37,17 @@ extension Vector {
 			return path
 		}
 
+		/// Opacity of the shadow's halo along the sides and the point, measured beside the artwork's straight sides.
+		private static let haloOpacity = 0.12
+
 		/// The outer edge: the rim's outside.
-		private static let outline = pentagon(inset: 0, bottom: 19, radius: 3)
+		private static let outline = pentagon(inset: 0, bottom: 19, radius: 2)
 		/// Inside the 1-pixel rim, which also runs along the bottom (row 18).
-		private static let insideRim = pentagon(inset: 1, bottom: 18, radius: 2)
+		private static let insideRim = pentagon(inset: 1, bottom: 18, radius: 1)
 		/// Inside the first inner band, which runs along the sides and the point but not the bottom.
-		private static let insideBand = pentagon(inset: 2, bottom: 18, radius: 2)
+		private static let insideBand = pentagon(inset: 2, bottom: 18, radius: 1)
 		/// Inside the second inner band: the middle of the body.
-		private static let insideSecond = pentagon(inset: 3, bottom: 18, radius: 2)
+		private static let insideSecond = pentagon(inset: 3, bottom: 18, radius: 1)
 
 		private var palette: PointedKnobPalette {
 			switch (appearance, pressed) {
@@ -67,12 +70,18 @@ extension Vector {
 			Canvas { ctx, canvasSize in
 				let s = canvasSize.width / 19
 				ctx.scaleBy(x: s, y: s)
-				// Drop shadow: a faint halo around the knob, darker in the row right under it.
-				ctx.stroke(Self.outline, with: .color(.black.opacity(0.15)), lineWidth: 2)
+				// Drop shadow: a faint halo around the sides and the point, then two rows under the knob, darkest
+				// right under it.
 				ctx.drawLayer { layer in
-					layer.clip(to: Path(CGRect(x: 0, y: 19, width: 19, height: 3)))
-					layer.translateBy(x: 0, y: 1)
-					layer.fill(Self.outline, with: .color(.black.opacity(palette.shadow)))
+					layer.clip(to: Path(CGRect(x: 0, y: 0, width: 19, height: 19)))
+					layer.stroke(Self.outline, with: .color(.black.opacity(Self.haloOpacity)), lineWidth: 2)
+				}
+				for (row, opacity) in [(1.0, palette.shadow), (2.0, palette.shadowBelow)] {
+					ctx.drawLayer { layer in
+						layer.clip(to: Path(CGRect(x: 0, y: 18 + row, width: 19, height: 1)))
+						layer.translateBy(x: 0, y: row)
+						layer.fill(Self.outline, with: .color(.black.opacity(opacity)))
+					}
 				}
 				// Each shading runs from the point (row 2) to the bottom rim (row 18), one stop per pixel row.
 				let top = CGPoint(x: 0, y: 2)
