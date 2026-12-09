@@ -3,7 +3,7 @@ import SwiftUI
 extension Aqua {
 	struct SegmentStyle: ButtonStyle {
 		let position: SegmentPosition
-		let selected: Bool
+		let isSelected: Bool
 		@Environment(\.isEnabled) private var isEnabled
 		@Environment(\.controlActiveState) private var activeState
 
@@ -12,7 +12,7 @@ extension Aqua {
 			// opacity, with a selected segment drawn as the darker pressed clear glass so the selection still shows.
 			// In an inactive window a selected segment is that same clear glass at full opacity, as with the original artwork.
 			let active = activeState != .inactive
-			let tinted = selected && isEnabled && active
+			let tinted = isSelected && isEnabled && active
 			return configuration.label
 				.foregroundStyle(tinted ? Color.white : Color.black.opacity(isEnabled ? 1 : 0.35))
 				.shadow(color: tinted ? .black.opacity(0.35) : .white.opacity(0.7), radius: 0, y: tinted ? -1 : 1)
@@ -22,11 +22,11 @@ extension Aqua {
 				.frame(height: 24)
 				.background {
 					if !isEnabled {
-						SegmentGlyph(position: position, selected: false, pressed: selected).opacity(0.5)
+						SegmentGlyph(position: position, isSelected: false, isPressed: isSelected).opacity(0.5)
 					} else if !active {
-						SegmentGlyph(position: position, selected: false, pressed: selected)
+						SegmentGlyph(position: position, isSelected: false, isPressed: isSelected)
 					} else {
-						SegmentGlyph(position: position, selected: selected, pressed: configuration.isPressed)
+						SegmentGlyph(position: position, isSelected: isSelected, isPressed: configuration.isPressed)
 					}
 				}
 		}

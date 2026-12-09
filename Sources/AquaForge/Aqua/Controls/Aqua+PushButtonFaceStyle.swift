@@ -10,7 +10,7 @@ extension Aqua {
 		func makeBody(configuration: Configuration) -> some View {
 			PushButtonBody(
 				label: configuration.label,
-				pressed: configuration.isPressed,
+				isPressed: configuration.isPressed,
 				isDefault: isDefault,
 				enabled: isEnabled
 			)

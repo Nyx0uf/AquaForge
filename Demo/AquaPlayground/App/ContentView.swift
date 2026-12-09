@@ -10,7 +10,7 @@ struct ContentView: View {
 	@Environment(\.colorScheme) private var colorScheme
 
 	var body: some View {
-		Aqua.Window(title: "Aqua Playground", dirty: model.dirty) {
+		Aqua.Window(title: "Aqua Playground", isDirty: model.dirty) {
 			DemoToolbar(model: model)
 			DemoTabContent(model: model)
 		}

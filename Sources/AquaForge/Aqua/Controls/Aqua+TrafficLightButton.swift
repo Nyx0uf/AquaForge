@@ -1,13 +1,13 @@
 import SwiftUI
 
 extension Aqua {
-	/// One window button of `Aqua.TrafficLights`; `hovering` comes from the whole group, like in Aqua.
+	/// One window button of `Aqua.TrafficLights`; `isHovering` comes from the whole group, like in Aqua.
 	struct TrafficLightButton: View {
 		let kind: TrafficLightKind
 		/// What VoiceOver calls the button.
 		let title: Text
-		let hovering: Bool
-		let dirty: Bool
+		let isHovering: Bool
+		let isDirty: Bool
 		let action: () -> Void
 		@Environment(\.controlActiveState) private var activeState
 
@@ -15,12 +15,12 @@ extension Aqua {
 			Button(action: action) { EmptyView() }
 				.buttonStyle(TrafficLightStyle(
 					kind: kind,
-					hovering: hovering,
-					inactive: activeState == .inactive,
-					dirty: dirty
+					isHovering: isHovering,
+					isInactive: activeState == .inactive,
+					isDirty: isDirty
 				))
 				.accessibilityLabel(title)
-				.accessibilityValue(dirty ? Text("unsaved changes", bundle: .module) : Text(verbatim: ""))
+				.accessibilityValue(isDirty ? Text("unsaved changes", bundle: .module) : Text(verbatim: ""))
 		}
 	}
 }

@@ -12,12 +12,6 @@ extension Aqua {
 			self.size = size
 		}
 
-		/// `scale` multiplies the original 15×15-point size.
-		@available(*, deprecated, message: "Use init(size:), with size = 15 × scale.")
-		public init(scale: CGFloat) {
-			self.size = 15 * scale
-		}
-
 		public var body: some View {
 			Canvas { ctx, canvasSize in
 				let s = canvasSize.width / 15

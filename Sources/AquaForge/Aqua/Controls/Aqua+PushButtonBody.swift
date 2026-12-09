@@ -3,7 +3,7 @@ import SwiftUI
 extension Aqua {
 	struct PushButtonBody<Label: View>: View {
 		let label: Label
-		let pressed: Bool
+		let isPressed: Bool
 		let isDefault: Bool
 		let enabled: Bool
 		@Environment(\.controlActiveState) private var activeState
@@ -11,7 +11,7 @@ extension Aqua {
 
 		var body: some View {
 			// With Reduce Motion the default button stays solid blue instead of pulsing.
-			let throbbing = isDefault && enabled && !pressed && activeState != .inactive && !reduceMotion
+			let throbbing = isDefault && enabled && !isPressed && activeState != .inactive && !reduceMotion
 			label
 				.font(.system(size: 13))
 				.foregroundStyle(enabled ? Color.black : Color.black.opacity(0.35))
@@ -28,7 +28,7 @@ extension Aqua {
 					} else {
 						PushButtonGlyph(
 							isDefault: isDefault && activeState != .inactive,
-							pressed: pressed,
+							isPressed: isPressed,
 							isEnabled: enabled
 						)
 					}

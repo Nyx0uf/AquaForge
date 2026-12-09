@@ -4,18 +4,23 @@ extension Aqua {
 	/// An Aqua search field: rounded with a clear button.
 	public struct SearchField: View {
 		@Binding var text: String
+		/// The placeholder shown while the field is empty, or `nil` for "Search".
+		let prompt: Text?
 		/// Dims the artwork when disabled; the text field greys its own text.
 		@Environment(\.isEnabled) private var isEnabled
 
-		/// - Parameter text: the search string; the clear button empties it.
-		public init(text: Binding<String>) {
+		/// - Parameters:
+		///   - text: the search string; the clear button empties it.
+		///   - prompt: the placeholder shown while the field is empty, "Search" by default.
+		public init(text: Binding<String>, prompt: Text? = nil) {
 			self._text = text
+			self.prompt = prompt
 		}
 
 		public var body: some View {
 			HStack(spacing: 2) {
 				SearchGlass().opacity(artworkOpacity)
-				TextField(text: $text) { Text("Search", bundle: .module) }
+				TextField(text: $text) { prompt ?? Text("Search", bundle: .module) }
 					.textFieldStyle(.plain)
 					.font(.system(size: 12))
 				if !text.isEmpty {

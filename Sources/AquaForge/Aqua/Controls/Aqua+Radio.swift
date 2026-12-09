@@ -4,7 +4,7 @@ extension Aqua {
 	/// The Aqua radio button glyph, sampled from rb_clear_active+off / rb_blue_active+on (18×18).
 	public struct Radio: View {
 		var isOn: Bool
-		var pressed: Bool
+		var isPressed: Bool
 		var size: CGFloat
 		@Environment(\.aquaAppearance) private var appearance
 		@Environment(\.isEnabled) private var isEnabled
@@ -12,11 +12,11 @@ extension Aqua {
 		/// Draws the glyph only; `RadioGroup` adds the titles and selection.
 		/// - Parameters:
 		///   - isOn: shows the selected dot.
-		///   - pressed: shows the darker pressed state.
+		///   - isPressed: shows the darker pressed state.
 		///   - size: width and height in points; the 18-point design is scaled to fit.
-		public init(isOn: Bool, pressed: Bool = false, size: CGFloat = 18) {
+		public init(isOn: Bool, isPressed: Bool = false, size: CGFloat = 18) {
 			self.isOn = isOn
-			self.pressed = pressed
+			self.isPressed = isPressed
 			self.size = size
 		}
 
@@ -26,7 +26,7 @@ extension Aqua {
 
 		/// The glass for the current state and appearance.
 		private var palette: GlassPalette {
-			switch (isOn, pressed, appearance) {
+			switch (isOn, isPressed, appearance) {
 				case (false, false, _):
 					.clear
 
@@ -63,7 +63,7 @@ extension Aqua {
 					in: rect,
 					palette: palette,
 					// Each state has its own fitted palette, pressed ones included.
-					pressed: false,
+					isPressed: false,
 					shadow: .radio,
 					rimWidth: 1,
 					context: &ctx

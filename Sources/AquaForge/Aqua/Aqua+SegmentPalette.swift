@@ -2,19 +2,19 @@ import SwiftUI
 
 extension Aqua {
 	/// Colours of one segment look, sampled from the 14×24 / 6×24 `seg_*` slices and the 1×24 `seg_sep`.
-	public struct SegmentPalette: Sendable {
+	struct SegmentPalette: Sendable {
 		/// Vertical body gradient, one stop per pixel row of the original (rows 2…20 below the rim).
-		public var fill: [Gradient.Stop]
+		var fill: [Gradient.Stop]
 		/// Rim colour along the top edge.
-		public var rimTop: Color
+		var rimTop: Color
 		/// Rim colour at the top of the rounded ends.
-		public var rimSideTop: Color
+		var rimSideTop: Color
 		/// Rim colour low on the rounded ends, before it darkens into the bottom curve.
-		public var rimSideBottom: Color
+		var rimSideBottom: Color
 		/// Shading just inside the rounded ends, strongest at the rim.
-		public var endShade: Color
+		var endShade: Color
 
-		public init(fill: [Gradient.Stop], rimTop: Color, rimSideTop: Color, rimSideBottom: Color, endShade: Color = .clear) {
+		init(fill: [Gradient.Stop], rimTop: Color, rimSideTop: Color, rimSideBottom: Color, endShade: Color = .clear) {
 			self.fill = fill
 			self.rimTop = rimTop
 			self.rimSideTop = rimSideTop
@@ -31,7 +31,7 @@ extension Aqua {
 		}
 
 		/// Unselected segment, from seg_clear.
-		public static let clear = SegmentPalette(
+		static let clear = SegmentPalette(
 			fill: rows([
 				0xFAFAFA,
 				0xFBFBFB,
@@ -60,7 +60,7 @@ extension Aqua {
 		)
 
 		/// Unselected segment while pressed, from seg_clear_pressed.
-		public static let clearPressed = SegmentPalette(
+		static let clearPressed = SegmentPalette(
 			fill: rows([
 				0xE0E0E0,
 				0xE0DFE0,
@@ -89,7 +89,7 @@ extension Aqua {
 		)
 
 		/// Selected segment, from seg_blue.
-		public static let blue = SegmentPalette(
+		static let blue = SegmentPalette(
 			fill: rows([
 				0xEFF4FC,
 				0xE1EDF9,
@@ -118,7 +118,7 @@ extension Aqua {
 		)
 
 		/// Selected segment while pressed, from seg_blue_pressed.
-		public static let bluePressed = SegmentPalette(
+		static let bluePressed = SegmentPalette(
 			fill: rows([
 				0xDCE2EB,
 				0xC8D8E6,
@@ -147,7 +147,7 @@ extension Aqua {
 		)
 
 		/// The 1-point divider between segments, from seg_sep.
-		public static let separator = SegmentPalette(
+		static let separator = SegmentPalette(
 			fill: rows([
 				0xDDDDDD,
 				0xDDDCDD,

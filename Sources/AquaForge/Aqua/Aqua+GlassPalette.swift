@@ -2,31 +2,31 @@ import SwiftUI
 
 extension Aqua {
 	/// Colours and strengths of one `Glass` look, such as a blue or graphite radio in one state.
-	public struct GlassPalette: Sendable {
+	struct GlassPalette: Sendable {
 		/// Vertical body gradient, from the top of the shape (0) to its bottom (1).
-		public var fill: [Gradient.Stop]
+		var fill: [Gradient.Stop]
 		/// Darkening toward the rim.
-		public var edge: Color
+		var edge: Color
 		/// Bright "caustic" glow at the bottom of the body.
-		public var glow: Color
+		var glow: Color
 		/// Rim colour at the top of the shape, when `rim` is nil.
-		public var borderTop: Color
+		var borderTop: Color
 		/// Rim colour at the bottom of the shape, when `rim` is nil.
-		public var borderBottom: Color
+		var borderBottom: Color
 		/// Opacity of the black wash over the body while the control is pressed.
-		public var pressedShade: Double
+		var pressedShade: Double
 		/// Where the rim darkening starts, as a fraction of the radius from the center.
-		public var edgeStart: CGFloat
+		var edgeStart: CGFloat
 		/// Opacity of `edge` at the rim.
-		public var edgeOpacity: Double
+		var edgeOpacity: Double
 		/// Vertical stretch of the rim darkening: 1 darkens evenly all round, more darkens mostly the sides.
-		public var edgeStretch: CGFloat
+		var edgeStretch: CGFloat
 		/// Opacity of the white specular highlight at its top.
-		public var highlightOpacity: Double
+		var highlightOpacity: Double
 		/// Rim colours from the top of the shape (0) to its bottom (1). Nil uses `borderTop` fading to `borderBottom`.
-		public var rim: [Gradient.Stop]?
+		var rim: [Gradient.Stop]?
 
-		public init(
+		init(
 			fill: [Gradient.Stop],
 			edge: Color,
 			glow: Color,

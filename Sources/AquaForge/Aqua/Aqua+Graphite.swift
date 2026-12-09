@@ -20,13 +20,13 @@ extension Aqua {
 		}
 
 		/// Adds the Graphite colour filter for `source` to `ctx` when `active`, so everything drawn into it afterwards
-		/// is graphite. `pressed` picks the fit made on the pressed artwork, whose blue and Graphite differ differently.
-		static func apply(to ctx: inout GraphicsContext, when active: Bool, source: Source, pressed: Bool = false) {
+		/// is graphite. `isPressed` picks the fit made on the pressed artwork, whose blue and Graphite differ differently.
+		static func apply(to ctx: inout GraphicsContext, when active: Bool, source: Source, isPressed: Bool = false) {
 			guard active else {
 				return
 			}
 
-			ctx.addFilter(.colorMatrix(matrix(rows: pressed ? pressedRows(for: source) ?? rows(for: source) : rows(for: source))))
+			ctx.addFilter(.colorMatrix(matrix(rows: isPressed ? pressedRows(for: source) ?? rows(for: source) : rows(for: source))))
 		}
 
 		/// Rows are output red, green and blue; columns weigh input red, green, blue, then add a bias.

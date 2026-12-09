@@ -11,15 +11,15 @@ struct TrafficLightsDemo: View {
 		switch family {
 			case .bitmap:
 				HStack(spacing: 24) {
-					Bitmap.TrafficLights(window: nil, dirty: model.dirty)
-					Bitmap.TrafficLights(window: nil, dirty: model.dirty)
+					Bitmap.TrafficLights(window: nil, isDirty: model.dirty)
+					Bitmap.TrafficLights(window: nil, isDirty: model.dirty)
 						.environment(\.controlActiveState, .inactive)
 				}
 
 			case .vector:
 				HStack(spacing: 24) {
-					Aqua.TrafficLights(window: nil, dirty: model.dirty)
-					Aqua.TrafficLights(window: nil, dirty: model.dirty)
+					Aqua.TrafficLights(window: nil, isDirty: model.dirty)
+					Aqua.TrafficLights(window: nil, isDirty: model.dirty)
 						.environment(\.controlActiveState, .inactive)
 				}
 		}

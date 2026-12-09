@@ -9,29 +9,29 @@ extension Bitmap {
 	struct Window<Content: View>: View {
 		/// The title centred in the titlebar.
 		let title: Text
-		var dirty: Bool
+		var isDirty: Bool
 		let content: Content
 
 		/// Creates a window whose title is looked up in the app's string table.
-		/// - Parameter dirty: shows the unsaved-document dot in the close button.
-		init(title: LocalizedStringKey, dirty: Bool = false, @ViewBuilder content: () -> Content) {
-			self.init(label: Text(title), dirty: dirty, content: content())
+		/// - Parameter isDirty: shows the unsaved-document dot in the close button.
+		init(title: LocalizedStringKey, isDirty: Bool = false, @ViewBuilder content: () -> Content) {
+			self.init(label: Text(title), isDirty: isDirty, content: content())
 		}
 
 		/// Creates a window that shows `title` as is, without localization.
-		/// - Parameter dirty: shows the unsaved-document dot in the close button.
-		init<S: StringProtocol>(title: S, dirty: Bool = false, @ViewBuilder content: () -> Content) {
-			self.init(label: Text(title), dirty: dirty, content: content())
+		/// - Parameter isDirty: shows the unsaved-document dot in the close button.
+		init<S: StringProtocol>(title: S, isDirty: Bool = false, @ViewBuilder content: () -> Content) {
+			self.init(label: Text(title), isDirty: isDirty, content: content())
 		}
 
-		private init(label: Text, dirty: Bool, content: Content) {
+		private init(label: Text, isDirty: Bool, content: Content) {
 			self.title = label
-			self.dirty = dirty
+			self.isDirty = isDirty
 			self.content = content
 		}
 
 		var body: some View {
-			WindowFrame(title: title, lights: { TrafficLights(window: $0, dirty: dirty) }, content: content)
+			WindowFrame(title: title, lights: { TrafficLights(window: $0, isDirty: isDirty) }, content: content)
 		}
 	}
 }

@@ -7,7 +7,7 @@ extension Aqua {
 	/// by `height / 32`; the width stretches like the bitmap's middle slice. `pulse` (0…1) blends a default button toward its darker pulsed look.
 	public struct PushButtonGlyph: View {
 		var isDefault: Bool
-		var pressed: Bool
+		var isPressed: Bool
 		var isEnabled: Bool
 		var pulse: Double
 
@@ -15,9 +15,14 @@ extension Aqua {
 		nonisolated static let glassRect = CGRect(x: 5.25, y: 4, width: 0, height: 20)
 		@Environment(\.aquaAppearance) private var appearance
 
-		public init(isDefault: Bool = false, pressed: Bool = false, isEnabled: Bool = true, pulse: Double = 0) {
+		/// - Parameters:
+		///   - isDefault: draws the blue default button.
+		///   - isPressed: draws the pressed button, blue like the default one.
+		///   - isEnabled: `false` draws the disabled button; this glyph does not read `.disabled(_:)`.
+		///   - pulse: from 0 to 1, blends a default button toward its darker pulsed look.
+		public init(isDefault: Bool = false, isPressed: Bool = false, isEnabled: Bool = true, pulse: Double = 0) {
 			self.isDefault = isDefault
-			self.pressed = pressed
+			self.isPressed = isPressed
 			self.isEnabled = isEnabled
 			self.pulse = pulse
 		}
@@ -29,7 +34,7 @@ extension Aqua {
 
 				let s = canvasSize.height / 32
 				ctx.scaleBy(x: s, y: s)
-				Graphite.apply(to: &ctx, when: appearance == .graphite && isEnabled && (pressed || isDefault), source: .pushButton, pressed: pressed)
+				Graphite.apply(to: &ctx, when: appearance == .graphite && isEnabled && (isPressed || isDefault), source: .pushButton, isPressed: isPressed)
 				let width = canvasSize.width / s
 				let rect = CGRect(
 					x: Self.glassRect.minX,
@@ -39,7 +44,7 @@ extension Aqua {
 				)
 				if !isEnabled {
 					Self.draw(in: rect, palette: .disabled, context: &ctx)
-				} else if pressed {
+				} else if isPressed {
 					Self.draw(in: rect, palette: .pressed, context: &ctx)
 				} else if isDefault {
 					Self.draw(in: rect, palette: .blue, context: &ctx)

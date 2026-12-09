@@ -3,17 +3,17 @@ import SwiftUI
 extension Aqua {
 	/// Colours of one push button look, sampled from the 20×32 / 8×32 `push_*` slices.
 	/// Colours use the artwork initializers so they reach the screen at the PNG's values.
-	public struct PushButtonPalette: Sendable {
+	struct PushButtonPalette: Sendable {
 		/// Vertical body gradient, one stop per pixel row of the original (rows 5…23 below the rim).
-		public var fill: [Gradient.Stop]
+		var fill: [Gradient.Stop]
 		/// Rim colour along the flat top edge.
-		public var rimTop: Color
+		var rimTop: Color
 		/// Rim colour along the rounded ends; it fades out toward the bottom.
-		public var rimSide: Color
+		var rimSide: Color
 		/// Shading toward the rounded ends, strongest at the rim.
-		public var endShade: Color
+		var endShade: Color
 
-		public init(fill: [Gradient.Stop], rimTop: Color, rimSide: Color, endShade: Color) {
+		init(fill: [Gradient.Stop], rimTop: Color, rimSide: Color, endShade: Color) {
 			self.fill = fill
 			self.rimTop = rimTop
 			self.rimSide = rimSide
@@ -29,7 +29,7 @@ extension Aqua {
 		}
 
 		/// Regular button, from push_clear_Untagged: white with a grey waist.
-		public static let clear = PushButtonPalette(
+		static let clear = PushButtonPalette(
 			fill: rows([
 				0xFBFBFB,
 				0xFFFEFF,
@@ -57,7 +57,7 @@ extension Aqua {
 		)
 
 		/// Default button at rest, from push_blue_Untagged.
-		public static let blue = PushButtonPalette(
+		static let blue = PushButtonPalette(
 			fill: rows([
 				0xD4E6F9,
 				0xD2E8FE,
@@ -85,7 +85,7 @@ extension Aqua {
 		)
 
 		/// Default button at the darkest point of its pulse, from push_blue_pulsed.
-		public static let pulsed = PushButtonPalette(
+		static let pulsed = PushButtonPalette(
 			fill: rows([
 				0xC0D5EC,
 				0xBDD7EF,
@@ -113,7 +113,7 @@ extension Aqua {
 		)
 
 		/// Pressed button, from push_blue_pressed.
-		public static let pressed = PushButtonPalette(
+		static let pressed = PushButtonPalette(
 			fill: rows([
 				0xB2C7E1,
 				0xADC9E2,
@@ -141,7 +141,7 @@ extension Aqua {
 		)
 
 		/// Disabled button, from push_clear_disabled: flat grey, drawn at half opacity by the glyph.
-		public static let disabled = PushButtonPalette(
+		static let disabled = PushButtonPalette(
 			fill: rows([
 				0x909090,
 				0x919191,

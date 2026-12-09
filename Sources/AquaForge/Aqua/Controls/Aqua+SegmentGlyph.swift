@@ -7,18 +7,22 @@ extension Aqua {
 	/// by `height / 24`. Square ends run to the frame's edge, so segments and separators butt together.
 	public struct SegmentGlyph: View {
 		var position: SegmentPosition
-		var selected: Bool
-		var pressed: Bool
+		var isSelected: Bool
+		var isPressed: Bool
 
 		/// Top and height of the glass body in the 24-point design space.
 		nonisolated static let glassTop: CGFloat = 1
 		nonisolated static let glassHeight: CGFloat = 20
 		@Environment(\.aquaAppearance) private var appearance
 
-		public init(position: SegmentPosition, selected: Bool = false, pressed: Bool = false) {
+		/// - Parameters:
+		///   - position: where the segment sits in its control, which decides its rounded ends.
+		///   - isSelected: draws the blue selected glass.
+		///   - isPressed: draws the darker pressed glass.
+		public init(position: SegmentPosition, isSelected: Bool = false, isPressed: Bool = false) {
 			self.position = position
-			self.selected = selected
-			self.pressed = pressed
+			self.isSelected = isSelected
+			self.isPressed = isPressed
 		}
 
 		public var body: some View {
@@ -28,8 +32,8 @@ extension Aqua {
 
 				let s = canvasSize.height / 24
 				ctx.scaleBy(x: s, y: s)
-				Graphite.apply(to: &ctx, when: appearance == .graphite && selected, source: .segment, pressed: pressed)
-				let palette: SegmentPalette = switch (selected, pressed) {
+				Graphite.apply(to: &ctx, when: appearance == .graphite && isSelected, source: .segment, isPressed: isPressed)
+				let palette: SegmentPalette = switch (isSelected, isPressed) {
 					case (true, true):
 						.bluePressed
 

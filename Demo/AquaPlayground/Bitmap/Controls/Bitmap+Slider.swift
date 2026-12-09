@@ -13,6 +13,8 @@ extension Bitmap {
 		let step: Double?
 		/// Number of tick marks above the track, or `nil` for none.
 		let tickMarks: Int?
+		/// Called with `true` when a drag starts and `false` when it ends.
+		let onEditingChanged: (Bool) -> Void
 		@Environment(\.aquaAppearance) private var appearance
 		@Environment(\.controlActiveState) private var activeState
 
@@ -22,11 +24,20 @@ extension Bitmap {
 		///   - tickMarks: number of tick marks above the track, spread evenly from one end to the other (1 marks the
 		///     middle); they switch to the pointed knob. `nil` or 0 draws none, with the round knob. Ticks do not snap
 		///     by themselves: for that, pass the matching `step`, the range divided by `tickMarks - 1`.
-		init(value: Binding<Double>, in range: ClosedRange<Double> = 0...1, step: Double? = nil, tickMarks: Int? = nil) {
+		///   - onEditingChanged: called with `true` when a drag starts and `false` when it ends, as with SwiftUI's
+		///     `Slider`.
+		init(
+			value: Binding<Double>,
+			in range: ClosedRange<Double> = 0...1,
+			step: Double? = nil,
+			tickMarks: Int? = nil,
+			onEditingChanged: @escaping (Bool) -> Void = { _ in }
+		) {
 			self._value = value
 			self.range = range
 			self.step = step
 			self.tickMarks = tickMarks.flatMap { $0 > 0 ? $0 : nil }
+			self.onEditingChanged = onEditingChanged
 		}
 
 		var body: some View {
@@ -35,11 +46,12 @@ extension Bitmap {
 				range: range,
 				step: step,
 				knobSize: tickMarks == nil ? 21 : PointedKnobMetrics.width,
-				tickMarks: tickMarks
+				tickMarks: tickMarks,
+				onEditingChanged: onEditingChanged
 			) {
 				ThreeSlice("slider_track", height: 5)
-			} knob: { pressed in
-				Bitmap.image(Self.knobAssetName(pressed: pressed, pointed: tickMarks != nil, appearance: appearance))
+			} knob: { isPressed in
+				Bitmap.image(Self.knobAssetName(isPressed: isPressed, pointed: tickMarks != nil, appearance: appearance))
 					.interpolation(.none)
 					// In an inactive window the knob loses its tint, as checkboxes do. There is no untinted knob
 					// artwork (the pointed knob is blue too), so this is the active knob with its colour removed.
@@ -51,12 +63,12 @@ extension Bitmap {
 		///
 		/// The Graphite pointed knob is not original artwork: it is the blue one mapped through the brightness-to-colour
 		/// curve fitted from the round knob's blue and Graphite images, which keeps the dark slate outline.
-		static func knobAssetName(pressed: Bool, pointed: Bool = false, appearance: AquaAppearance = .blue) -> String {
+		static func knobAssetName(isPressed: Bool, pointed: Bool = false, appearance: AquaAppearance = .blue) -> String {
 			let tint = appearance == .graphite ? "_graphite" : ""
 			if pointed {
-				return pressed ? "slider_thumb_south\(tint)_pressed" : "slider_thumb_south\(tint)_Untagged"
+				return isPressed ? "slider_thumb_south\(tint)_pressed" : "slider_thumb_south\(tint)_Untagged"
 			}
-			return pressed ? "slider_knob\(tint)_pressed" : "slider_knob\(tint)_active"
+			return isPressed ? "slider_knob\(tint)_pressed" : "slider_knob\(tint)_active"
 		}
 	}
 }

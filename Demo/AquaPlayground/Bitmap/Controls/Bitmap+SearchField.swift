@@ -4,12 +4,17 @@ extension Bitmap {
 	/// Rounded Aqua search field with a magnifying glass and, once there is text, a clear button.
 	struct SearchField: View {
 		@Binding var text: String
+		/// The placeholder shown while the field is empty, or `nil` for "Search".
+		let prompt: Text?
 		/// Dims the artwork when disabled; the text field greys its own text.
 		@Environment(\.isEnabled) private var isEnabled
 
-		/// - Parameter text: the search string; the clear button empties it.
-		init(text: Binding<String>) {
+		/// - Parameters:
+		///   - text: the search string; the clear button empties it.
+		///   - prompt: the placeholder shown while the field is empty, "Search" by default.
+		init(text: Binding<String>, prompt: Text? = nil) {
 			self._text = text
+			self.prompt = prompt
 		}
 
 		var body: some View {
@@ -18,7 +23,7 @@ extension Bitmap {
 					.opacity(artworkOpacity)
 				HStack(spacing: 2) {
 					Bitmap.image("search_glass").interpolation(.none).opacity(artworkOpacity)
-					TextField(text: $text) { Text("Search") }
+					TextField(text: $text) { prompt ?? Text("Search") }
 						.textFieldStyle(.plain)
 						.font(.system(size: 12))
 					if !text.isEmpty {

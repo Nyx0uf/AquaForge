@@ -2,28 +2,28 @@ import SwiftUI
 
 extension Aqua {
 	/// Colours of one window button, sampled from the 14×16 `tl_*` artwork.
-	public struct TrafficLightPalette: Sendable {
+	struct TrafficLightPalette: Sendable {
 		/// Saturated base gradient, one stop per pixel row (rows 1…13), sampled off-centre (x = 4) where the
 		/// top highlight and bottom glow don't reach.
-		public var fill: [Gradient.Stop]
+		var fill: [Gradient.Stop]
 		/// Rim colour at the top.
-		public var rimTop: Color
+		var rimTop: Color
 		/// Rim colour at the sides; the body also darkens toward it near the rim.
-		public var rimSide: Color
+		var rimSide: Color
 		/// Rim colour at the bottom.
-		public var rimBottom: Color
+		var rimBottom: Color
 		/// Colour of the ×, − or + shown on rollover and while pressed.
-		public var symbol: Color
+		var symbol: Color
 		/// Light colour of the glow in the lower half, centred under the middle.
-		public var glow: Color
+		var glow: Color
 		/// Strength of the white highlight across the top, 0…1.
-		public var highlight: Double
+		var highlight: Double
 		/// Shadow peeking out under the bottom edge; mid grey unless given.
-		public var shadow: Color
+		var shadow: Color
 		/// Colour of the dot the close button shows for unsaved changes; only the dirty palettes set it.
-		public var dot: Color
+		var dot: Color
 
-		public init(
+		init(
 			fill: [Gradient.Stop],
 			rimTop: Color,
 			rimSide: Color,

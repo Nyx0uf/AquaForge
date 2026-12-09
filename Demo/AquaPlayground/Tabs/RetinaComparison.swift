@@ -42,18 +42,18 @@ struct RetinaComparison: View {
 			}
 			HStack(alignment: .bottom, spacing: 18) {
 				RetinaComparisonColumn(title: "Bitmap slider knob") { pressed, scale in
-					PixelatedBitmap(name: Bitmap.Slider.knobAssetName(pressed: pressed, appearance: appearance), size: 21, scale: scale)
+					PixelatedBitmap(name: Bitmap.Slider.knobAssetName(isPressed: pressed, appearance: appearance), size: 21, scale: scale)
 				}
 				RetinaComparisonColumn(title: "Vector slider knob") { pressed, scale in
-					Aqua.SliderKnob(pressed: pressed, size: 21 * scale)
+					Aqua.SliderKnob(isPressed: pressed, size: 21 * scale)
 				}
 			}
 			HStack(alignment: .bottom, spacing: 18) {
 				RetinaComparisonColumn(title: "Bitmap pointed knob") { pressed, scale in
-					PixelatedBitmap(name: Bitmap.Slider.knobAssetName(pressed: pressed, pointed: true, appearance: appearance), size: 19, height: 22, scale: scale)
+					PixelatedBitmap(name: Bitmap.Slider.knobAssetName(isPressed: pressed, pointed: true, appearance: appearance), size: 19, height: 22, scale: scale)
 				}
 				RetinaComparisonColumn(title: "Vector pointed knob") { pressed, scale in
-					Aqua.PointedSliderKnob(pressed: pressed, size: 19 * scale)
+					Aqua.PointedSliderKnob(isPressed: pressed, size: 19 * scale)
 				}
 			}
 			HStack(alignment: .bottom, spacing: 18) {

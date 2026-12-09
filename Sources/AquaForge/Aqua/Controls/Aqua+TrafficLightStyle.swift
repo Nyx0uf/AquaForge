@@ -3,17 +3,17 @@ import SwiftUI
 extension Aqua {
 	struct TrafficLightStyle: ButtonStyle {
 		let kind: TrafficLightKind
-		let hovering: Bool
-		let inactive: Bool
-		let dirty: Bool
+		let isHovering: Bool
+		let isInactive: Bool
+		let isDirty: Bool
 
 		func makeBody(configuration: Configuration) -> some View {
 			TrafficLightGlyph(
 				kind: kind,
-				pressed: configuration.isPressed,
-				hovering: hovering,
-				inactive: inactive,
-				dirty: dirty
+				isPressed: configuration.isPressed,
+				isHovering: isHovering,
+				isInactive: isInactive,
+				isDirty: isDirty
 			)
 		}
 	}

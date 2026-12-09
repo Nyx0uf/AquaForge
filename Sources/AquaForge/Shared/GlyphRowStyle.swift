@@ -5,11 +5,11 @@ import SwiftUI
 /// The label sits on the window rather than on Aqua artwork, so it is black as in Snow Leopard, and white when
 /// the app shows the controls in a dark window.
 @_spi(Bitmap) public struct GlyphRowStyle<Glyph: View>: ButtonStyle {
-	let glyph: (_ pressed: Bool) -> Glyph
+	let glyph: (_ isPressed: Bool) -> Glyph
 	@Environment(\.isEnabled) private var isEnabled
 	@Environment(\.colorScheme) private var colorScheme
 
-	@_spi(Bitmap) public init(glyph: @escaping (_ pressed: Bool) -> Glyph) {
+	@_spi(Bitmap) public init(glyph: @escaping (_ isPressed: Bool) -> Glyph) {
 		self.glyph = glyph
 	}
 

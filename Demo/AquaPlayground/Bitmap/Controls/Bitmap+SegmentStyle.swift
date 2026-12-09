@@ -12,7 +12,7 @@ extension Bitmap {
 		}
 
 		let position: Position
-		let selected: Bool
+		let isSelected: Bool
 		@Environment(\.aquaAppearance) private var appearance
 		@Environment(\.isEnabled) private var isEnabled
 		@Environment(\.controlActiveState) private var activeState
@@ -20,14 +20,14 @@ extension Bitmap {
 		func makeBody(configuration: Configuration) -> some View {
 			let active = activeState != .inactive
 			let p = Self.assetPrefix(
-				selected: selected,
-				pressed: configuration.isPressed,
+				isSelected: isSelected,
+				isPressed: configuration.isPressed,
 				isEnabled: isEnabled,
 				isActive: active,
 				appearance: appearance
 			)
 			// Disabled segments, and selected ones in an inactive window, are untinted: dark text on clear glass.
-			let tinted = selected && isEnabled && active
+			let tinted = isSelected && isEnabled && active
 			return configuration.label
 				.foregroundStyle(tinted ? Color.white : Color.black.opacity(isEnabled ? 1 : 0.35))
 				.shadow(color: tinted ? .black.opacity(0.35) : .white.opacity(0.7), radius: 0, y: tinted ? -1 : 1)
@@ -58,13 +58,13 @@ extension Bitmap {
 		///
 		/// In an inactive window a selected segment loses its tint and also uses the darker pressed clear slices, at full
 		/// opacity, as a checkbox or the default push button does there. There is no inactive segment artwork either.
-		static func assetPrefix(selected: Bool, pressed: Bool, isEnabled: Bool, isActive: Bool, appearance: AquaAppearance) -> String {
+		static func assetPrefix(isSelected: Bool, isPressed: Bool, isEnabled: Bool, isActive: Bool, appearance: AquaAppearance) -> String {
 			guard isEnabled, isActive else {
-				return selected ? "seg_clear_pressed" : "seg_clear"
+				return isSelected ? "seg_clear_pressed" : "seg_clear"
 			}
 
-			let base = selected ? (appearance == .graphite ? "seg_graphite" : "seg_blue") : "seg_clear"
-			return pressed ? "\(base)_pressed" : base
+			let base = isSelected ? (appearance == .graphite ? "seg_graphite" : "seg_blue") : "seg_clear"
+			return isPressed ? "\(base)_pressed" : base
 		}
 	}
 }
