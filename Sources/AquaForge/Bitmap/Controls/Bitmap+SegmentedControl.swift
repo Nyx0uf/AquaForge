@@ -32,11 +32,10 @@ extension Bitmap {
 						segments[i].font(.system(size: 13))
 					}
 					.buttonStyle(SegmentStyle(position: position(of: i), selected: selection == i))
-					.accessibilityAddTraits(selection == i ? .isSelected : [])
 				}
 			}
 			.fixedSize()
-			.accessibilityElement(children: .contain)
+			.pickerAccessibility(options: segments, selection: $selection, style: .segmented)
 		}
 
 		private func position(of i: Int) -> SegmentStyle.Position {

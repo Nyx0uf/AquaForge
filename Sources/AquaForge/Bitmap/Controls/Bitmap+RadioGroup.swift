@@ -29,10 +29,9 @@ extension Bitmap {
 						.buttonStyle(GlyphRowStyle { pressed in
 							Radio(isOn: selection == i, pressed: pressed)
 						})
-						.accessibilityAddTraits(selection == i ? .isSelected : [])
 				}
 			}
-			.accessibilityElement(children: .contain)
+			.pickerAccessibility(options: options, selection: $selection, style: .radioGroup)
 		}
 	}
 }

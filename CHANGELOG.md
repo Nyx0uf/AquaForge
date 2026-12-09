@@ -40,6 +40,8 @@
 - A closed `Window` is no longer kept alive by its traffic lights.
 - The slider knob no longer stays pressed when a drag is cancelled.
 - `Bitmap.Spinner` is drawn without interpolation, like the other bitmaps.
+- VoiceOver announces `RadioGroup` and `SegmentedControl` as a radio group and a segmented control, with their
+  options and selection, instead of a row of plain buttons.
 
 ## 2026.1
 
