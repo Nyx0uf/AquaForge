@@ -16,6 +16,9 @@
   resize_grip_grooves.png, made from the original by making everything but the grooves transparent.
 - The demo has a System / Light / Dark appearance switch.
 - Disabled radios: `Bitmap.Radio` uses the original disabled artwork, and the demo shows a disabled group.
+- In an inactive window, checked and mixed checkboxes lose their tint: clear glass with a dark mark. `Bitmap` uses the
+  cb_clear checked and mixed artwork, which was bundled but unused; `Vector` draws its clear glass under the mark.
+  `Bitmap.Checkbox.assetName` takes `isActive`. Radios keep their tint: there is no clear selected radio artwork.
 
 ### Changed
 

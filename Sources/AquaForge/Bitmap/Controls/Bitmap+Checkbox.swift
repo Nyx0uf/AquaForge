@@ -15,6 +15,7 @@ extension Bitmap {
 		var mixed: Bool
 		@Environment(\.isEnabled) private var isEnabled
 		@Environment(\.aquaAppearance) private var appearance
+		@Environment(\.controlActiveState) private var activeState
 
 		/// Creates a checkbox whose title is looked up in the app's string table.
 		public init(title: LocalizedStringKey, isOn: Binding<Bool>, mixed: Bool = false) {
@@ -35,21 +36,32 @@ extension Bitmap {
 		public var body: some View {
 			Button { isOn.toggle() } label: { title }
 				.buttonStyle(GlyphRowStyle { pressed in
-					Bitmap.image(Self.assetName(isOn: isOn, mixed: mixed, pressed: pressed, isEnabled: isEnabled, appearance: appearance))
-						.interpolation(.none)
+					Bitmap.image(Self.assetName(
+						isOn: isOn,
+						mixed: mixed,
+						pressed: pressed,
+						isEnabled: isEnabled,
+						isActive: activeState != .inactive,
+						appearance: appearance
+					))
+					.interpolation(.none)
 				})
 				.checkboxAccessibility(isOn: isOn, mixed: mixed)
 		}
 
 		/// Name of the bundled 18×18 image for a checkbox state.
+		/// - Parameter isActive: `false` in an inactive window, where a checked or mixed box loses its tint: clear glass
+		///   with a dark mark, as the push button's default tint goes. This follows the cb_clear checked and mixed
+		///   artwork, which nothing else explains, rather than a documented rule.
 		public static func assetName(
 			isOn: Bool,
 			mixed: Bool = false,
 			pressed: Bool = false,
 			isEnabled: Bool = true,
+			isActive: Bool = true,
 			appearance: AquaAppearance = .blue
 		) -> String {
-			let tint = appearance == .graphite ? "graphite" : "blue"
+			let tint = !isActive ? "clear" : appearance == .graphite ? "graphite" : "blue"
 			if !isEnabled {
 				// `cb_clear_disabled+mixed` is derived from `cb_clear_active+mixed` at half opacity,
 				// the rule the two original disabled images follow.
