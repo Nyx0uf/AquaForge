@@ -8,6 +8,6 @@ struct AquaPlaygroundApp: App {
 			ContentView()
 		}
 		.windowStyle(.hiddenTitleBar)
-		.defaultSize(width: 620, height: 560)
+		.defaultSize(width: 800, height: 640)
 	}
 }

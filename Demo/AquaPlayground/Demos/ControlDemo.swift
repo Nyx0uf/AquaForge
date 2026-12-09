@@ -11,6 +11,9 @@ struct ControlDemo: View {
 			case .trafficLights:
 				TrafficLightsDemo(family: family, model: model)
 
+			case .window:
+				WindowDemo(family: family, model: model)
+
 			case .pushButtons:
 				PushButtonsDemo(family: family, model: model)
 
@@ -31,6 +34,9 @@ struct ControlDemo: View {
 
 			case .searchField:
 				SearchFieldDemo(family: family, model: model)
+
+			case .resizeGrip:
+				ResizeGripDemo(family: family)
 		}
 	}
 }
