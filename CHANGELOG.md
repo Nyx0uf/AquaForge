@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 2026.2
+
+The package is now `Vector` only, with no Apple artwork: the original bitmaps moved into the demo app, which still
+compares both families. Also new: Graphite, Aqua window chrome, tick-mark sliders and a dimmed look in dark windows.
 
 ### Added
 
