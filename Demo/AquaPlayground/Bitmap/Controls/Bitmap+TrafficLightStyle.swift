@@ -4,19 +4,19 @@ import SwiftUI
 extension Bitmap {
 	struct TrafficLightStyle: ButtonStyle {
 		let kind: String
-		let hovering: Bool
-		let inactive: Bool
-		let dirty: Bool
+		let isHovering: Bool
+		let isInactive: Bool
+		let isDirty: Bool
 		@Environment(\.aquaAppearance) private var appearance
 
 		func makeBody(configuration: Configuration) -> some View {
 			let state = if configuration.isPressed {
 				"pressed"
-			} else if hovering {
+			} else if isHovering {
 				"rollover"
-			} else if inactive {
+			} else if isInactive {
 				"inactive"
-			} else if dirty, kind == "close" {
+			} else if isDirty, kind == "close" {
 				"dirty"
 			} else {
 				"Untagged"

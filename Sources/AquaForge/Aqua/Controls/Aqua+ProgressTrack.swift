@@ -14,6 +14,9 @@ extension Aqua {
 		nonisolated static let barberPeriod: CGFloat = 34
 		@Environment(\.aquaAppearance) private var appearance
 
+		/// - Parameters:
+		///   - value: the filled fraction, from 0 to 1 (clamped), or `nil` for the barber pole.
+		///   - phase: how far the barber pole has scrolled, in design points; it repeats every 34.
 		public init(value: Double?, phase: CGFloat = 0) {
 			self.value = value
 			self.phase = phase

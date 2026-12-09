@@ -3,19 +3,22 @@ import SwiftUI
 extension Aqua {
 	/// Vector redraw of the round blue slider knob, sampled from slider_knob_active / _pressed (21×21 design space).
 	public struct SliderKnob: View {
-		var pressed: Bool
+		var isPressed: Bool
 		var size: CGFloat
 		@Environment(\.aquaAppearance) private var appearance
 		@Environment(\.controlActiveState) private var activeState
 
-		public init(pressed: Bool = false, size: CGFloat = 21) {
-			self.pressed = pressed
+		/// - Parameters:
+		///   - isPressed: shows the darker pressed knob.
+		///   - size: width and height in points, 21 at 1x.
+		public init(isPressed: Bool = false, size: CGFloat = 21) {
+			self.isPressed = isPressed
 			self.size = size
 		}
 
 		/// The glass for the current state and appearance.
 		private var palette: GlassPalette {
-			switch (appearance, pressed) {
+			switch (appearance, isPressed) {
 				case (.blue, false):
 					.sliderKnob
 
@@ -40,7 +43,7 @@ extension Aqua {
 					in: rect,
 					palette: palette,
 					// Each state has its own fitted palette, pressed ones included.
-					pressed: false,
+					isPressed: false,
 					shadow: .knob,
 					rimWidth: 1,
 					context: &ctx

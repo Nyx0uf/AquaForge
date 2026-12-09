@@ -7,17 +7,22 @@ extension Aqua {
 	/// cb_clear checked and mixed artwork.
 	public struct CheckboxGlyph: View {
 		var isOn: Bool
-		var mixed: Bool
-		var pressed: Bool
+		var isMixed: Bool
+		var isPressed: Bool
 		var size: CGFloat
 		@Environment(\.isEnabled) private var isEnabled
 		@Environment(\.aquaAppearance) private var appearance
 		@Environment(\.controlActiveState) private var activeState
 
-		public init(isOn: Bool, mixed: Bool = false, pressed: Bool = false, size: CGFloat = 18) {
+		/// - Parameters:
+		///   - isOn: draws the checkmark.
+		///   - isMixed: draws the dash instead, whatever `isOn` is.
+		///   - isPressed: draws the darker pressed glass.
+		///   - size: width and height in points, 18 at 1x.
+		public init(isOn: Bool, isMixed: Bool = false, isPressed: Bool = false, size: CGFloat = 18) {
 			self.isOn = isOn
-			self.mixed = mixed
-			self.pressed = pressed
+			self.isMixed = isMixed
+			self.isPressed = isPressed
 			self.size = size
 		}
 
@@ -48,8 +53,8 @@ extension Aqua {
 		private static let markColor = Color.black.opacity(0.78)
 
 		/// The glass for an enabled box in the given state and appearance.
-		private static func palette(filled: Bool, pressed: Bool, appearance: AquaAppearance) -> GlassPalette {
-			switch (filled, pressed, appearance) {
+		private static func palette(filled: Bool, isPressed: Bool, appearance: AquaAppearance) -> GlassPalette {
+			switch (filled, isPressed, appearance) {
 				case (false, false, _):
 					.checkboxClear
 
@@ -73,18 +78,18 @@ extension Aqua {
 		private func drawEnabled(in ctx: inout GraphicsContext) {
 			// The cb_clear checked and mixed artwork is the clear glass plus the mark, pixel for pixel, so an inactive
 			// box only swaps the glass.
-			let filled = (isOn || mixed) && activeState != .inactive
+			let filled = (isOn || isMixed) && activeState != .inactive
 			Glass.draw(
 				Self.boxPath,
 				in: Self.box,
-				palette: Self.palette(filled: filled, pressed: pressed, appearance: appearance),
+				palette: Self.palette(filled: filled, isPressed: isPressed, appearance: appearance),
 				// Each state has its own fitted palette, pressed ones included.
-				pressed: false,
+				isPressed: false,
 				shadow: .crisp,
 				rimWidth: Self.rimWidth,
 				context: &ctx
 			)
-			if mixed {
+			if isMixed {
 				drawDash(in: &ctx, color: Self.markColor)
 			} else if isOn {
 				drawCheck(in: &ctx, color: Self.markColor)
@@ -104,7 +109,7 @@ extension Aqua {
 				layer.fill(Path(CGRect(x: 2.5, y: 15, width: 13, height: 1)), with: .color(.black.opacity(0.59)))
 				layer.fill(Path(CGRect(x: 3, y: 16, width: 12, height: 1)), with: .color(.black.opacity(0.16)))
 				let ink = Color(white: 0.09)
-				if mixed {
+				if isMixed {
 					drawDash(in: &layer, color: ink)
 				} else if isOn {
 					drawCheck(in: &layer, color: ink)

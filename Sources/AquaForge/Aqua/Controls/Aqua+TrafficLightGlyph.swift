@@ -6,59 +6,51 @@ extension Aqua {
 	/// State priority follows the bitmap: pressed, then rollover, then inactive, then the close button's dirty dot.
 	public struct TrafficLightGlyph: View {
 		var kind: TrafficLightKind
-		var pressed: Bool
-		var hovering: Bool
-		var inactive: Bool
-		var dirty: Bool
+		var isPressed: Bool
+		var isHovering: Bool
+		var isInactive: Bool
+		var isDirty: Bool
 		/// Width in points; the height follows the 14×16 design.
 		var size: CGFloat
 
 		@Environment(\.aquaAppearance) private var appearance
 
-		/// `dirty` only shows on the close button.
-		/// - Parameter size: width in points, 14 at 1x; the height follows the 14×16 design.
+		/// - Parameters:
+		///   - kind: which button: close, minimize or zoom.
+		///   - isPressed: shows the darker pressed glass with its symbol.
+		///   - isHovering: shows the rollover symbol, as when the pointer is over any of the three buttons.
+		///   - isInactive: shows the grey glass of an inactive window.
+		///   - isDirty: shows the unsaved-document dot; only on the close button.
+		///   - size: width in points, 14 at 1x; the height follows the 14×16 design.
 		public init(
 			kind: TrafficLightKind,
-			pressed: Bool = false,
-			hovering: Bool = false,
-			inactive: Bool = false,
-			dirty: Bool = false,
+			isPressed: Bool = false,
+			isHovering: Bool = false,
+			isInactive: Bool = false,
+			isDirty: Bool = false,
 			size: CGFloat = 14
 		) {
 			self.kind = kind
-			self.pressed = pressed
-			self.hovering = hovering
-			self.inactive = inactive
-			self.dirty = dirty
+			self.isPressed = isPressed
+			self.isHovering = isHovering
+			self.isInactive = isInactive
+			self.isDirty = isDirty
 			self.size = size
 		}
 
-		/// `scale` multiplies the original 14×16-point size. `dirty` only shows on the close button.
-		@available(*, deprecated, message: "Use init(kind:pressed:hovering:inactive:dirty:size:), with size = 14 × scale.")
-		public init(
-			kind: TrafficLightKind,
-			pressed: Bool = false,
-			hovering: Bool = false,
-			inactive: Bool = false,
-			dirty: Bool = false,
-			scale: CGFloat
-		) {
-			self.init(kind: kind, pressed: pressed, hovering: hovering, inactive: inactive, dirty: dirty, size: 14 * scale)
-		}
-
 		private var grey: Bool {
-			inactive && !pressed && !hovering
+			isInactive && !isPressed && !isHovering
 		}
 
 		public var body: some View {
 			Canvas { ctx, canvasSize in
 				let s = canvasSize.width / 14
 				ctx.scaleBy(x: s, y: s)
-				let showsSymbol = pressed || hovering
+				let showsSymbol = isPressed || isHovering
 				Self.draw(
 					palette: palette,
 					symbol: showsSymbol ? kind : nil,
-					dot: !showsSymbol && !grey && dirty && kind == .close,
+					dot: !showsSymbol && !grey && isDirty && kind == .close,
 					context: &ctx
 				)
 			}
@@ -73,7 +65,7 @@ extension Aqua {
 		/// derived from the resting colours, and Graphite is not derived from blue.
 		private var palette: TrafficLightPalette {
 			// Unsaved changes darken the whole close button, not just its centre.
-			if dirty, kind == .close, !pressed, !hovering, !grey {
+			if isDirty, kind == .close, !isPressed, !isHovering, !grey {
 				return appearance == .graphite ? .graphiteCloseDirty : .closeDirty
 			}
 
@@ -96,7 +88,7 @@ extension Aqua {
 				case (.graphite, .zoom):
 					(.graphiteZoom, .graphiteZoomRollover, .graphiteZoomPressed, .graphiteInactiveZoom)
 			}
-			return grey ? states.inactive : pressed ? states.pressed : hovering ? states.rollover : states.normal
+			return grey ? states.inactive : isPressed ? states.pressed : isHovering ? states.rollover : states.normal
 		}
 
 		static func draw(

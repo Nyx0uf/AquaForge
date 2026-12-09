@@ -8,7 +8,7 @@ extension Aqua.GlassPalette {
 	/// Unselected radio glass, sampled from rb_clear_active+off: a dark grey rim that fades out
 	/// toward the bottom, where the radio's crisp shadow takes over.
 	/// Colours use the artwork initializers so they reach the screen at the PNG's values.
-	public static let clear = Aqua.GlassPalette(
+	static let clear = Aqua.GlassPalette(
 		fill: [
 			.init(color: Color(artworkHex: 0xFFFFFF), location: 0.0345),
 			.init(color: Color(artworkHex: 0xFFFFFF), location: 0.1034),
@@ -55,7 +55,7 @@ extension Aqua.GlassPalette {
 	)
 
 	/// Pressed unselected radio glass, fitted to rb_clear_off+pressed.
-	public static let clearPressed = Aqua.GlassPalette(
+	static let clearPressed = Aqua.GlassPalette(
 		fill: [
 			.init(color: Color(artworkHex: 0xFFFFFF), location: 0.0345),
 			.init(color: Color(artworkHex: 0xFFFFFF), location: 0.1034),
@@ -103,7 +103,7 @@ extension Aqua.GlassPalette {
 
 	/// Selected radio glass, sampled from rb_blue_active+on: a navy rim turning saturated blue
 	/// down the sides, then grey-blue and fading out toward the bottom.
-	public static let blue = Aqua.GlassPalette(
+	static let blue = Aqua.GlassPalette(
 		fill: [
 			.init(color: Color(artworkHex: 0xB7EAFF), location: 0.0345),
 			.init(color: Color(artworkHex: 0xFFFFFF), location: 0.1034),
@@ -150,7 +150,7 @@ extension Aqua.GlassPalette {
 	)
 
 	/// Pressed selected radio glass, fitted to rb_blue_on+pressed.
-	public static let bluePressed = Aqua.GlassPalette(
+	static let bluePressed = Aqua.GlassPalette(
 		fill: [
 			.init(color: Color(artworkHex: 0x77A3B4), location: 0.0345),
 			.init(color: Color(artworkHex: 0x89ADB6), location: 0.1034),
@@ -197,7 +197,7 @@ extension Aqua.GlassPalette {
 	)
 
 	/// Selected Graphite radio glass, fitted to rb_graphite_active+on.
-	public static let radioGraphite = Aqua.GlassPalette(
+	static let radioGraphite = Aqua.GlassPalette(
 		fill: [
 			.init(color: Color(artworkHex: 0xDDE7F1), location: 0.0345),
 			.init(color: Color(artworkHex: 0xFFFFFF), location: 0.1034),
@@ -244,7 +244,7 @@ extension Aqua.GlassPalette {
 	)
 
 	/// Pressed selected Graphite radio glass, fitted to rb_graphite_on+pressed.
-	public static let radioGraphitePressed = Aqua.GlassPalette(
+	static let radioGraphitePressed = Aqua.GlassPalette(
 		fill: [
 			.init(color: Color(artworkHex: 0xA0AAB0), location: 0.0345),
 			.init(color: Color(artworkHex: 0xA5B0B8), location: 0.1034),
@@ -293,7 +293,7 @@ extension Aqua.GlassPalette {
 	/// Unchecked checkbox glass, sampled from cb_clear_active+off: near-white with a grey waist,
 	/// a light inner row along the bottom, and a dark grey bottom rim.
 	/// Colours use the artwork initializers so they reach the screen at the PNG's values.
-	public static let checkboxClear = Aqua.GlassPalette(
+	static let checkboxClear = Aqua.GlassPalette(
 		fill: [
 			.init(color: Color(artworkHex: 0xFFFFFF), location: 0.0357),
 			.init(color: Color(artworkHex: 0xFFFFFF), location: 0.1071),
@@ -338,7 +338,7 @@ extension Aqua.GlassPalette {
 	)
 
 	/// Pressed unchecked checkbox glass, fitted to cb_clear_off+pressed.
-	public static let checkboxClearPressed = Aqua.GlassPalette(
+	static let checkboxClearPressed = Aqua.GlassPalette(
 		fill: [
 			.init(color: Color(artworkHex: 0xF1EFF2), location: 0.0357),
 			.init(color: Color(artworkHex: 0xEBE9EB), location: 0.1071),
@@ -384,7 +384,7 @@ extension Aqua.GlassPalette {
 
 	/// Checked or mixed checkbox glass, sampled from cb_blue_active+onchecked and +mixed:
 	/// a navy top rim, saturated blue sides, a light cyan inner row, and a dark grey bottom rim.
-	public static let checkboxBlue = Aqua.GlassPalette(
+	static let checkboxBlue = Aqua.GlassPalette(
 		fill: [
 			.init(color: Color(artworkHex: 0xEEF4FB), location: 0.0357),
 			.init(color: Color(artworkHex: 0xE1ECF7), location: 0.1071),
@@ -429,7 +429,7 @@ extension Aqua.GlassPalette {
 	)
 
 	/// Pressed checked or mixed checkbox glass, fitted to cb_blue_onchecked+pressed and cb_blue_mixed+pressed.
-	public static let checkboxBluePressed = Aqua.GlassPalette(
+	static let checkboxBluePressed = Aqua.GlassPalette(
 		fill: [
 			.init(color: Color(artworkHex: 0xDEE3EA), location: 0.0357),
 			.init(color: Color(artworkHex: 0xD0DBE7), location: 0.1071),
@@ -474,7 +474,7 @@ extension Aqua.GlassPalette {
 	)
 
 	/// Checked or mixed Graphite checkbox glass, fitted to cb_graphite_active+onchecked and +mixed.
-	public static let checkboxGraphite = Aqua.GlassPalette(
+	static let checkboxGraphite = Aqua.GlassPalette(
 		fill: [
 			.init(color: Color(artworkHex: 0xF0F1F3), location: 0.0357),
 			.init(color: Color(artworkHex: 0xE7E9EC), location: 0.1071),
@@ -519,7 +519,7 @@ extension Aqua.GlassPalette {
 	)
 
 	/// Pressed checked or mixed Graphite checkbox glass, fitted to cb_graphite_onchecked+pressed and cb_graphite_mixed+pressed.
-	public static let checkboxGraphitePressed = Aqua.GlassPalette(
+	static let checkboxGraphitePressed = Aqua.GlassPalette(
 		fill: [
 			.init(color: Color(artworkHex: 0xDDDFE1), location: 0.0357),
 			.init(color: Color(artworkHex: 0xD2D5D9), location: 0.1071),
@@ -566,7 +566,7 @@ extension Aqua.GlassPalette {
 	/// Round blue slider knob, sampled row by row from slider_knob_active: a white top, a deep blue
 	/// waist, saturated blue toward the edges, and a navy rim all the way round.
 	/// Colours use the artwork initializers so they reach the screen at the PNG's values.
-	public static let sliderKnob = Aqua.GlassPalette(
+	static let sliderKnob = Aqua.GlassPalette(
 		fill: [
 			.init(color: Color(artworkHex: 0xEFF0F6), location: 0.0333),
 			.init(color: Color(artworkHex: 0xE8ECF5), location: 0.1),
@@ -613,7 +613,7 @@ extension Aqua.GlassPalette {
 	)
 
 	/// Pressed slider knob, fitted to slider_knob_pressed.
-	public static let sliderKnobPressed = Aqua.GlassPalette(
+	static let sliderKnobPressed = Aqua.GlassPalette(
 		fill: [
 			.init(color: Color(artworkHex: 0xE1E2EA), location: 0.0333),
 			.init(color: Color(artworkHex: 0xDBDFE8), location: 0.1),
@@ -661,7 +661,7 @@ extension Aqua.GlassPalette {
 
 	/// Graphite slider knob, fitted row by row to slider_knob_graphite_active (and _pressed for the shade)
 	/// starting from the blue knob's structure.
-	public static let sliderKnobGraphite = Aqua.GlassPalette(
+	static let sliderKnobGraphite = Aqua.GlassPalette(
 		fill: [
 			.init(color: Color(artworkHex: 0xFEFFFF), location: 0.0333),
 			.init(color: Color(artworkHex: 0xFAFBFD), location: 0.1),
@@ -708,7 +708,7 @@ extension Aqua.GlassPalette {
 	)
 
 	/// Pressed Graphite slider knob, fitted to slider_knob_graphite_pressed.
-	public static let sliderKnobGraphitePressed = Aqua.GlassPalette(
+	static let sliderKnobGraphitePressed = Aqua.GlassPalette(
 		fill: [
 			.init(color: Color(artworkHex: 0xF3F5F6), location: 0.0333),
 			.init(color: Color(artworkHex: 0xF0F1F3), location: 0.1),

@@ -20,7 +20,8 @@ You are a **Senior macOS Engineer** specializing in Swift, SwiftUI, AppKit, and 
 - The repository root is the AquaForge Swift package (`Package.swift`, `Sources/AquaForge`): the `Aqua.*` controls only, with no Apple artwork. Never add the original PNGs or anything drawn from them to the package. Keep the demo out of `Package.swift`, so projects that depend on AquaForge never build it.
 - `Aqua.*`: redrawn with `Canvas`, sharp at any scale. Draw in the original pixel design space (18×18 for radio and checkbox) and scale by `size / designSize`. Reuse `Aqua.Glass.draw` and `Aqua.GlassPalette` for the glass look.
 - `Bitmap.*` lives in the demo app (`Demo/AquaPlayground/Bitmap`), only to compare the redraws with the originals: the same API as `Aqua`, drawn from the original 1x PNGs in `Bitmap/Assets`, loaded through `Bitmap.image(_:)` from `Bundle.main`. It uses the package's shared layout (`SliderFrame`, `GlyphRowStyle`, `WindowFrame`, …) through `@_spi(Bitmap) import AquaForge`; mark anything else it needs `@_spi(Bitmap) public` rather than `public`. Apart from that family, the demo only lays out a window; anything reusable belongs in the package.
-- Everything an app needs is `public`, with an explicit `public init` (memberwise initializers are internal). Helpers stay internal.
+- Everything an app needs is `public`, with an explicit `public init` (memberwise initializers are internal). Helpers stay internal, palettes and `Aqua.Glass` included: they are fitted artwork data, not API.
+- Follow SwiftUI's conventions: Bool parameters read as assertions (`isOn`, `isPressed`, `isDirty`), pickers bind any `Hashable` value with an index convenience, and parameters mirror SwiftUI's controls (`onEditingChanged`, `prompt`).
 - AppKit is limited to what SwiftUI cannot do: the window chrome (`Aqua.WindowAccessor`, `Aqua.WindowObservingView`) and `NSImage` loading in the demo's `Bitmap`.
 
 ## 3. Swift and Concurrency
@@ -59,10 +60,12 @@ Package.swift                    the AquaForge package manifest
 Sources/AquaForge/
   Shared/                        window frame, titlebar shades, AquaAppearance, slider and row layout, Color(hex:); `@_spi(Bitmap)` for the demo's Bitmap
   Resources/                     Localizable.xcstrings (search placeholder, VoiceOver labels)
+  AquaForge.docc/                DocC landing page (topic groups) and guides; add new public types to its Topics
   Aqua/Aqua.swift            namespace
   Aqua/Aqua+Glass*.swift     shared glass rendering
   Aqua/Aqua+*Palette*.swift   push button, segment, traffic-light and pointed-knob palettes; Aqua+Graphite.swift recolours to Graphite
   Aqua/Aqua+DarkArtwork.swift dims the artwork in a dark window
+  Aqua/PrimitiveButtonStyle+Aqua.swift  `.buttonStyle(.aqua)` shortcut
   Aqua/Controls/               Aqua+<Type>.swift, window chrome included (Window, TitlebarBackground, WindowAccessor, WindowObservingView)
 Demo/
   AquaPlayground.xcodeproj       macOS app target, depends on the package at "../../AquaForge"

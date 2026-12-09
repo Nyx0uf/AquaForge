@@ -32,23 +32,31 @@ part of the package.
 import SwiftUI
 import AquaForge
 
+enum Size: CaseIterable { case small, large }
+
 struct Prefs: View {
-    @State private var size = 0
+    @State private var size = Size.small
     @State private var shuffle = true
     @State private var volume = 0.5
 
     var body: some View {
         VStack(alignment: .leading) {
             Aqua.Checkbox(title: "Shuffle", isOn: $shuffle)
-            Aqua.RadioGroup(options: ["Small", "Large"], selection: $size)
+            Aqua.RadioGroup(selection: $size) { Text($0 == .small ? "Small" : "Large") }
             Aqua.Slider(value: $volume)
+                .accessibilityLabel("Volume")
             Aqua.ProgressBar(value: nil)          // barber pole
-            Button("OK") {}.buttonStyle(Aqua.PushButtonStyle(isDefault: true))   // Return presses it
+            Button("OK") {}.buttonStyle(.aqua(isDefault: true))   // Return presses it
         }
         .preferredColorScheme(.light)               // optional: Aqua had no dark mode
     }
 }
 ```
+
+`RadioGroup` and `SegmentedControl` bind any `Hashable` value, like `Picker`: pass `values:` and a `title`
+closure, or nothing but the `title` for a `CaseIterable` type. `options:` and `segments:` bind an index instead.
+Controls with no visible title (`Slider`, `ProgressBar`, `SegmentedControl`) take `.accessibilityLabel(_:)` so
+VoiceOver can name them.
 
 As with SwiftUI's `Text`, titles written as string literals are looked up in your app's string table, and
 `String` values are shown as they are. The package's own strings (the search placeholder and VoiceOver labels)
@@ -61,9 +69,9 @@ that lands on them.
 Graphite: `.aquaAppearance(.graphite)` switches the controls to Snow Leopard's Graphite appearance, with palettes
 fitted to the original Graphite artwork, state by state.
 
-Custom Aqua window chrome: `Aqua.Window(title:dirty:content:)` puts an Aqua titlebar with the traffic lights and a
+Custom Aqua window chrome: `Aqua.Window(title:isDirty:content:)` puts an Aqua titlebar with the traffic lights and a
 centred title above your content, and hides the system traffic lights. The pieces are public too: `Aqua.WindowAccessor`,
-`Aqua.TitlebarBackground()`, `Aqua.TrafficLights(window:dirty:)` and `Aqua.ResizeGrip()`. `Aqua.Window` makes the
+`Aqua.TitlebarBackground()`, `Aqua.TrafficLights(window:isDirty:)` and `Aqua.ResizeGrip()`. `Aqua.Window` makes the
 content run under the titlebar itself, so it needs no particular window style.
 In a dark appearance the titlebar draws a darker version of its gradient, with a light title. Aqua never had one;
 the traffic lights keep their artwork.
@@ -114,6 +122,9 @@ Demo/                    AquaPlayground, the demo app (not part of the package)
   internal and not visible to apps), and its `Bitmap` counterpart in the demo for comparison.
 - Controls draw in the original pixel design space (e.g. 18×18) and scale by `size / designSize`.
   A glyph with a fixed shape takes `size`, its width in points; the height follows the design.
+
+The API reference and guides are a DocC catalog in `Sources/AquaForge/AquaForge.docc`: open the package in Xcode
+and choose Product › Build Documentation, or run `xcodebuild docbuild -scheme AquaForge -destination 'platform=macOS'`.
 
 Release notes are in [CHANGELOG.md](CHANGELOG.md).
 

@@ -3,15 +3,15 @@ import SwiftUI
 extension Aqua {
 	/// Shared renderer for the Aqua glass look (radio, checkbox, slider knob): body gradient, rim darkening,
 	/// specular highlight, bottom glow and drop shadow, all drawn in the caller's design space.
-	public enum Glass {
+	enum Glass {
 		/// Draws an Aqua glass blob filling `shape` (a circle for radios, a rounded square for checkboxes).
-		/// `pressed` darkens the body by `palette.pressedShade`; the built-in controls pass `false` and a pressed palette instead.
+		/// `isPressed` darkens the body by `palette.pressedShade`; the built-in controls pass `false` and a pressed palette instead.
 		/// `rimWidth` is in design-space points.
-		public static func draw(
+		static func draw(
 			_ shape: Path,
 			in rect: CGRect,
 			palette p: GlassPalette,
-			pressed: Bool,
+			isPressed: Bool,
 			shadow: GlassShadow = .soft,
 			rimWidth: CGFloat = 0.8,
 			context ctx: inout GraphicsContext
@@ -69,7 +69,7 @@ extension Aqua {
 					startPoint: CGPoint(x: hl.midX, y: hl.minY),
 					endPoint: CGPoint(x: hl.midX, y: hl.maxY)
 				))
-				if pressed {
+				if isPressed {
 					g.fill(shape, with: .color(.black.opacity(p.pressedShade)))
 				}
 			}

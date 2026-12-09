@@ -11,12 +11,12 @@ struct WindowPreview: View {
 		Group {
 			switch family {
 				case .bitmap:
-					Bitmap.Window(title: "Untitled", dirty: dirty) {
+					Bitmap.Window(title: "Untitled", isDirty: dirty) {
 						Color.clear
 					}
 
 				case .vector:
-					Aqua.Window(title: "Untitled", dirty: dirty) {
+					Aqua.Window(title: "Untitled", isDirty: dirty) {
 						Color.clear
 					}
 			}

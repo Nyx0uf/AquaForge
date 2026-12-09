@@ -4,7 +4,7 @@ import SwiftUI
 extension Bitmap {
 	struct PushButtonBody<Label: View>: View {
 		let label: Label
-		let pressed: Bool
+		let isPressed: Bool
 		let isDefault: Bool
 		let enabled: Bool
 		@Environment(\.controlActiveState) private var activeState
@@ -13,10 +13,10 @@ extension Bitmap {
 
 		var body: some View {
 			// With Reduce Motion the default button stays solid blue instead of pulsing.
-			let throbbing = isDefault && enabled && !pressed && activeState != .inactive && !reduceMotion
+			let throbbing = isDefault && enabled && !isPressed && activeState != .inactive && !reduceMotion
 			let resting = PushButtonStyle.assetPrefix(
 				isDefault: isDefault && activeState != .inactive,
-				pressed: pressed,
+				isPressed: isPressed,
 				isEnabled: enabled,
 				appearance: appearance
 			)

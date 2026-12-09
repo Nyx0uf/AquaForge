@@ -7,6 +7,26 @@
 - **Breaking:** the controls' namespace is `Aqua` instead of `Vector`, since it is the only family left:
   `Aqua.Checkbox`, `Aqua.Slider`, `Aqua.Window`… `AquaTitlebarBackground`, `WindowAccessor` and `WindowObservingView`
   move into it too, as `Aqua.TitlebarBackground`, `Aqua.WindowAccessor` and `Aqua.WindowObservingView`.
+- **Breaking:** Bool parameters read as assertions, like `isOn`: `isMixed`, `isPressed`, `isSelected`,
+  `isHovering`, `isInactive` and `isDirty` replace `mixed`, `pressed`, `selected`, `hovering`, `inactive` and
+  `dirty`, as in `Checkbox(title:isOn:isMixed:)` and `Window(title:isDirty:content:)`.
+- **Breaking:** `RadioGroup` and `SegmentedControl` are generic over a `Hashable` selection, like `Picker`:
+  `init(values:selection:title:)`, or `init(selection:title:)` for a `CaseIterable` type. The `options:` and
+  `segments:` initializers still bind an index.
+- **Breaking:** the palettes and glass rendering (`GlassPalette`, `GlassShadow`, `Glass`, `PushButtonPalette`,
+  `SegmentPalette`, `TrafficLightPalette` and their presets) are internal: they are fitted artwork data, not API.
+
+### Added
+
+- `Slider(value:in:step:tickMarks:onEditingChanged:)` reports when a drag starts and ends, as SwiftUI's does.
+- `SearchField(text:prompt:)` takes a placeholder; "Search" stays the default.
+- DocC documentation: a landing page with every public type by topic, "Getting Started", and "Graphite and
+  Dark Windows". Build it with Product › Build Documentation in Xcode.
+- `.buttonStyle(.aqua)` and `.buttonStyle(.aqua(isDefault: true))` for `Aqua.PushButtonStyle`.
+
+### Removed
+
+- The deprecated `scale:` initializers of `SearchGlass`, `SearchCancel` and `TrafficLightGlyph`; pass `size`.
 
 ## 2026.2
 

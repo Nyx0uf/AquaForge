@@ -1,14 +1,14 @@
 import SwiftUI
 
 extension Bitmap {
-	/// One window button of `Bitmap.TrafficLights`; `hovering` comes from the whole group, like in Aqua.
+	/// One window button of `Bitmap.TrafficLights`; `isHovering` comes from the whole group, like in Aqua.
 	struct TrafficLightButton: View {
 		/// Asset name part: `close`, `min` or `zoom`.
 		let kind: String
 		/// What VoiceOver calls the button.
 		let title: Text
-		let hovering: Bool
-		let dirty: Bool
+		let isHovering: Bool
+		let isDirty: Bool
 		let action: () -> Void
 		@Environment(\.controlActiveState) private var activeState
 
@@ -16,12 +16,12 @@ extension Bitmap {
 			Button(action: action) { EmptyView() }
 				.buttonStyle(TrafficLightStyle(
 					kind: kind,
-					hovering: hovering,
-					inactive: activeState == .inactive,
-					dirty: dirty
+					isHovering: isHovering,
+					isInactive: activeState == .inactive,
+					isDirty: isDirty
 				))
 				.accessibilityLabel(title)
-				.accessibilityValue(dirty ? Text("unsaved changes") : Text(verbatim: ""))
+				.accessibilityValue(isDirty ? Text("unsaved changes") : Text(verbatim: ""))
 		}
 	}
 }

@@ -4,17 +4,17 @@ extension Aqua {
 	/// Vector redraw of the pointed slider knob used with tick marks, sampled from slider_thumb_south (19×22 design
 	/// space): a pentagon pointing up, shaded in rows, with a darker band inside a dark rim and a drop shadow below.
 	public struct PointedSliderKnob: View {
-		var pressed: Bool
+		var isPressed: Bool
 		/// Width in points; the height follows the 19×22 design.
 		var size: CGFloat
 		@Environment(\.aquaAppearance) private var appearance
 		@Environment(\.controlActiveState) private var activeState
 
 		/// - Parameters:
-		///   - pressed: shows the darker pressed state.
+		///   - isPressed: shows the darker pressed state.
 		///   - size: width in points, 19 at 1x; the height follows the 19×22 design.
-		public init(pressed: Bool = false, size: CGFloat = 19) {
-			self.pressed = pressed
+		public init(isPressed: Bool = false, size: CGFloat = 19) {
+			self.isPressed = isPressed
 			self.size = size
 		}
 
@@ -50,7 +50,7 @@ extension Aqua {
 		private static let insideSecond = pentagon(inset: 3, bottom: 18, radius: 1)
 
 		private var palette: PointedKnobPalette {
-			switch (appearance, pressed) {
+			switch (appearance, isPressed) {
 				case (.blue, false):
 					.blue
 
