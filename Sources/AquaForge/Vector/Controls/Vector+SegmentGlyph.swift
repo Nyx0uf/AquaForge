@@ -50,6 +50,7 @@ extension Vector {
 					context: &ctx
 				)
 			}
+			.modifier(DarkArtwork())
 			// Decorative: the control drawing this glyph describes itself to VoiceOver.
 			.accessibilityHidden(true)
 		}

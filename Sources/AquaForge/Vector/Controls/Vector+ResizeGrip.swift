@@ -46,6 +46,7 @@ extension Vector {
 				}
 			}
 			.frame(width: size, height: size)
+			.modifier(DarkArtwork())
 			// Decorative: window chrome with nothing to announce.
 			.accessibilityHidden(true)
 		}

@@ -55,6 +55,7 @@ extension Vector {
 			}
 			// Fade the whole button at once, so the shadow doesn't show through the body.
 			.opacity(isEnabled ? 1 : 0.5)
+			.modifier(DarkArtwork())
 			// Decorative: the control drawing this glyph describes itself to VoiceOver.
 			.accessibilityHidden(true)
 		}
