@@ -1,8 +1,8 @@
 import AquaForge
 import SwiftUI
 
-/// Volume slider with its value; it also drives the determinate progress bar. Below it, a disabled slider and
-/// one in an inactive window.
+/// Volume slider with its value; it also drives the determinate progress bar. Below it, a slider with tick marks
+/// and the pointed knob, a disabled slider, and one in an inactive window.
 struct SliderDemo: View {
 	let family: ControlFamily
 	@Bindable var model: DemoModel
@@ -18,6 +18,19 @@ struct SliderDemo: View {
 						Vector.Slider(value: $model.volume)
 				}
 				Text(model.volume, format: .percent.precision(.fractionLength(0)))
+					.font(.system(size: 11))
+					.monospacedDigit()
+					.frame(width: 34, alignment: .trailing)
+			}
+			HStack {
+				switch family {
+					case .bitmap:
+						Bitmap.Slider(value: $model.notch, in: 0...4, step: 1, tickMarks: 5)
+
+					case .vector:
+						Vector.Slider(value: $model.notch, in: 0...4, step: 1, tickMarks: 5)
+				}
+				Text(model.notch, format: .number.precision(.fractionLength(0)))
 					.font(.system(size: 11))
 					.monospacedDigit()
 					.frame(width: 34, alignment: .trailing)

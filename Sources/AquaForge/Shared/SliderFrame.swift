@@ -2,14 +2,19 @@ import SwiftUI
 
 /// Layout and drag behavior shared by `Bitmap.Slider` and `Vector.Slider`: a track inset by half a knob on
 /// each side, and a knob that follows the pointer.
+///
+/// Without tick marks the round knob and the track are centred in 22 points. With tick marks the pointed knob is
+/// laid out from `PointedKnobMetrics`, with the ticks above the track.
 struct SliderFrame<Track: View, Knob: View>: View {
 	@Binding var value: Double
 	/// The values the slider spans, from its left end to its right end.
 	let range: ClosedRange<Double>
 	/// Distance between allowed values, or `nil` for a continuous slider.
 	let step: Double?
-	/// Width and height of the knob artwork, in points.
+	/// Width of the knob artwork, in points.
 	let knobSize: CGFloat
+	/// Number of tick marks above the track, or `nil` for none, with the round knob.
+	let tickMarks: Int?
 	@ViewBuilder let track: () -> Track
 	/// Builds the knob for the current pressed state.
 	@ViewBuilder let knob: (_ pressed: Bool) -> Knob
@@ -20,11 +25,15 @@ struct SliderFrame<Track: View, Knob: View>: View {
 	var body: some View {
 		GeometryReader { geo in
 			let travel = max(geo.size.width - knobSize, 1)
-			ZStack(alignment: .leading) {
+			ZStack(alignment: tickMarks == nil ? .leading : .topLeading) {
+				if let tickMarks {
+					SliderTickMarks(count: tickMarks, travel: travel)
+				}
 				track()
 					.padding(.horizontal, knobSize / 2 - 2)
+					.offset(y: tickMarks == nil ? 0 : PointedKnobMetrics.trackTop)
 				knob(dragging)
-					.offset(x: travel * fraction)
+					.offset(x: travel * fraction, y: tickMarks == nil ? 0 : PointedKnobMetrics.knobTop)
 			}
 			// There is no disabled slider artwork. Disabled Aqua artwork is the untinted artwork at half opacity
 			// (checkboxes, radios, push buttons); there is no untinted round knob, so the knob keeps its tint.
@@ -39,7 +48,7 @@ struct SliderFrame<Track: View, Knob: View>: View {
 					}
 			)
 		}
-		.frame(height: 22)
+		.frame(height: tickMarks == nil ? 22 : PointedKnobMetrics.frameHeight)
 		// VoiceOver sees and adjusts a standard slider; the Aqua artwork is only drawn.
 		.accessibilityRepresentation {
 			if let step {
