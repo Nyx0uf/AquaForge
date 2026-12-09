@@ -18,10 +18,10 @@ struct PushButtonsDemo: View {
 
 			case .vector:
 				HStack(spacing: 4) {
-					Button("Cancel") {}.buttonStyle(Vector.PushButtonStyle())
-					Button("Disabled") {}.buttonStyle(Vector.PushButtonStyle()).disabled(true)
+					Button("Cancel") {}.buttonStyle(Aqua.PushButtonStyle())
+					Button("Disabled") {}.buttonStyle(Aqua.PushButtonStyle()).disabled(true)
 					Button("OK") { model.busy.toggle() }
-						.buttonStyle(Vector.PushButtonStyle(isDefault: true))
+						.buttonStyle(Aqua.PushButtonStyle(isDefault: true))
 				}
 		}
 	}

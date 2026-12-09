@@ -13,8 +13,8 @@ struct ResizeGripDemo: View {
 					Bitmap.ResizeGrip(showsBackground: false)
 
 				case .vector:
-					Vector.ResizeGrip()
-					Vector.ResizeGrip(showsBackground: false)
+					Aqua.ResizeGrip()
+					Aqua.ResizeGrip(showsBackground: false)
 			}
 		}
 	}

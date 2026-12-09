@@ -18,8 +18,8 @@ struct TrafficLightsDemo: View {
 
 			case .vector:
 				HStack(spacing: 24) {
-					Vector.TrafficLights(window: nil, dirty: model.dirty)
-					Vector.TrafficLights(window: nil, dirty: model.dirty)
+					Aqua.TrafficLights(window: nil, dirty: model.dirty)
+					Aqua.TrafficLights(window: nil, dirty: model.dirty)
 						.environment(\.controlActiveState, .inactive)
 				}
 		}

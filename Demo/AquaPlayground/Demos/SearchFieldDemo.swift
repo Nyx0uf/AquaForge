@@ -16,8 +16,8 @@ struct SearchFieldDemo: View {
 
 			case .vector:
 				VStack(alignment: .leading, spacing: 8) {
-					Vector.SearchField(text: $model.search).frame(width: 200)
-					Vector.SearchField(text: .constant("Disabled")).frame(width: 200).disabled(true)
+					Aqua.SearchField(text: $model.search).frame(width: 200)
+					Aqua.SearchField(text: .constant("Disabled")).frame(width: 200).disabled(true)
 				}
 		}
 	}

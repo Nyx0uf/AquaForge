@@ -1,6 +1,6 @@
 /// The Aqua colour variant, as in Snow Leopard's System Preferences › Appearance.
 ///
-/// The `Vector` controls recolour their blue glass to match Snow Leopard's Graphite artwork; the demo's `Bitmap`
+/// The `Aqua` controls recolour their blue glass to match Snow Leopard's Graphite artwork; the demo's `Bitmap`
 /// family follows it too, drawing that artwork itself.
 public enum AquaAppearance: Sendable {
 	/// The default blue glass.

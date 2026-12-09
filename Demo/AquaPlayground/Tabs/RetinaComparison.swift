@@ -29,7 +29,7 @@ struct RetinaComparison: View {
 					PixelatedBitmap(name: Bitmap.Radio.assetName(isOn: isOn, appearance: appearance), scale: scale)
 				}
 				RetinaComparisonColumn(title: "Vector radio") { isOn, scale in
-					Vector.Radio(isOn: isOn, size: 18 * scale)
+					Aqua.Radio(isOn: isOn, size: 18 * scale)
 				}
 			}
 			HStack(alignment: .bottom, spacing: 18) {
@@ -37,7 +37,7 @@ struct RetinaComparison: View {
 					PixelatedBitmap(name: Bitmap.Checkbox.assetName(isOn: isOn, appearance: appearance), scale: scale)
 				}
 				RetinaComparisonColumn(title: "Vector checkbox") { isOn, scale in
-					Vector.CheckboxGlyph(isOn: isOn, size: 18 * scale)
+					Aqua.CheckboxGlyph(isOn: isOn, size: 18 * scale)
 				}
 			}
 			HStack(alignment: .bottom, spacing: 18) {
@@ -45,7 +45,7 @@ struct RetinaComparison: View {
 					PixelatedBitmap(name: Bitmap.Slider.knobAssetName(pressed: pressed, appearance: appearance), size: 21, scale: scale)
 				}
 				RetinaComparisonColumn(title: "Vector slider knob") { pressed, scale in
-					Vector.SliderKnob(pressed: pressed, size: 21 * scale)
+					Aqua.SliderKnob(pressed: pressed, size: 21 * scale)
 				}
 			}
 			HStack(alignment: .bottom, spacing: 18) {
@@ -53,7 +53,7 @@ struct RetinaComparison: View {
 					PixelatedBitmap(name: Bitmap.Slider.knobAssetName(pressed: pressed, pointed: true, appearance: appearance), size: 19, height: 22, scale: scale)
 				}
 				RetinaComparisonColumn(title: "Vector pointed knob") { pressed, scale in
-					Vector.PointedSliderKnob(pressed: pressed, size: 19 * scale)
+					Aqua.PointedSliderKnob(pressed: pressed, size: 19 * scale)
 				}
 			}
 			HStack(alignment: .bottom, spacing: 18) {
@@ -61,7 +61,7 @@ struct RetinaComparison: View {
 					PixelatedBitmap(name: groovesOnly ? "resize_grip_grooves" : "resize_grip", size: 15, scale: scale)
 				}
 				RetinaComparisonColumn(title: "Vector resize grip") { groovesOnly, scale in
-					Vector.ResizeGrip(size: 15 * scale, showsBackground: !groovesOnly)
+					Aqua.ResizeGrip(size: 15 * scale, showsBackground: !groovesOnly)
 				}
 			}
 			VStack(alignment: .leading, spacing: 14) {
@@ -69,14 +69,14 @@ struct RetinaComparison: View {
 					PixelatedSliderTrack(width: long ? 48 : 24, scale: scale)
 				}
 				RetinaComparisonColumn(title: "Vector slider track") { long, scale in
-					Vector.SliderTrack()
+					Aqua.SliderTrack()
 						.frame(width: (long ? 48 : 24) * scale, height: 5 * scale)
 				}
 				RetinaComparisonColumn(title: "Bitmap push button") { isDefault, scale in
 					PixelatedPushButton(isDefault: isDefault, scale: scale)
 				}
 				RetinaComparisonColumn(title: "Vector push button") { isDefault, scale in
-					Vector.PushButtonGlyph(isDefault: isDefault)
+					Aqua.PushButtonGlyph(isDefault: isDefault)
 						.frame(width: 48 * scale, height: 32 * scale)
 				}
 				RetinaComparisonColumn(title: "Bitmap segments") { secondSelected, scale in

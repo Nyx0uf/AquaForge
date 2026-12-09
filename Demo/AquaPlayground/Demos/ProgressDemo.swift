@@ -22,11 +22,11 @@ struct ProgressDemo: View {
 
 			case .vector:
 				VStack(alignment: .leading, spacing: 10) {
-					Vector.ProgressBar(value: model.volume)
+					Aqua.ProgressBar(value: model.volume)
 					HStack(spacing: 12) {
-						Vector.ProgressBar(value: model.busy ? nil : 1)
+						Aqua.ProgressBar(value: model.busy ? nil : 1)
 						if model.busy {
-							Vector.Spinner()
+							Aqua.Spinner()
 						}
 					}
 					.frame(height: 32)

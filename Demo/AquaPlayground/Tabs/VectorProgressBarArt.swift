@@ -8,7 +8,7 @@ struct VectorProgressBarArt: View {
 	let scale: CGFloat
 
 	var body: some View {
-		Vector.ProgressTrack(value: barber ? nil : 0.5)
+		Aqua.ProgressTrack(value: barber ? nil : 0.5)
 			.frame(width: 50 * scale, height: 18 * scale)
 	}
 }

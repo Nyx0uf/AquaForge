@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Layout and drag behavior shared by `Vector.Slider` and the demo's `Bitmap.Slider`: a track inset by half a knob on
+/// Layout and drag behavior shared by `Aqua.Slider` and the demo's `Bitmap.Slider`: a track inset by half a knob on
 /// each side, and a knob that follows the pointer.
 ///
 /// Without tick marks the round knob and the track are centred in 22 points. With tick marks the pointed knob is

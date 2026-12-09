@@ -26,16 +26,16 @@ struct CheckboxesDemo: View {
 
 			case .vector:
 				VStack(alignment: .leading, spacing: 4) {
-					Vector.Checkbox(title: "Shuffle", isOn: $model.shuffle)
-					Vector.Checkbox(title: "Repeat all", isOn: $model.repeatAll)
-					Vector.Checkbox(title: "Unsaved changes", isOn: $model.dirty)
-					Vector.Checkbox(title: "Mixed state", isOn: .constant(false), mixed: true)
-					Vector.Checkbox(title: "Disabled", isOn: .constant(true)).disabled(true)
-					Vector.Checkbox(title: "Disabled mixed", isOn: .constant(true), mixed: true).disabled(true)
+					Aqua.Checkbox(title: "Shuffle", isOn: $model.shuffle)
+					Aqua.Checkbox(title: "Repeat all", isOn: $model.repeatAll)
+					Aqua.Checkbox(title: "Unsaved changes", isOn: $model.dirty)
+					Aqua.Checkbox(title: "Mixed state", isOn: .constant(false), mixed: true)
+					Aqua.Checkbox(title: "Disabled", isOn: .constant(true)).disabled(true)
+					Aqua.Checkbox(title: "Disabled mixed", isOn: .constant(true), mixed: true).disabled(true)
 					// As in a background window: checked and mixed boxes lose their tint.
 					HStack(spacing: 12) {
-						Vector.Checkbox(title: "Inactive", isOn: .constant(true))
-						Vector.Checkbox(title: "Inactive mixed", isOn: .constant(true), mixed: true)
+						Aqua.Checkbox(title: "Inactive", isOn: .constant(true))
+						Aqua.Checkbox(title: "Inactive mixed", isOn: .constant(true), mixed: true)
 					}
 					.environment(\.controlActiveState, .inactive)
 				}
