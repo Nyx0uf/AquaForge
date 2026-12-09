@@ -6,9 +6,10 @@ import SwiftUI
 struct PixelatedPushButton: View {
 	let isDefault: Bool
 	let scale: CGFloat
+	@Environment(\.aquaAppearance) private var appearance
 
 	var body: some View {
-		let prefix = Bitmap.PushButtonStyle.assetPrefix(isDefault: isDefault)
+		let prefix = Bitmap.PushButtonStyle.assetPrefix(isDefault: isDefault, appearance: appearance)
 		HStack(spacing: 0) {
 			PixelatedSlice(name: "\(prefix)_1", width: 20, scale: scale)
 			PixelatedSlice(name: "\(prefix)_2", width: 8, scale: scale)

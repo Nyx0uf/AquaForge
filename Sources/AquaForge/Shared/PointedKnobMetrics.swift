@@ -19,4 +19,9 @@ import CoreGraphics
 	static let trackTop: CGFloat = 14
 	/// Height of the whole control: the knob reaches lowest.
 	static let frameHeight: CGFloat = knobTop + height
+
+	/// `x` rounded to the display's pixel grid, so a tick and the knob's point land on the same pixels and stay crisp.
+	static func pixelAligned(_ x: CGFloat, displayScale: CGFloat) -> CGFloat {
+		(x * displayScale).rounded() / displayScale
+	}
 }

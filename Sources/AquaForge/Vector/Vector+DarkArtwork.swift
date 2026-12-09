@@ -12,12 +12,15 @@ extension Vector {
 		/// Brightness kept by disabled artwork in a dark window.
 		static let disabledDim = 0.6
 
+		/// Whether the artwork is drawn enabled, for a glyph told so directly; `nil` follows the environment.
+		var isEnabled: Bool?
+
 		@Environment(\.colorScheme) private var colorScheme
-		@Environment(\.isEnabled) private var isEnabled
+		@Environment(\.isEnabled) private var environmentIsEnabled
 
 		func body(content: Content) -> some View {
 			if colorScheme == .dark {
-				content.colorMultiply(Color(white: isEnabled ? Self.dim : Self.disabledDim))
+				content.colorMultiply(Color(white: isEnabled ?? environmentIsEnabled ? Self.dim : Self.disabledDim))
 			} else {
 				content
 			}

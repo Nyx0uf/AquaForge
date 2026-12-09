@@ -68,6 +68,9 @@ extension Vector {
 					)
 				}
 			}
+			// Dimmed in a dark window when used on its own; inside `SearchField`, which forces a light scheme and
+			// dims the whole field, this sees light and leaves it alone.
+			.modifier(DarkArtwork())
 			// Decorative: the control drawing this glyph describes itself to VoiceOver.
 			.accessibilityHidden(true)
 		}

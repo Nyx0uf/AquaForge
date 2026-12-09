@@ -18,7 +18,7 @@
 - Disabled radios: `Bitmap.Radio` uses the original disabled artwork, and the demo shows a disabled group.
 - In an inactive window, checked and mixed checkboxes lose their tint: clear glass with a dark mark. `Bitmap` uses the
   cb_clear checked and mixed artwork, which was bundled but unused; `Vector` draws its clear glass under the mark.
-  `Bitmap.Checkbox.assetName` takes `isActive`. Radios keep their tint: there is no clear selected radio artwork.
+  The demo's `Bitmap.Checkbox.assetName` takes `isActive`. Radios keep their tint: there is no clear selected radio artwork.
 - In an inactive window a selected segment shows the darker clear glass with dark text, and the slider knob loses its
   colour. There is no artwork for either: the segment uses Apple's clear pressed glass, and the knob is the active
   knob desaturated, since even the pointed knob is blue.
@@ -42,16 +42,15 @@
 - The `Vector` controls match the original artwork more closely: palettes fitted per state, and per window button.
 - Disabled `Vector` checkboxes and radios are drawn as the original's flat translucent grey, fitted row by row;
   the disabled checkbox was too opaque and too light, and the radio had no disabled look.
-- The demo window follows the system appearance; the controls keep their light Aqua artwork.
+- The demo window follows the system appearance; the controls keep their light Aqua look (`Vector` dims it, see Added).
 - In a dark appearance, `AquaTitlebarBackground` and `Window` draw a dark version of the Aqua titlebar gradient,
   with a light engraved title. Aqua had no dark titlebar: this one is invented, not taken from the artwork.
 - The titlebar is taller, the traffic lights sit further from its edge, and the title keeps clear of them.
 - `Window` makes the content run under the titlebar itself, so it no longer needs a hidden-titlebar window style.
-- `Bitmap.ThreeSlice` is internal: it is only a building block of the bitmap controls.
 - `PushButtonStyle(isDefault: true)` makes Return press the button, so `.keyboardShortcut(.defaultAction)` is no
   longer needed. The style is now a `PrimitiveButtonStyle`; `.buttonStyle(...)` call sites are unchanged.
 - `Vector.SearchGlass`, `Vector.SearchCancel` and `Vector.TrafficLightGlyph` take `size`, their width in points, like
-  the other glyphs. `init(scale:)` is deprecated.
+  the other glyphs. Their initializers taking `scale:` are deprecated.
 - The checkbox documentation says that the caller owns `mixed`: a click toggles `isOn` and leaves the dash.
 - With Reduce Motion, barber poles stay still and spinners step 3 times a second instead of 12.
 - The vector barber pole is throttled to 40 frames a second, like the bitmap one.
@@ -59,6 +58,12 @@
 
 ### Fixed
 
+- A stepped slider could stop one step short of its top value when floating-point error put the last step a hair
+  above the range (`0...0.3`, step `0.1`).
+- With tick marks, the pointed knob and the ticks snap to the same pixels, so the point stays on its tick.
+- In a dark window, `Vector.PushButtonGlyph(isEnabled: false)` dims as a disabled button, and `SearchGlass`,
+  `SearchCancel` and `SearchFieldBezel` dim when used on their own.
+- The demo's Retina Zoom shows the Graphite originals when Graphite is on, like the vector columns.
 - A disabled mixed `Bitmap.Checkbox` showed a checkmark. It now shows a dash, from cb_clear_disabled+mixed.png,
   made from cb_clear_active+mixed.png at half opacity, the rule the original disabled artwork follows.
 - `Vector.ProgressBar` no longer hangs when drawn at zero height.

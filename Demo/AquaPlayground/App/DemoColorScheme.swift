@@ -1,7 +1,7 @@
 import AppKit
 
 /// The demo window's appearance: the system's, or forced light or dark.
-enum DemoColorScheme: Int, CaseIterable {
+enum DemoColorScheme: CaseIterable {
 	case system
 	case light
 	case dark

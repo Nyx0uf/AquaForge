@@ -19,11 +19,14 @@ import SwiftUI
 ///
 /// Wide controls are stacked rather than side by side.
 struct RetinaComparison: View {
+	/// Graphite or blue: the bitmap columns pick the matching artwork, as the vector ones recolour themselves.
+	@Environment(\.aquaAppearance) private var appearance
+
 	var body: some View {
 		VStack(alignment: .leading, spacing: 14) {
 			HStack(alignment: .bottom, spacing: 18) {
 				RetinaComparisonColumn(title: "Bitmap radio") { isOn, scale in
-					PixelatedBitmap(name: Bitmap.Radio.assetName(isOn: isOn), scale: scale)
+					PixelatedBitmap(name: Bitmap.Radio.assetName(isOn: isOn, appearance: appearance), scale: scale)
 				}
 				RetinaComparisonColumn(title: "Vector radio") { isOn, scale in
 					Vector.Radio(isOn: isOn, size: 18 * scale)
@@ -31,7 +34,7 @@ struct RetinaComparison: View {
 			}
 			HStack(alignment: .bottom, spacing: 18) {
 				RetinaComparisonColumn(title: "Bitmap checkbox") { isOn, scale in
-					PixelatedBitmap(name: Bitmap.Checkbox.assetName(isOn: isOn), scale: scale)
+					PixelatedBitmap(name: Bitmap.Checkbox.assetName(isOn: isOn, appearance: appearance), scale: scale)
 				}
 				RetinaComparisonColumn(title: "Vector checkbox") { isOn, scale in
 					Vector.CheckboxGlyph(isOn: isOn, size: 18 * scale)
@@ -39,7 +42,7 @@ struct RetinaComparison: View {
 			}
 			HStack(alignment: .bottom, spacing: 18) {
 				RetinaComparisonColumn(title: "Bitmap slider knob") { pressed, scale in
-					PixelatedBitmap(name: Bitmap.Slider.knobAssetName(pressed: pressed), size: 21, scale: scale)
+					PixelatedBitmap(name: Bitmap.Slider.knobAssetName(pressed: pressed, appearance: appearance), size: 21, scale: scale)
 				}
 				RetinaComparisonColumn(title: "Vector slider knob") { pressed, scale in
 					Vector.SliderKnob(pressed: pressed, size: 21 * scale)
@@ -47,7 +50,7 @@ struct RetinaComparison: View {
 			}
 			HStack(alignment: .bottom, spacing: 18) {
 				RetinaComparisonColumn(title: "Bitmap pointed knob") { pressed, scale in
-					PixelatedBitmap(name: Bitmap.Slider.knobAssetName(pressed: pressed, pointed: true), size: 19, height: 22, scale: scale)
+					PixelatedBitmap(name: Bitmap.Slider.knobAssetName(pressed: pressed, pointed: true, appearance: appearance), size: 19, height: 22, scale: scale)
 				}
 				RetinaComparisonColumn(title: "Vector pointed knob") { pressed, scale in
 					Vector.PointedSliderKnob(pressed: pressed, size: 19 * scale)

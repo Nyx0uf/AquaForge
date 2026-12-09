@@ -5,9 +5,10 @@ Snow Leopard (10.6) Aqua controls for SwiftUI on macOS 26+.
 The package is **`Vector.*`**: every control redrawn with `Canvas`, sharp at any scale, with no Apple artwork in it.
 
 The original 1x PNGs, extracted from the Mac OS X 10.6 Snow Leopard install media, live only in the demo app, which
-draws them as a **`Bitmap.*`** family with the same API, to compare against the redraws. Two of them are derived:
-resize_grip_grooves.png is resize_grip.png with everything but the grooves made transparent, and the Graphite
-pointed slider knob is recoloured from the blue one.
+draws them as a **`Bitmap.*`** family with the same API, to compare against the redraws. A few are derived:
+resize_grip_grooves.png is resize_grip.png with everything but the grooves made transparent,
+cb_clear_disabled+mixed.png is cb_clear_active+mixed.png at half opacity, and the two Graphite pointed slider knobs
+are recoloured from the blue ones.
 
 ![The AquaPlayground demo showing every control from the 10.6 originals and the vectorized family side by side](docs/side-by-side.png)
 
@@ -96,8 +97,9 @@ Sources/AquaForge/
 ├── Resources/           Localizable.xcstrings (search placeholder, VoiceOver labels)
 └── Vector/
     ├── Vector.swift     namespace
-    ├── Vector+Glass*.swift  GlassPalette, GlassShadow, Glass.draw (shared glass rendering)
-    ├── Vector+*Palette*.swift  push button, segment and traffic-light palettes fitted to the artwork
+    ├── Vector+Glass*.swift  GlassPalette(s), GlassShadow, Glass.draw (shared glass rendering)
+    ├── Vector+*Palette*.swift  push button, segment, traffic-light and pointed-knob palettes fitted to the artwork
+    ├── Vector+DarkArtwork.swift  dims the artwork in a dark window
     ├── Vector+Graphite.swift   colour matrices that turn blue artwork Graphite
     └── Controls/        Vector+<Type>.swift
 Demo/                    AquaPlayground, the demo app (not part of the package)
