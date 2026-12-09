@@ -52,6 +52,10 @@ As with SwiftUI's `Text`, titles written as string literals are looked up in you
 `String` values are shown as they are. The package's own strings (the search placeholder and VoiceOver labels)
 come from its `Localizable.xcstrings`.
 
+Tick marks: `Bitmap.Slider(value: $rating, in: 0...10, step: 1, tickMarks: 11)` draws evenly spaced ticks above
+the track and swaps the round knob for Snow Leopard's pointed one. Ticks don't snap by themselves: pass the `step`
+that lands on them.
+
 Graphite: `.aquaAppearance(.graphite)` switches both families to Snow Leopard's Graphite appearance. `Bitmap`
 draws the original Graphite artwork; `Vector` draws palettes fitted to that artwork, state by state.
 
@@ -71,7 +75,7 @@ the traffic lights keep their artwork.
 | Push button (pulsing default) | ✓ | ✓ |
 | Checkbox | ✓ | ✓ |
 | Radio button | ✓ | ✓ |
-| Slider | ✓ | ✓ |
+| Slider (round knob, or pointed knob with tick marks) | ✓ | ✓ |
 | Progress bar / barber pole | ✓ | ✓ |
 | Spinner | ✓ | ✓ |
 | Segmented control | ✓ | ✓ |

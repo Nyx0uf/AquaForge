@@ -15,6 +15,8 @@ final class DemoModel {
 	var radio = 0
 	/// Slider position, 0...1; also drives the determinate progress bar.
 	var volume = 0.6
+	/// Position of the slider with tick marks, 0...4 in whole steps, one per tick.
+	var notch = 2.0
 	var segment = 1
 	/// Whether the barber pole and spinner are animating.
 	var busy = true

@@ -5,6 +5,7 @@ import SwiftUI
 /// Each column shows two states:
 /// - radio, checkbox: off, then on
 /// - slider knob: normal, then pressed
+/// - pointed slider knob (with tick marks): normal, then pressed
 /// - slider track: short, then long
 /// - push button: regular, then default
 /// - segments: first, then second selected
@@ -42,6 +43,14 @@ struct RetinaComparison: View {
 				}
 				RetinaComparisonColumn(title: "Vector slider knob") { pressed, scale in
 					Vector.SliderKnob(pressed: pressed, size: 21 * scale)
+				}
+			}
+			HStack(alignment: .bottom, spacing: 18) {
+				RetinaComparisonColumn(title: "Bitmap pointed knob") { pressed, scale in
+					PixelatedBitmap(name: Bitmap.Slider.knobAssetName(pressed: pressed, pointed: true), size: 19, height: 22, scale: scale)
+				}
+				RetinaComparisonColumn(title: "Vector pointed knob") { pressed, scale in
+					Vector.PointedSliderKnob(pressed: pressed, size: 19 * scale)
 				}
 			}
 			HStack(alignment: .bottom, spacing: 18) {

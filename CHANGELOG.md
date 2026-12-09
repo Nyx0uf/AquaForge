@@ -23,6 +23,11 @@
   colour. There is no artwork for either: the segment uses Apple's clear pressed glass, and the knob is the active
   knob desaturated, since even the pointed knob is blue.
 
+- `Slider(value:in:step:tickMarks:)` draws tick marks above the track, with the pointed knob
+  (slider_thumb_south) in place of the round one; `Vector.PointedSliderKnob` is its redraw. The artwork's point
+  faces up, so the ticks sit above the track. There is no Graphite pointed knob: `Bitmap` uses one derived from the
+  blue artwork, recoloured with the mapping from the blue to the Graphite round knob.
+
 ### Changed
 
 - The `Vector` controls match the original artwork more closely: palettes fitted per state, and per window button.
