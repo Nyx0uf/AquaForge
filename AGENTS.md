@@ -58,27 +58,29 @@ The controls reproduce Snow Leopard pixel for pixel, which overrides the usual m
 ```
 Package.swift                    the AquaForge package manifest
 Sources/AquaForge/
-  Shared/                        window chrome, Color(hex:), row layout used by both families
+  Shared/                        used by both families: window chrome, titlebar, AquaAppearance, slider and row layout, Color(hex:)
+  Resources/                     Localizable.xcstrings (search placeholder, VoiceOver labels)
   Bitmap/Bitmap.swift            namespace and image loader
   Bitmap/Controls/               Bitmap+<Type>.swift
   Bitmap/Assets/                 PNGs; names must be unique (the resource bundle is flat)
   Vector/Vector.swift            namespace
   Vector/Vector+Glass*.swift     shared glass rendering
+  Vector/Vector+*Palette*.swift   push button, segment and traffic-light palettes; Vector+Graphite.swift recolours to Graphite
   Vector/Controls/               Vector+<Type>.swift
 Demo/
   AquaPlayground.xcodeproj       macOS app target, depends on the package at "../../AquaForge"
   AquaPlayground/
-    App/                         app entry, ContentView, DemoModel, DemoTab, DemoControl, ControlFamily
-    Chrome/                      toolbar row inside the window: tab switcher and Graphite checkbox
+    App/                         app entry, ContentView, DemoModel, DemoTab, DemoControl, ControlFamily, DemoColorScheme
+    Chrome/                      toolbar row inside the window: tab switcher, Graphite checkbox, System/Light/Dark switch
     Demos/                       <Control>Demo views, each rendering either family; ControlDemo dispatches
-    Tabs/                        Bitmap/Vector galleries (FamilyGallery), CompareTab, RetinaTab with RetinaComparison (1x vs 4x per redrawn control)
+    Tabs/                        Bitmap/Vector galleries (FamilyGallery), CompareTab, RetinaTab with RetinaComparison (1x vs 4x per redrawn control), and their Pixelated*/Vector*Art helpers
 ```
 
 - Put each struct, class, or enum in its own Swift file. Name files in a namespace `<Namespace>+<Type>.swift`; one target cannot hold two files with the same name.
 - The demo project refers to the package as `../../AquaForge`, because Xcode identifies a local package by its folder name. The repository folder must therefore be named `AquaForge`, as `git clone` names it.
 - `Demo/AquaPlayground/` is synchronized with `Demo/AquaPlayground.xcodeproj` and SwiftPM picks up everything under `Sources/AquaForge`, so never list files in `project.xcproj`.
 - The demo window has four tabs: 10.6 Originals and Vectorized (`FamilyGallery`, every control in one family), Side by Side (`CompareTab`, both families side by side), and Retina Zoom (`RetinaTab`, each redrawn control at 1x and magnified 4x). Both families bind to the same `DemoModel`, so the tabs stay in sync.
-- The demo window is a `Vector.Window` (titlebar with traffic lights and title) with a `Vector.ResizeGrip`; its toolbar row (tab switcher, Graphite checkbox) is ordinary content.
+- The demo window is a `Vector.Window` (titlebar with traffic lights and title) with a `Vector.ResizeGrip`; its toolbar row (tab switcher, Graphite checkbox, System/Light/Dark switch) is ordinary content.
 - A new control gets a `DemoControl` case, a `<Control>Demo` view that switches on `ControlFamily` (showing `NotVectorizedYet` until the vector version exists), and a branch in `ControlDemo`; the galleries and Compare pick it up from there.
 - When adding a vector control, keep the bitmap one, give both the same API, replace `NotVectorizedYet` in its demo view, and update the status table in `README.md`.
 - Add documentation comments to types and properties that explain purpose, ownership, units, or lifecycle. Do not add comments that only restate the code.

@@ -25,9 +25,27 @@
 - The demo window follows the system appearance; the controls keep their light Aqua artwork.
 - In a dark appearance, `AquaTitlebarBackground` and `Window` draw a dark version of the Aqua titlebar gradient,
   with a light engraved title. Aqua had no dark titlebar: this one is invented, not taken from the artwork.
-
+- The titlebar is taller, the traffic lights sit further from its edge, and the title keeps clear of them.
+- `Window` makes the content run under the titlebar itself, so it no longer needs a hidden-titlebar window style.
+- `Bitmap.ThreeSlice` is internal: it is only a building block of the bitmap controls.
 - With Reduce Motion, barber poles stay still and spinners step 3 times a second instead of 12.
 - The vector barber pole is throttled to 40 frames a second, like the bitmap one.
+- The demo is a single window, built for Apple silicon only.
+
+### Fixed
+
+- A disabled mixed `Bitmap.Checkbox` showed a checkmark. It now shows a dash, from cb_clear_disabled+mixed.png,
+  made from cb_clear_active+mixed.png at half opacity, the rule the original disabled artwork follows.
+- `Vector.ProgressBar` no longer hangs when drawn at zero height.
+- A closed `Window` is no longer kept alive by its traffic lights.
+- The slider knob no longer stays pressed when a drag is cancelled.
+- `Bitmap.Spinner` is drawn without interpolation, like the other bitmaps.
+- VoiceOver announces `RadioGroup` and `SegmentedControl` as a radio group and a segmented control, with their
+  options and selection, instead of a row of plain buttons.
+- Disabled segmented controls, sliders and search fields look disabled, following the original disabled artwork:
+  untinted artwork at half opacity, with dark text at 35%. A disabled selected segment shows as darker clear glass,
+  and the slider knob keeps its tint, since there is no untinted knob artwork.
+- The window title greys in an inactive window.
 
 ## 2026.1
 

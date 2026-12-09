@@ -36,7 +36,17 @@ for target in "${targets[@]}"; do
 	esac
 	code=$?
 	echo "$target exit=$code (log: $log)"
-	grep -E '^/.*(error|warning):' "$log" | grep -v 'ld: warning' | sort -u
-	[[ $code -ne 0 ]] && status=$code
+	diagnostics=$(grep -E '^/.*(error|warning):' "$log" | grep -v 'ld: warning' | sort -u)
+	[[ -n "$diagnostics" ]] && echo "$diagnostics"
+	if [[ $code -ne 0 ]]; then
+		status=$code
+		# Failures without a source location: xcodebuild, package resolution, the linker.
+		other=$(grep -E '^(xcodebuild: error|(fatal )?error|ld|clang): |^Undefined symbols' "$log" | sort -u | head -20)
+		if [[ -n "$other" ]]; then
+			echo "$other"
+		elif [[ -z "$diagnostics" ]]; then
+			tail -20 "$log"
+		fi
+	fi
 done
 exit $status

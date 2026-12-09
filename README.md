@@ -57,7 +57,8 @@ draws the original Graphite artwork; `Vector` draws palettes fitted to that artw
 
 Custom Aqua window chrome: `Vector.Window(title:dirty:content:)` puts an Aqua titlebar with the traffic lights and a
 centred title above your content, and hides the system traffic lights. The pieces are public too: `WindowAccessor`,
-`Vector.TrafficLights(window:dirty:)`, `AquaTitlebarBackground()`, `Vector.ResizeGrip()` (or their `Bitmap` versions).
+`AquaTitlebarBackground()`, and `Vector.TrafficLights(window:dirty:)` and `Vector.ResizeGrip()`, which also come in `Bitmap`
+versions. `Window` makes the content run under the titlebar itself, so it needs no particular window style.
 In a dark appearance the titlebar draws a darker version of its gradient, with a light title. Aqua never had one;
 the traffic lights keep their artwork.
 
@@ -82,14 +83,17 @@ the traffic lights keep their artwork.
 ```
 Package.swift            the package manifest
 Sources/AquaForge/
-├── Shared/              window chrome, Color(hex:), row layout used by both families
+├── Shared/              used by both families: window chrome, titlebar, AquaAppearance, slider and row layout, Color(hex:)
+├── Resources/           Localizable.xcstrings (search placeholder, VoiceOver labels)
 ├── Bitmap/
 │   ├── Bitmap.swift     namespace, Bitmap.image(_:) (loads from Bundle.module)
 │   ├── Controls/        Bitmap+<Type>.swift, one type per file
 │   └── Assets/          PNGs, bundled via `.process`; names must be unique (flat bundle)
 └── Vector/
     ├── Vector.swift     namespace
-    ├── Vector+Glass*.swift  GlassPalette, Glass.draw (shared glass rendering)
+    ├── Vector+Glass*.swift  GlassPalette, GlassShadow, Glass.draw (shared glass rendering)
+    ├── Vector+*Palette*.swift  push button, segment and traffic-light palettes fitted to the artwork
+    ├── Vector+Graphite.swift   colour matrices that turn blue artwork Graphite
     └── Controls/        Vector+<Type>.swift
 Demo/                    AquaPlayground, the demo app (not part of the package)
 ```

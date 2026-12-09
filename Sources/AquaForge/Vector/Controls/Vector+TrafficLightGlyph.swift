@@ -12,9 +12,9 @@ extension Vector {
 		var dirty: Bool
 		var scale: CGFloat
 
-		/// `scale` multiplies the original 14×16-point size. `dirty` only shows on the close button.
 		@Environment(\.aquaAppearance) private var appearance
 
+		/// `scale` multiplies the original 14×16-point size. `dirty` only shows on the close button.
 		public init(
 			kind: TrafficLightKind,
 			pressed: Bool = false,

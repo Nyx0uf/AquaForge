@@ -13,7 +13,9 @@ struct SliderFrame<Track: View, Knob: View>: View {
 	@ViewBuilder let track: () -> Track
 	/// Builds the knob for the current pressed state.
 	@ViewBuilder let knob: (_ pressed: Bool) -> Knob
-	@State private var dragging = false
+	/// Whether a drag is in progress; resets on its own when the drag ends or is cancelled.
+	@GestureState private var dragging = false
+	@Environment(\.isEnabled) private var isEnabled
 
 	var body: some View {
 		GeometryReader { geo in
@@ -24,15 +26,17 @@ struct SliderFrame<Track: View, Knob: View>: View {
 				knob(dragging)
 					.offset(x: travel * fraction)
 			}
+			// There is no disabled slider artwork. Disabled Aqua artwork is the untinted artwork at half opacity
+			// (checkboxes, radios, push buttons); there is no untinted round knob, so the knob keeps its tint.
+			.opacity(isEnabled ? 1 : 0.5)
 			.frame(height: geo.size.height)
 			.contentShape(Rectangle())
 			.gesture(
 				DragGesture(minimumDistance: 0)
+					.updating($dragging) { _, dragging, _ in dragging = true }
 					.onChanged { g in
-						dragging = true
 						value = Self.value(atFraction: (g.location.x - knobSize / 2) / travel, in: range, step: step)
 					}
-					.onEnded { _ in dragging = false }
 			)
 		}
 		.frame(height: 22)

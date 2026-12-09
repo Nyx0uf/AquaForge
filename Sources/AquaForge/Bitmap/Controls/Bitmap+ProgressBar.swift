@@ -7,6 +7,7 @@ extension Bitmap {
 		@Environment(\.accessibilityReduceMotion) private var reduceMotion
 		@Environment(\.aquaAppearance) private var appearance
 
+		/// - Parameter value: the completed fraction, from 0 to 1 (clamped), or `nil` for an indeterminate barber pole.
 		public init(value: Double?) {
 			self.value = value
 		}

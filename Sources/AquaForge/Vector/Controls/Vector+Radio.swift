@@ -9,6 +9,11 @@ extension Vector {
 		@Environment(\.aquaAppearance) private var appearance
 		@Environment(\.isEnabled) private var isEnabled
 
+		/// Draws the glyph only; `RadioGroup` adds the titles and selection.
+		/// - Parameters:
+		///   - isOn: shows the selected dot.
+		///   - pressed: shows the darker pressed state.
+		///   - size: width and height in points; the 18-point design is scaled to fit.
 		public init(isOn: Bool, pressed: Bool = false, size: CGFloat = 18) {
 			self.isOn = isOn
 			self.pressed = pressed

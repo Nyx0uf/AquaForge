@@ -8,6 +8,10 @@ extension Bitmap {
 		@Environment(\.aquaAppearance) private var appearance
 		@Environment(\.isEnabled) private var isEnabled
 
+		/// Draws the glyph only; `RadioGroup` adds the titles and selection.
+		/// - Parameters:
+		///   - isOn: shows the selected dot.
+		///   - pressed: shows the darker pressed state.
 		public init(isOn: Bool, pressed: Bool = false) {
 			self.isOn = isOn
 			self.pressed = pressed

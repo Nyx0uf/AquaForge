@@ -5,12 +5,16 @@ import SwiftUI
 /// Each column shows two states:
 /// - radio, checkbox: off, then on
 /// - slider knob: normal, then pressed
+/// - slider track: short, then long
 /// - push button: regular, then default
 /// - segments: first, then second selected
 /// - search field: empty, then with its clear button
 /// - traffic lights: at rest, then on rollover
 /// - progress bar: half filled, then the barber pole
 /// - spinner: first frame, then the next one
+/// - resize grip: with its white square, then only its grooves
+///
+/// The titlebar is left out: both families draw the same gradient, and it has no original bitmap.
 ///
 /// Wide controls are stacked rather than side by side.
 struct RetinaComparison: View {
@@ -40,7 +44,22 @@ struct RetinaComparison: View {
 					Vector.SliderKnob(pressed: pressed, size: 21 * scale)
 				}
 			}
+			HStack(alignment: .bottom, spacing: 18) {
+				RetinaComparisonColumn(title: "Bitmap resize grip") { groovesOnly, scale in
+					PixelatedBitmap(name: groovesOnly ? "resize_grip_grooves" : "resize_grip", size: 15, scale: scale)
+				}
+				RetinaComparisonColumn(title: "Vector resize grip") { groovesOnly, scale in
+					Vector.ResizeGrip(size: 15 * scale, showsBackground: !groovesOnly)
+				}
+			}
 			VStack(alignment: .leading, spacing: 14) {
+				RetinaComparisonColumn(title: "Bitmap slider track") { long, scale in
+					PixelatedSliderTrack(width: long ? 48 : 24, scale: scale)
+				}
+				RetinaComparisonColumn(title: "Vector slider track") { long, scale in
+					Vector.SliderTrack()
+						.frame(width: (long ? 48 : 24) * scale, height: 5 * scale)
+				}
 				RetinaComparisonColumn(title: "Bitmap push button") { isDefault, scale in
 					PixelatedPushButton(isDefault: isDefault, scale: scale)
 				}

@@ -10,6 +10,9 @@ extension Vector {
 
 		public var body: some View {
 			Canvas { ctx, canvasSize in
+				// Nothing to draw at zero height, where the scale would be 0 and the width infinite.
+				guard canvasSize.height > 0 else { return }
+
 				let s = canvasSize.height / 22
 				ctx.scaleBy(x: s, y: s)
 				let rect = CGRect(x: 0, y: 0, width: max(canvasSize.width / s, 22), height: 22)

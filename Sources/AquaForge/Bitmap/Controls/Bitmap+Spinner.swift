@@ -13,7 +13,7 @@ extension Bitmap {
 			let stepsPerSecond: Double = reduceMotion ? 3 : 12
 			TimelineView(.periodic(from: .now, by: 1 / stepsPerSecond)) { ctx in
 				let step = Int(ctx.date.timeIntervalSinceReferenceDate * stepsPerSecond) % 12
-				Bitmap.image("spinner").rotationEffect(.degrees(Double(step) * 30))
+				Bitmap.image("spinner").interpolation(.none).rotationEffect(.degrees(Double(step) * 30))
 			}
 			.frame(width: 32, height: 32)
 			.accessibilityRepresentation {
