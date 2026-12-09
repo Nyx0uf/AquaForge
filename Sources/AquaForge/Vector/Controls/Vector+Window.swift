@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension Vector {
-	/// Vector counterpart of `Bitmap.Window`, with the same API: an Aqua titlebar with the traffic lights and a
+	/// An Aqua window: a titlebar with the traffic lights and a
 	/// centred title, above `content`.
 	public struct Window<Content: View>: View {
 		/// The title centred in the titlebar.

@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension Vector {
-	/// Vector counterpart of `Bitmap.Spinner`: the 12-step spinner, advancing one spoke 12 times a second (3 with Reduce Motion).
+	/// The Aqua 12-step spinner, advancing one spoke 12 times a second (3 with Reduce Motion).
 	public struct Spinner: View {
 		var size: CGFloat
 		@Environment(\.accessibilityReduceMotion) private var reduceMotion

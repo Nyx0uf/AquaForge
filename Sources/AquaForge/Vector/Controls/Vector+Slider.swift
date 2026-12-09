@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension Vector {
-	/// Vector counterpart of `Bitmap.Slider`, with the same API and layout. `value` stays within `range`.
+	/// An Aqua slider. `value` stays within `range`.
 	public struct Slider: View {
 		@Binding var value: Double
 		/// The values the slider spans, from its left end to its right end.

@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension Vector {
-	/// Same API and behavior as `Bitmap.RadioGroup`.
+	/// A column of Aqua radio buttons with titles, one per option; `selection` is the index of the chosen one.
 	public struct RadioGroup: View {
 		/// One label per option, in display order.
 		let options: [Text]

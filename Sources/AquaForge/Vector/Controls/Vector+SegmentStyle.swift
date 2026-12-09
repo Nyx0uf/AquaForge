@@ -10,7 +10,7 @@ extension Vector {
 		func makeBody(configuration: Configuration) -> some View {
 			// Disabled segments are untinted, like every disabled Aqua control: dark text on clear glass at half
 			// opacity, with a selected segment drawn as the darker pressed clear glass so the selection still shows.
-			// In an inactive window a selected segment is that same clear glass at full opacity, as in `Bitmap`.
+			// In an inactive window a selected segment is that same clear glass at full opacity, as with the original artwork.
 			let active = activeState != .inactive
 			let tinted = selected && isEnabled && active
 			return configuration.label

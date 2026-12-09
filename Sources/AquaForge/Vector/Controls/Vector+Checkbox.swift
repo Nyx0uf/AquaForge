@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension Vector {
-	/// Vector counterpart of `Bitmap.Checkbox`, with the same API: a titled checkbox that toggles `isOn`.
+	/// An Aqua checkbox with a title that toggles `isOn`.
 	///
 	/// `mixed` shows a dash, and the caller owns it: a click toggles `isOn` but leaves the dash until the caller
 	/// clears `mixed`.

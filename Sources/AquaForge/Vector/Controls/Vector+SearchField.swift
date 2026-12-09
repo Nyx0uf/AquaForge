@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension Vector {
-	/// Vector counterpart of `Bitmap.SearchField`, with the same API: a rounded search field with a clear button.
+	/// An Aqua search field: rounded with a clear button.
 	public struct SearchField: View {
 		@Binding var text: String
 		/// Dims the artwork when disabled; the text field greys its own text.

@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension Vector {
-	/// Vector counterpart of `Bitmap.ResizeGrip` (resize_grip, 15×15 design space): a white square with a light
+	/// The Aqua resize grip, redrawn from resize_grip (15×15 design space): a white square with a light
 	/// top and left edge and three diagonal grooves, each a dark pixel staircase between a light and a lighter one.
 	/// The grooves are drawn as whole design pixels, so they stay as crisp as the original at any scale.
 	public struct ResizeGrip: View {

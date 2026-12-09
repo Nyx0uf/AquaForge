@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension Vector {
-	/// Vector counterpart of `Bitmap.PushButtonStyle`, with the same API. `isDefault` gives the pulsing blue default button.
+	/// The Aqua push button style. `isDefault` gives the pulsing blue default button.
 	public struct PushButtonStyle: PrimitiveButtonStyle {
 		var isDefault: Bool
 
