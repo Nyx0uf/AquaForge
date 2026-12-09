@@ -20,9 +20,9 @@ struct SegmentedControlDemo: View {
 
 			case .vector:
 				VStack(alignment: .leading, spacing: 8) {
-					Vector.SegmentedControl(segments: segments, selection: $model.segment)
-					Vector.SegmentedControl(segments: segments, selection: .constant(1)).disabled(true)
-					Vector.SegmentedControl(segments: segments, selection: .constant(1))
+					Aqua.SegmentedControl(segments: segments, selection: $model.segment)
+					Aqua.SegmentedControl(segments: segments, selection: .constant(1)).disabled(true)
+					Aqua.SegmentedControl(segments: segments, selection: .constant(1))
 						.environment(\.controlActiveState, .inactive)
 				}
 		}

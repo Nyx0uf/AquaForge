@@ -20,8 +20,8 @@ struct RadioButtonsDemo: View {
 
 			case .vector:
 				VStack(alignment: .leading, spacing: 4) {
-					Vector.RadioGroup(options: options, selection: $model.radio)
-					Vector.RadioGroup(options: disabledOptions, selection: .constant(0)).disabled(true)
+					Aqua.RadioGroup(options: options, selection: $model.radio)
+					Aqua.RadioGroup(options: disabledOptions, selection: .constant(0)).disabled(true)
 				}
 		}
 	}

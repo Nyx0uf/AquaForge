@@ -10,13 +10,13 @@ struct ContentView: View {
 	@Environment(\.colorScheme) private var colorScheme
 
 	var body: some View {
-		Vector.Window(title: "Aqua Playground", dirty: model.dirty) {
+		Aqua.Window(title: "Aqua Playground", dirty: model.dirty) {
 			DemoToolbar(model: model)
 			DemoTabContent(model: model)
 		}
 		.frame(minWidth: 800, maxWidth: .infinity, minHeight: 640, maxHeight: .infinity, alignment: .top)
 		.overlay(alignment: .bottomTrailing) {
-			Vector.ResizeGrip(showsBackground: false).padding(1)
+			Aqua.ResizeGrip(showsBackground: false).padding(1)
 		}
 		.ignoresSafeArea()
 		.aquaAppearance(model.graphite ? .graphite : .blue)

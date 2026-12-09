@@ -16,7 +16,7 @@ struct WindowPreview: View {
 					}
 
 				case .vector:
-					Vector.Window(title: "Untitled", dirty: dirty) {
+					Aqua.Window(title: "Untitled", dirty: dirty) {
 						Color.clear
 					}
 			}

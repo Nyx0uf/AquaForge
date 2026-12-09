@@ -4,7 +4,7 @@ import SwiftUI
 extension Bitmap {
 	/// A window's Aqua frame: a titlebar with the traffic lights and a centred title, above `content`.
 	///
-	/// It takes over the hosting window's chrome through `WindowAccessor`, hiding the system traffic lights, so put it
+	/// It takes over the hosting window's chrome through `Aqua.WindowAccessor`, hiding the system traffic lights, so put it
 	/// at the root of the window's content and let it fill the window (`.ignoresSafeArea()`).
 	struct Window<Content: View>: View {
 		/// The title centred in the titlebar.

@@ -15,7 +15,7 @@ struct SpinnerFrame: View {
 					.rotationEffect(.degrees(Double(step) * 30))
 
 			case .vector:
-				Vector.SpinnerGlyph(step: step, size: 32 * scale)
+				Aqua.SpinnerGlyph(step: step, size: 32 * scale)
 		}
 	}
 }

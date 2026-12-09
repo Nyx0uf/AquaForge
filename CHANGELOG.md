@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **Breaking:** the controls' namespace is `Aqua` instead of `Vector`, since it is the only family left:
+  `Aqua.Checkbox`, `Aqua.Slider`, `Aqua.Window`… `AquaTitlebarBackground`, `WindowAccessor` and `WindowObservingView`
+  move into it too, as `Aqua.TitlebarBackground`, `Aqua.WindowAccessor` and `Aqua.WindowObservingView`.
+
 ## 2026.2
 
 The package is now `Vector` only, with no Apple artwork: the original bitmaps moved into the demo app, which still

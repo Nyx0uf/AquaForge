@@ -8,11 +8,11 @@ struct VectorSegments: View {
 
 	var body: some View {
 		HStack(spacing: 0) {
-			Vector.SegmentGlyph(position: .first, selected: !secondSelected)
+			Aqua.SegmentGlyph(position: .first, selected: !secondSelected)
 				.frame(width: 20 * scale)
-			Vector.SegmentSeparator()
+			Aqua.SegmentSeparator()
 				.frame(width: scale)
-			Vector.SegmentGlyph(position: .last, selected: secondSelected)
+			Aqua.SegmentGlyph(position: .last, selected: secondSelected)
 				.frame(width: 20 * scale)
 		}
 		.frame(height: 24 * scale)

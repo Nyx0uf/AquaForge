@@ -15,7 +15,7 @@ struct SliderDemo: View {
 						Bitmap.Slider(value: $model.volume)
 
 					case .vector:
-						Vector.Slider(value: $model.volume)
+						Aqua.Slider(value: $model.volume)
 				}
 				Text(model.volume, format: .percent.precision(.fractionLength(0)))
 					.font(.system(size: 11))
@@ -28,7 +28,7 @@ struct SliderDemo: View {
 						Bitmap.Slider(value: $model.notch, in: 0...4, step: 1, tickMarks: 5)
 
 					case .vector:
-						Vector.Slider(value: $model.notch, in: 0...4, step: 1, tickMarks: 5)
+						Aqua.Slider(value: $model.notch, in: 0...4, step: 1, tickMarks: 5)
 				}
 				Text(model.notch, format: .number.precision(.fractionLength(0)))
 					.font(.system(size: 11))
@@ -42,7 +42,7 @@ struct SliderDemo: View {
 						Bitmap.Slider(value: .constant(0.3))
 
 					case .vector:
-						Vector.Slider(value: .constant(0.3))
+						Aqua.Slider(value: .constant(0.3))
 				}
 			}
 			.disabled(true)
@@ -53,7 +53,7 @@ struct SliderDemo: View {
 						Bitmap.Slider(value: .constant(0.6))
 
 					case .vector:
-						Vector.Slider(value: .constant(0.6))
+						Aqua.Slider(value: .constant(0.6))
 				}
 			}
 			.environment(\.controlActiveState, .inactive)
