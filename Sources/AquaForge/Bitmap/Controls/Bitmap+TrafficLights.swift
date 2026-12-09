@@ -4,7 +4,8 @@ import AppKit
 extension Bitmap {
 	/// Close / minimize / zoom, with rollover glyphs, pressed, inactive and dirty-document states.
 	public struct TrafficLights: View {
-		let window: NSWindow?
+		/// The window the buttons close, minimize and zoom; held weakly so the window can be deallocated once closed.
+		weak var window: NSWindow?
 		var dirty: Bool
 		@State private var hovering = false
 

@@ -44,7 +44,12 @@ extension Bitmap {
 			appearance: AquaAppearance = .blue
 		) -> String {
 			let tint = appearance == .graphite ? "graphite" : "blue"
-			if !isEnabled { return "cb_clear_disabled+\(isOn ? "onchecked" : "off")" }
+			if !isEnabled {
+				// `cb_clear_disabled+mixed` is derived from `cb_clear_active+mixed` at half opacity,
+				// the rule the two original disabled images follow.
+				let state = mixed ? "mixed" : isOn ? "onchecked" : "off"
+				return "cb_clear_disabled+\(state)"
+			}
 			if mixed { return pressed ? "cb_\(tint)_mixed+pressed" : "cb_\(tint)_active+mixed" }
 			if isOn { return pressed ? "cb_\(tint)_onchecked+pressed" : "cb_\(tint)_active+onchecked" }
 			return pressed ? "cb_clear_off+pressed" : "cb_clear_active+off"

@@ -8,8 +8,8 @@ struct WindowFrame<Lights: View, Content: View>: View {
 	/// Builds the family's traffic lights for the hosting window, `nil` until the view is installed in one.
 	let lights: (NSWindow?) -> Lights
 	let content: Content
-	/// The hosting window, reported by `WindowAccessor`; the traffic lights close, minimize and zoom it.
-	@State private var window: NSWindow?
+	/// The hosting window, reported by `WindowAccessor` and held weakly; the traffic lights close, minimize and zoom it.
+	@State private var host = WeakWindow()
 	@Environment(\.colorScheme) private var colorScheme
 
 	var body: some View {
@@ -27,7 +27,7 @@ struct WindowFrame<Lights: View, Content: View>: View {
 					)
 					.padding(.horizontal, 80)
 				HStack {
-					lights(window)
+					lights(host.window)
 					Spacer()
 				}
 				.padding(.horizontal, 16)
@@ -39,6 +39,6 @@ struct WindowFrame<Lights: View, Content: View>: View {
 			.background(AquaTitlebarBackground())
 			content
 		}
-		.background(WindowAccessor(window: $window))
+		.background(WindowAccessor(window: $host.window))
 	}
 }

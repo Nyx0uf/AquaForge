@@ -23,6 +23,9 @@ extension Vector {
 
 		public var body: some View {
 			Canvas { ctx, canvasSize in
+				// Nothing to draw at zero height, where the scale would be 0 and the width infinite.
+				guard canvasSize.height > 0 else { return }
+
 				let s = canvasSize.height / 24
 				ctx.scaleBy(x: s, y: s)
 				Graphite.apply(to: &ctx, when: appearance == .graphite && selected, source: .segment, pressed: pressed)
