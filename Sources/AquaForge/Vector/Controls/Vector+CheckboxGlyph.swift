@@ -3,6 +3,8 @@ import SwiftUI
 extension Vector {
 	/// Vector redraw of the Aqua checkbox box, sampled from the cb_* bitmaps (18×18 design space).
 	/// Unchecked boxes use clear glass, checked and mixed ones blue glass; disabled boxes are flat translucent grey.
+	/// In an inactive window checked and mixed boxes lose their tint: clear glass with the same dark mark, as in the
+	/// cb_clear checked and mixed artwork.
 	public struct CheckboxGlyph: View {
 		var isOn: Bool
 		var mixed: Bool
@@ -10,6 +12,7 @@ extension Vector {
 		var size: CGFloat
 		@Environment(\.isEnabled) private var isEnabled
 		@Environment(\.aquaAppearance) private var appearance
+		@Environment(\.controlActiveState) private var activeState
 
 		public init(isOn: Bool, mixed: Bool = false, pressed: Bool = false, size: CGFloat = 18) {
 			self.isOn = isOn
@@ -67,7 +70,9 @@ extension Vector {
 		}
 
 		private func drawEnabled(in ctx: inout GraphicsContext) {
-			let filled = isOn || mixed
+			// The cb_clear checked and mixed artwork is the clear glass plus the mark, pixel for pixel, so an inactive
+			// box only swaps the glass.
+			let filled = (isOn || mixed) && activeState != .inactive
 			Glass.draw(
 				Self.boxPath,
 				in: Self.box,

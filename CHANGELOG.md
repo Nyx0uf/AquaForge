@@ -16,6 +16,12 @@
   resize_grip_grooves.png, made from the original by making everything but the grooves transparent.
 - The demo has a System / Light / Dark appearance switch.
 - Disabled radios: `Bitmap.Radio` uses the original disabled artwork, and the demo shows a disabled group.
+- In an inactive window, checked and mixed checkboxes lose their tint: clear glass with a dark mark. `Bitmap` uses the
+  cb_clear checked and mixed artwork, which was bundled but unused; `Vector` draws its clear glass under the mark.
+  `Bitmap.Checkbox.assetName` takes `isActive`. Radios keep their tint: there is no clear selected radio artwork.
+- In an inactive window a selected segment shows the darker clear glass with dark text, and the slider knob loses its
+  colour. There is no artwork for either: the segment uses Apple's clear pressed glass, and the knob is the active
+  knob desaturated, since even the pointed knob is blue.
 
 ### Changed
 
@@ -28,6 +34,11 @@
 - The titlebar is taller, the traffic lights sit further from its edge, and the title keeps clear of them.
 - `Window` makes the content run under the titlebar itself, so it no longer needs a hidden-titlebar window style.
 - `Bitmap.ThreeSlice` is internal: it is only a building block of the bitmap controls.
+- `PushButtonStyle(isDefault: true)` makes Return press the button, so `.keyboardShortcut(.defaultAction)` is no
+  longer needed. The style is now a `PrimitiveButtonStyle`; `.buttonStyle(...)` call sites are unchanged.
+- `Vector.SearchGlass`, `Vector.SearchCancel` and `Vector.TrafficLightGlyph` take `size`, their width in points, like
+  the other glyphs. `init(scale:)` is deprecated.
+- The checkbox documentation says that the caller owns `mixed`: a click toggles `isOn` and leaves the dash.
 - With Reduce Motion, barber poles stay still and spinners step 3 times a second instead of 12.
 - The vector barber pole is throttled to 40 frames a second, like the bitmap one.
 - The demo is a single window, built for Apple silicon only.

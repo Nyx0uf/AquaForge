@@ -9,6 +9,7 @@ extension Bitmap {
 		/// Distance between allowed values, or `nil` for a continuous slider.
 		let step: Double?
 		@Environment(\.aquaAppearance) private var appearance
+		@Environment(\.controlActiveState) private var activeState
 
 		/// - Parameters:
 		///   - range: the values from the left end to the right end, 0...1 by default.
@@ -23,7 +24,11 @@ extension Bitmap {
 			SliderFrame(value: $value, range: range, step: step, knobSize: 21) {
 				ThreeSlice("slider_track", height: 5)
 			} knob: { pressed in
-				Bitmap.image(Self.knobAssetName(pressed: pressed, appearance: appearance)).interpolation(.none)
+				Bitmap.image(Self.knobAssetName(pressed: pressed, appearance: appearance))
+					.interpolation(.none)
+					// In an inactive window the knob loses its tint, as checkboxes do. There is no untinted knob
+					// artwork (the pointed knob is blue too), so this is the active knob with its colour removed.
+					.saturation(activeState == .inactive ? 0 : 1)
 			}
 		}
 
