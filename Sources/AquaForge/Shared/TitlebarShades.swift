@@ -19,6 +19,24 @@ enum TitlebarShades {
 		}
 	}
 
+	/// White level of the title text. An inactive window greys its title, as Snow Leopard does; the inactive
+	/// levels are estimated by eye, not sampled from artwork.
+	static func title(active: Bool, dark: Bool) -> CGFloat {
+		switch (dark, active) {
+			case (false, true):
+				0.2
+
+			case (false, false):
+				0.5
+
+			case (true, true):
+				0.86
+
+			case (true, false):
+				0.55
+		}
+	}
+
 	/// White level of the 1 pt line separating the titlebar from the content.
 	static func bottomEdge(active: Bool, dark: Bool) -> CGFloat {
 		switch (dark, active) {

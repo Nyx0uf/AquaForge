@@ -42,6 +42,10 @@
 - `Bitmap.Spinner` is drawn without interpolation, like the other bitmaps.
 - VoiceOver announces `RadioGroup` and `SegmentedControl` as a radio group and a segmented control, with their
   options and selection, instead of a row of plain buttons.
+- Disabled segmented controls, sliders and search fields look disabled, following the original disabled artwork:
+  untinted artwork at half opacity, with dark text at 35%. A disabled selected segment shows as darker clear glass,
+  and the slider knob keeps its tint, since there is no untinted knob artwork.
+- The window title greys in an inactive window.
 
 ## 2026.1
 

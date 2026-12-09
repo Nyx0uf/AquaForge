@@ -6,6 +6,7 @@ extension Vector {
 		/// One label per segment, left to right.
 		let segments: [Text]
 		@Binding var selection: Int
+		@Environment(\.isEnabled) private var isEnabled
 
 		/// Creates a control whose segment titles are looked up in the app's string table.
 		public init(segments: [LocalizedStringKey], selection: Binding<Int>) {
@@ -26,7 +27,7 @@ extension Vector {
 			HStack(spacing: 0) {
 				ForEach(segments.indices, id: \.self) { i in
 					if i > 0 {
-						SegmentSeparator().frame(width: 1, height: 24)
+						SegmentSeparator().frame(width: 1, height: 24).opacity(isEnabled ? 1 : 0.5)
 					}
 					Button { selection = i } label: {
 						segments[i].font(.system(size: 13))

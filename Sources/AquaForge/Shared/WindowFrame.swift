@@ -11,6 +11,7 @@ struct WindowFrame<Lights: View, Content: View>: View {
 	/// The hosting window, reported by `WindowAccessor` and held weakly; the traffic lights close, minimize and zoom it.
 	@State private var host = WeakWindow()
 	@Environment(\.colorScheme) private var colorScheme
+	@Environment(\.controlActiveState) private var activeState
 
 	var body: some View {
 		VStack(spacing: 0) {
@@ -19,7 +20,7 @@ struct WindowFrame<Lights: View, Content: View>: View {
 				title
 					.font(.system(size: 13))
 					.lineLimit(1)
-					.foregroundStyle(Color(white: colorScheme == .dark ? 0.86 : 0.2))
+					.foregroundStyle(Color(white: TitlebarShades.title(active: activeState != .inactive, dark: colorScheme == .dark)))
 					.shadow(
 						color: colorScheme == .dark ? .black.opacity(0.6) : .white.opacity(0.8),
 						radius: 0,
