@@ -2,6 +2,8 @@ import Foundation
 import SwiftUI
 
 extension Color {
+	/// An sRGB colour from 0xRRGGBB. A value read straight from an Aqua PNG's pixels draws at that value: the PNGs
+	/// carry no colour profile and load as sRGB, like this colour.
 	init(hex: UInt32, opacity: Double = 1) {
 		self.init(
 			.sRGB,
@@ -12,11 +14,12 @@ extension Color {
 		)
 	}
 
-	/// A colour sampled from the Aqua artwork, adjusted to look as dark as the artwork does on screen.
+	/// A colour from a palette fitted to the Aqua artwork, darkened by raising each channel to the power 1.25.
 	///
-	/// The PNGs carry no colour profile, so their pixel values reach the screen unchanged, while a SwiftUI
-	/// colour with the same values is colour-matched and comes out lighter, roughly `value^0.8` per channel.
-	/// Raising each channel to the inverse power before drawing cancels that out.
+	/// These palettes hold values lighter than the PNGs' own pixels, roughly `value^0.8` per channel; the
+	/// darkening brings them back onto the PNGs' values. It is not a colour-profile correction: the PNGs and SwiftUI
+	/// colours are both drawn as sRGB, so a value read straight from a PNG's pixels comes out too dark through this
+	/// initializer and belongs in `init(hex:opacity:)`.
 	init(artworkHex hex: UInt32, opacity: Double = 1) {
 		func channel(_ shift: UInt32) -> Double {
 			pow(Double((hex >> shift) & 0xFF) / 255, 1.25)
