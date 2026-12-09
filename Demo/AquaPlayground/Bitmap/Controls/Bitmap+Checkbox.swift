@@ -1,3 +1,4 @@
+@_spi(Bitmap) import AquaForge
 import SwiftUI
 
 extension Bitmap {
@@ -5,7 +6,7 @@ extension Bitmap {
 	///
 	/// `mixed` shows a dash, and the caller owns it: a click toggles `isOn` but leaves the dash until the caller
 	/// clears `mixed`.
-	public struct Checkbox: View {
+	struct Checkbox: View {
 		/// The label next to the box.
 		let title: Text
 		@Binding var isOn: Bool
@@ -18,12 +19,12 @@ extension Bitmap {
 		@Environment(\.controlActiveState) private var activeState
 
 		/// Creates a checkbox whose title is looked up in the app's string table.
-		public init(title: LocalizedStringKey, isOn: Binding<Bool>, mixed: Bool = false) {
+		init(title: LocalizedStringKey, isOn: Binding<Bool>, mixed: Bool = false) {
 			self.init(label: Text(title), isOn: isOn, mixed: mixed)
 		}
 
 		/// Creates a checkbox that shows `title` as is, without localization.
-		public init<S: StringProtocol>(title: S, isOn: Binding<Bool>, mixed: Bool = false) {
+		init<S: StringProtocol>(title: S, isOn: Binding<Bool>, mixed: Bool = false) {
 			self.init(label: Text(title), isOn: isOn, mixed: mixed)
 		}
 
@@ -33,7 +34,7 @@ extension Bitmap {
 			self.mixed = mixed
 		}
 
-		public var body: some View {
+		var body: some View {
 			Button { isOn.toggle() } label: { title }
 				.buttonStyle(GlyphRowStyle { pressed in
 					Bitmap.image(Self.assetName(
@@ -53,7 +54,7 @@ extension Bitmap {
 		/// - Parameter isActive: `false` in an inactive window, where a checked or mixed box loses its tint: clear glass
 		///   with a dark mark, as the push button's default tint goes. This follows the cb_clear checked and mixed
 		///   artwork, which nothing else explains, rather than a documented rule.
-		public static func assetName(
+		static func assetName(
 			isOn: Bool,
 			mixed: Bool = false,
 			pressed: Bool = false,

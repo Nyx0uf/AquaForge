@@ -1,6 +1,6 @@
 # Agent Guide for Swift and SwiftUI
 
-This repository contains AquaPlayground, a macOS demo app, and AquaForge, a reusable Swift package of Snow Leopard (10.6) Aqua controls for SwiftUI. Follow these guidelines when implementing, modifying, or reviewing code. Prioritize modern Apple APIs, maintainable architecture, and safe Swift concurrency.
+This repository contains AquaPlayground, a macOS demo app, and AquaForge, a reusable Swift package of Snow Leopard (10.6) Aqua controls for SwiftUI, redrawn as vectors. Follow these guidelines when implementing, modifying, or reviewing code. Prioritize modern Apple APIs, maintainable architecture, and safe Swift concurrency.
 
 ## Role
 
@@ -17,12 +17,11 @@ You are a **Senior macOS Engineer** specializing in Swift, SwiftUI, AppKit, and 
 
 ## 2. Architecture
 
-- The repository root is the AquaForge Swift package (`Package.swift`, `Sources/AquaForge`): every control and its artwork. The demo app in `Demo/` only lays out a window; anything reusable belongs in the package. Keep the demo out of `Package.swift`, so projects that depend on AquaForge never build it.
-- AquaForge has two families with the same API, so a call site switches by changing its prefix:
-  - `Bitmap.*`: drawn from the original 1x PNGs in `Bitmap/Assets`, loaded through `Bitmap.image(_:)` from `Bundle.module`.
-  - `Vector.*`: redrawn with `Canvas`, sharp at any scale. Draw in the original pixel design space (18×18 for radio and checkbox) and scale by `size / designSize`. Reuse `Vector.Glass.draw` and `Vector.GlassPalette` for the glass look.
+- The repository root is the AquaForge Swift package (`Package.swift`, `Sources/AquaForge`): the `Vector` controls only, with no Apple artwork. Never add the original PNGs or anything drawn from them to the package. Keep the demo out of `Package.swift`, so projects that depend on AquaForge never build it.
+- `Vector.*`: redrawn with `Canvas`, sharp at any scale. Draw in the original pixel design space (18×18 for radio and checkbox) and scale by `size / designSize`. Reuse `Vector.Glass.draw` and `Vector.GlassPalette` for the glass look.
+- `Bitmap.*` lives in the demo app (`Demo/AquaPlayground/Bitmap`), only to compare the redraws with the originals: the same API as `Vector`, drawn from the original 1x PNGs in `Bitmap/Assets`, loaded through `Bitmap.image(_:)` from `Bundle.main`. It uses the package's shared layout (`SliderFrame`, `GlyphRowStyle`, `WindowFrame`, …) through `@_spi(Bitmap) import AquaForge`; mark anything else it needs `@_spi(Bitmap) public` rather than `public`. Apart from that family, the demo only lays out a window; anything reusable belongs in the package.
 - Everything an app needs is `public`, with an explicit `public init` (memberwise initializers are internal). Helpers stay internal.
-- AppKit is limited to what SwiftUI cannot do: the window chrome in `Shared/` (`WindowAccessor`, `WindowObservingView`) and `NSImage` loading.
+- AppKit is limited to what SwiftUI cannot do: the window chrome in `Shared/` (`WindowAccessor`, `WindowObservingView`) and `NSImage` loading in the demo's `Bitmap`.
 
 ## 3. Swift and Concurrency
 
@@ -51,18 +50,15 @@ The controls reproduce Snow Leopard pixel for pixel, which overrides the usual m
 - Fixed point sizes (13 pt controls, 11 pt captions) are intentional: Aqua artwork has fixed metrics and no Dynamic Type.
 - Aqua has no dark variant: controls keep their light artwork and use explicit colors in any appearance. Text drawn on artwork (push buttons, segments, the search field) stays dark; only text that sits on the window, such as checkbox and radio titles, turns white in a dark window. Two dark variants are invented: the titlebar (`AquaTitlebarBackground`, `TitlebarShades`), a darker version of the same gradient with a light title and unchanged traffic lights; and, in `Vector` only, `Vector.DarkArtwork`, which dims the light artwork (further when disabled), plus light spinner spokes (`SpinnerGlyph.darkInk`). `Bitmap` controls get no dark treatment. The demo window uses the system background and follows the system appearance, or the light or dark override in its toolbar; in light mode it must look exactly like Snow Leopard.
 - Bitmap artwork is 1x: render it with `.interpolation(.none)` so it stays crisp rather than blurry.
-- The artwork is Apple's. Do not ship AquaForge in a distributed app without checking its licensing.
+- The artwork is Apple's and stays in the demo app. The `Vector` controls reproduce its look with sampled colours, so check licensing before shipping them in a distributed app too.
 
 ## 5. Project Structure
 
 ```
 Package.swift                    the AquaForge package manifest
 Sources/AquaForge/
-  Shared/                        used by both families: window chrome, titlebar, AquaAppearance, slider and row layout, Color(hex:)
+  Shared/                        window chrome, titlebar, AquaAppearance, slider and row layout, Color(hex:); `@_spi(Bitmap)` for the demo's Bitmap
   Resources/                     Localizable.xcstrings (search placeholder, VoiceOver labels)
-  Bitmap/Bitmap.swift            namespace and image loader
-  Bitmap/Controls/               Bitmap+<Type>.swift
-  Bitmap/Assets/                 PNGs; names must be unique (the resource bundle is flat)
   Vector/Vector.swift            namespace
   Vector/Vector+Glass*.swift     shared glass rendering
   Vector/Vector+*Palette*.swift   push button, segment and traffic-light palettes; Vector+Graphite.swift recolours to Graphite
@@ -70,6 +66,9 @@ Sources/AquaForge/
 Demo/
   AquaPlayground.xcodeproj       macOS app target, depends on the package at "../../AquaForge"
   AquaPlayground/
+    Bitmap/Bitmap.swift          namespace and image loader (Bundle.main)
+    Bitmap/Controls/             Bitmap+<Type>.swift
+    Bitmap/Assets/               the original PNGs, copied into the app; names must be unique (the bundle is flat)
     App/                         app entry, ContentView, DemoModel, DemoTab, DemoControl, ControlFamily, DemoColorScheme
     Chrome/                      toolbar row inside the window: tab switcher, Graphite checkbox, System/Light/Dark switch
     Demos/                       <Control>Demo views, each rendering either family; ControlDemo dispatches
@@ -82,7 +81,7 @@ Demo/
 - The demo window has four tabs: 10.6 Originals and Vectorized (`FamilyGallery`, every control in one family), Side by Side (`CompareTab`, both families side by side), and Retina Zoom (`RetinaTab`, each redrawn control at 1x and magnified 4x). Both families bind to the same `DemoModel`, so the tabs stay in sync.
 - The demo window is a `Vector.Window` (titlebar with traffic lights and title) with a `Vector.ResizeGrip`; its toolbar row (tab switcher, Graphite checkbox, System/Light/Dark switch) is ordinary content.
 - A new control gets a `DemoControl` case, a `<Control>Demo` view that switches on `ControlFamily` (showing `NotVectorizedYet` until the vector version exists), and a branch in `ControlDemo`; the galleries and Compare pick it up from there.
-- When adding a vector control, keep the bitmap one, give both the same API, replace `NotVectorizedYet` in its demo view, and update the status table in `README.md`.
+- When adding a vector control, keep the bitmap one in the demo, give both the same API, replace `NotVectorizedYet` in its demo view, and update the status table in `README.md`.
 - Add documentation comments to types and properties that explain purpose, ownership, units, or lifecycle. Do not add comments that only restate the code.
 - The demo app is English only; its labels are string literals.
 

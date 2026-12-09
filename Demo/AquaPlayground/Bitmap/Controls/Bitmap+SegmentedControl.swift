@@ -1,20 +1,21 @@
+@_spi(Bitmap) import AquaForge
 import SwiftUI
 
 extension Bitmap {
 	/// Row of mutually exclusive segments; `selection` is the index of the selected one.
-	public struct SegmentedControl: View {
+	struct SegmentedControl: View {
 		/// One label per segment, left to right.
 		let segments: [Text]
 		@Binding var selection: Int
 		@Environment(\.isEnabled) private var isEnabled
 
 		/// Creates a control whose segment titles are looked up in the app's string table.
-		public init(segments: [LocalizedStringKey], selection: Binding<Int>) {
+		init(segments: [LocalizedStringKey], selection: Binding<Int>) {
 			self.init(labels: segments.map { Text($0) }, selection: selection)
 		}
 
 		/// Creates a control that shows `segments` as is, without localization.
-		public init<S: StringProtocol>(segments: [S], selection: Binding<Int>) {
+		init<S: StringProtocol>(segments: [S], selection: Binding<Int>) {
 			self.init(labels: segments.map { Text($0) }, selection: selection)
 		}
 
@@ -23,7 +24,7 @@ extension Bitmap {
 			self._selection = selection
 		}
 
-		public var body: some View {
+		var body: some View {
 			HStack(spacing: 0) {
 				ForEach(segments.indices, id: \.self) { i in
 					if i > 0 {

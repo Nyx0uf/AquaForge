@@ -1,10 +1,11 @@
+@_spi(Bitmap) import AquaForge
 import SwiftUI
 
 extension Bitmap {
 	/// Horizontal slider drawn from the original bitmaps. `value` stays within `range`.
 	///
 	/// It has the round blue knob, or with tick marks the pointed knob, whose point faces the ticks above the track.
-	public struct Slider: View {
+	struct Slider: View {
 		@Binding var value: Double
 		/// The values the slider spans, from its left end to its right end.
 		let range: ClosedRange<Double>
@@ -21,14 +22,14 @@ extension Bitmap {
 		///   - tickMarks: number of tick marks above the track, spread evenly from one end to the other (1 marks the
 		///     middle); they switch to the pointed knob. `nil` or 0 draws none, with the round knob. Ticks do not snap
 		///     by themselves: for that, pass the matching `step`, the range divided by `tickMarks - 1`.
-		public init(value: Binding<Double>, in range: ClosedRange<Double> = 0...1, step: Double? = nil, tickMarks: Int? = nil) {
+		init(value: Binding<Double>, in range: ClosedRange<Double> = 0...1, step: Double? = nil, tickMarks: Int? = nil) {
 			self._value = value
 			self.range = range
 			self.step = step
 			self.tickMarks = tickMarks.flatMap { $0 > 0 ? $0 : nil }
 		}
 
-		public var body: some View {
+		var body: some View {
 			SliderFrame(
 				value: $value,
 				range: range,
@@ -50,7 +51,7 @@ extension Bitmap {
 		///
 		/// The Graphite pointed knob is not original artwork: it is the blue one mapped through the brightness-to-colour
 		/// curve fitted from the round knob's blue and Graphite images, which keeps the dark slate outline.
-		public static func knobAssetName(pressed: Bool, pointed: Bool = false, appearance: AquaAppearance = .blue) -> String {
+		static func knobAssetName(pressed: Bool, pointed: Bool = false, appearance: AquaAppearance = .blue) -> String {
 			let tint = appearance == .graphite ? "_graphite" : ""
 			if pointed {
 				return pressed ? "slider_thumb_south\(tint)_pressed" : "slider_thumb_south\(tint)_Untagged"

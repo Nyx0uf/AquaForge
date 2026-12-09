@@ -1,18 +1,19 @@
+@_spi(Bitmap) import AquaForge
 import SwiftUI
 
 extension Bitmap {
 	/// Progress bar. `value == nil` shows the animated barber pole.
-	public struct ProgressBar: View {
+	struct ProgressBar: View {
 		var value: Double?
 		@Environment(\.accessibilityReduceMotion) private var reduceMotion
 		@Environment(\.aquaAppearance) private var appearance
 
 		/// - Parameter value: the completed fraction, from 0 to 1 (clamped), or `nil` for an indeterminate barber pole.
-		public init(value: Double?) {
+		init(value: Double?) {
 			self.value = value
 		}
 
-		public var body: some View {
+		var body: some View {
 			ZStack(alignment: .leading) {
 				ThreeSlice("prog_track", height: 18)
 				GeometryReader { geo in

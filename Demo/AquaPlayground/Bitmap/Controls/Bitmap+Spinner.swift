@@ -1,13 +1,14 @@
+@_spi(Bitmap) import AquaForge
 import SwiftUI
 
 extension Bitmap {
 	/// 12-step rotating spinner.
-	public struct Spinner: View {
+	struct Spinner: View {
 		@Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-		public init() {}
+		init() {}
 
-		public var body: some View {
+		var body: some View {
 			// With Reduce Motion it advances three spokes a second instead of twelve: slower, but still showing
 			// that work is going on, which a frozen spinner would not.
 			let stepsPerSecond: Double = reduceMotion ? 3 : 12
