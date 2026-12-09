@@ -12,6 +12,7 @@ extension Vector {
 
 		/// Length of one light and one blue barber stripe, in design points.
 		nonisolated static let barberPeriod: CGFloat = 34
+		@Environment(\.aquaAppearance) private var appearance
 
 		public init(value: Double?, phase: CGFloat = 0) {
 			self.value = value
@@ -20,10 +21,15 @@ extension Vector {
 
 		public var body: some View {
 			Canvas { ctx, canvasSize in
+				// Nothing to draw at zero height, where the scale would be 0 and the width infinite.
+				guard canvasSize.height > 0 else { return }
+
 				let s = canvasSize.height / 18
 				ctx.scaleBy(x: s, y: s)
 				let width = max(canvasSize.width / s, 2)
 				Self.drawTrack(width: width, context: &ctx)
+				// Only the fill and the barber pole are coloured; the track stays neutral.
+				Graphite.apply(to: &ctx, when: appearance == .graphite, source: value == nil ? .barber : .progress)
 				let inner = CGRect(x: 1, y: 1, width: width - 2, height: 16)
 				if let value {
 					let filled = CGRect(x: inner.minX, y: inner.minY, width: inner.width * min(max(value, 0), 1), height: inner.height)
@@ -32,6 +38,7 @@ extension Vector {
 					Self.drawBarber(in: inner, phase: phase, context: &ctx)
 				}
 			}
+			.modifier(DarkArtwork())
 			// Decorative: the control drawing this glyph describes itself to VoiceOver.
 			.accessibilityHidden(true)
 		}

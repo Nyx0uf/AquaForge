@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Shows the selected tab's content.
+/// Shows the selected tab's content; the tabs are switched from `DemoToolbar`.
 struct DemoTabContent: View {
 	let model: DemoModel
 

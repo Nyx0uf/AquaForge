@@ -6,13 +6,15 @@ import SwiftUI
 struct PixelatedTrafficLights: View {
 	let hovering: Bool
 	let scale: CGFloat
+	@Environment(\.aquaAppearance) private var appearance
 
 	var body: some View {
 		let state = hovering ? "rollover" : "Untagged"
+		let tint = appearance == .graphite ? "graphite_" : ""
 		HStack(spacing: 7 * scale) {
-			PixelatedSlice(name: "tl_close_\(state)", width: 14, height: 16, scale: scale)
-			PixelatedSlice(name: "tl_min_\(state)", width: 14, height: 16, scale: scale)
-			PixelatedSlice(name: "tl_zoom_\(state)", width: 14, height: 16, scale: scale)
+			PixelatedSlice(name: "tl_\(tint)close_\(state)", width: 14, height: 16, scale: scale)
+			PixelatedSlice(name: "tl_\(tint)min_\(state)", width: 14, height: 16, scale: scale)
+			PixelatedSlice(name: "tl_\(tint)zoom_\(state)", width: 14, height: 16, scale: scale)
 		}
 	}
 }

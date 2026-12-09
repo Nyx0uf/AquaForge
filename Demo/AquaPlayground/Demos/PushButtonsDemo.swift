@@ -1,7 +1,7 @@
 import AquaForge
 import SwiftUI
 
-/// Normal, disabled and pulsing default push buttons. OK toggles the busy indicators.
+/// Normal, disabled and pulsing default push buttons. OK toggles the busy indicators, and Return presses it.
 struct PushButtonsDemo: View {
 	let family: ControlFamily
 	@Bindable var model: DemoModel
@@ -14,7 +14,6 @@ struct PushButtonsDemo: View {
 					Button("Disabled") {}.buttonStyle(Bitmap.PushButtonStyle()).disabled(true)
 					Button("OK") { model.busy.toggle() }
 						.buttonStyle(Bitmap.PushButtonStyle(isDefault: true))
-						.keyboardShortcut(.defaultAction)
 				}
 
 			case .vector:
@@ -23,7 +22,6 @@ struct PushButtonsDemo: View {
 					Button("Disabled") {}.buttonStyle(Vector.PushButtonStyle()).disabled(true)
 					Button("OK") { model.busy.toggle() }
 						.buttonStyle(Vector.PushButtonStyle(isDefault: true))
-						.keyboardShortcut(.defaultAction)
 				}
 		}
 	}

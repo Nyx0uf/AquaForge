@@ -1,31 +1,29 @@
+import AppKit
 import AquaForge
 import SwiftUI
 
-/// Demo window: Snow Leopard chrome, drawn with the vector controls, around four tabs: one per control family, a side-by-side comparison,
+/// Demo window: an Aqua window drawn with the vector controls, with a toolbar row above four tabs: one per control family, a side-by-side comparison,
 /// and a magnified Retina comparison.
 struct ContentView: View {
-	/// The hosting window, driven by the Aqua traffic lights.
-	@State private var window: NSWindow?
 	/// Shared demo state, so the controls stay in sync across tabs.
 	@State private var model = DemoModel()
+	@Environment(\.colorScheme) private var colorScheme
 
 	var body: some View {
-		VStack(spacing: 0) {
-			DemoTitlebar(window: window, model: model)
+		Vector.Window(title: "Aqua Playground", dirty: model.dirty) {
+			DemoToolbar(model: model)
 			DemoTabContent(model: model)
 		}
-		.frame(minWidth: 720, maxWidth: .infinity, minHeight: 640, maxHeight: .infinity, alignment: .top)
-		.background(Color(white: 0.93))
-		.background(WindowAccessor(window: $window))
+		.frame(minWidth: 800, maxWidth: .infinity, minHeight: 640, maxHeight: .infinity, alignment: .top)
 		.overlay(alignment: .bottomTrailing) {
-			Vector.ResizeGrip().padding(1)
+			Vector.ResizeGrip(showsBackground: false).padding(1)
 		}
 		.ignoresSafeArea()
-		.foregroundStyle(.black)
-		.preferredColorScheme(.light) // Aqua predates dark mode
+		.aquaAppearance(model.graphite ? .graphite : .blue)
+		.foregroundStyle(colorScheme == .dark ? Color.white : Color.black)
+		// Set on the app rather than with preferredColorScheme, which does not reliably return to the system's.
+		.onChange(of: model.colorScheme, initial: true) { _, scheme in
+			NSApp.appearance = scheme.appearance
+		}
 	}
-}
-
-#Preview {
-	ContentView()
 }

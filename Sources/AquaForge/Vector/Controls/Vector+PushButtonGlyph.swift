@@ -13,6 +13,7 @@ extension Vector {
 
 		/// Capsule of the glass body in the 32-point design space; x is the inset from each end.
 		nonisolated static let glassRect = CGRect(x: 5.25, y: 4, width: 0, height: 20)
+		@Environment(\.aquaAppearance) private var appearance
 
 		public init(isDefault: Bool = false, pressed: Bool = false, isEnabled: Bool = true, pulse: Double = 0) {
 			self.isDefault = isDefault
@@ -23,8 +24,12 @@ extension Vector {
 
 		public var body: some View {
 			Canvas { ctx, canvasSize in
+				// Nothing to draw at zero height, where the scale would be 0 and the width infinite.
+				guard canvasSize.height > 0 else { return }
+
 				let s = canvasSize.height / 32
 				ctx.scaleBy(x: s, y: s)
+				Graphite.apply(to: &ctx, when: appearance == .graphite && isEnabled && (pressed || isDefault), source: .pushButton, pressed: pressed)
 				let width = canvasSize.width / s
 				let rect = CGRect(
 					x: Self.glassRect.minX,
@@ -50,6 +55,7 @@ extension Vector {
 			}
 			// Fade the whole button at once, so the shadow doesn't show through the body.
 			.opacity(isEnabled ? 1 : 0.5)
+			.modifier(DarkArtwork(isEnabled: isEnabled))
 			// Decorative: the control drawing this glyph describes itself to VoiceOver.
 			.accessibilityHidden(true)
 		}

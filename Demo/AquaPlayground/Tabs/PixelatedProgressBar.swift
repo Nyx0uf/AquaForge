@@ -6,6 +6,7 @@ import SwiftUI
 struct PixelatedProgressBar: View {
 	let barber: Bool
 	let scale: CGFloat
+	@Environment(\.aquaAppearance) private var appearance
 
 	var body: some View {
 		ZStack(alignment: .topLeading) {
@@ -14,7 +15,7 @@ struct PixelatedProgressBar: View {
 				PixelatedSlice(name: "prog_track_2", width: 48, height: 18, scale: scale)
 				PixelatedSlice(name: "prog_track_3", width: 1, height: 18, scale: scale)
 			}
-			Bitmap.image(barber ? "prog_barber" : "prog_fill")
+			Bitmap.image((barber ? "prog_barber" : "prog_fill") + (appearance == .graphite ? "_graphite" : ""))
 				.resizable(resizingMode: .tile)
 				.interpolation(.none)
 				.frame(width: barber ? 48 : 24, height: 18)

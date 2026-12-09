@@ -2,13 +2,17 @@ import SwiftUI
 
 extension Vector {
 	/// Vector redraw of the Aqua checkbox box, sampled from the cb_* bitmaps (18×18 design space).
-	/// Unchecked boxes use clear glass, checked and mixed ones blue glass; disabled boxes are greyed clear glass.
+	/// Unchecked boxes use clear glass, checked and mixed ones blue glass; disabled boxes are flat translucent grey.
+	/// In an inactive window checked and mixed boxes lose their tint: clear glass with the same dark mark, as in the
+	/// cb_clear checked and mixed artwork.
 	public struct CheckboxGlyph: View {
 		var isOn: Bool
 		var mixed: Bool
 		var pressed: Bool
 		var size: CGFloat
 		@Environment(\.isEnabled) private var isEnabled
+		@Environment(\.aquaAppearance) private var appearance
+		@Environment(\.controlActiveState) private var activeState
 
 		public init(isOn: Bool, mixed: Bool = false, pressed: Bool = false, size: CGFloat = 18) {
 			self.isOn = isOn
@@ -28,6 +32,7 @@ extension Vector {
 				}
 			}
 			.frame(width: size, height: size)
+			.modifier(DarkArtwork())
 			// Decorative: the control drawing this glyph describes itself to VoiceOver.
 			.accessibilityHidden(true)
 		}
@@ -42,13 +47,39 @@ extension Vector {
 		/// original (darker over the glass's waist, and see-through where the check overshoots the box).
 		private static let markColor = Color.black.opacity(0.78)
 
+		/// The glass for an enabled box in the given state and appearance.
+		private static func palette(filled: Bool, pressed: Bool, appearance: AquaAppearance) -> GlassPalette {
+			switch (filled, pressed, appearance) {
+				case (false, false, _):
+					.checkboxClear
+
+				case (false, true, _):
+					.checkboxClearPressed
+
+				case (true, false, .blue):
+					.checkboxBlue
+
+				case (true, true, .blue):
+					.checkboxBluePressed
+
+				case (true, false, .graphite):
+					.checkboxGraphite
+
+				case (true, true, .graphite):
+					.checkboxGraphitePressed
+			}
+		}
+
 		private func drawEnabled(in ctx: inout GraphicsContext) {
-			let filled = isOn || mixed
+			// The cb_clear checked and mixed artwork is the clear glass plus the mark, pixel for pixel, so an inactive
+			// box only swaps the glass.
+			let filled = (isOn || mixed) && activeState != .inactive
 			Glass.draw(
 				Self.boxPath,
 				in: Self.box,
-				palette: filled ? .checkboxBlue : .checkboxClear,
-				pressed: pressed,
+				palette: Self.palette(filled: filled, pressed: pressed, appearance: appearance),
+				// Each state has its own fitted palette, pressed ones included.
+				pressed: false,
 				shadow: .crisp,
 				rimWidth: Self.rimWidth,
 				context: &ctx
@@ -60,32 +91,48 @@ extension Vector {
 			}
 		}
 
-		/// Disabled boxes are the clear glass, darkened and at half opacity, with a grey mark.
+		/// Disabled boxes are flat grey rather than glass: a grey rim around a softly banded grey body, a dark line
+		/// under it and a faint shadow, all at half opacity. Greys are sampled from cb_clear_disabled+off, row by row.
 		private func drawDisabled(in ctx: inout GraphicsContext) {
+			// Opacity on the outer context fades the composited layer, not each fill inside it.
+			ctx.opacity = 0.5
 			ctx.drawLayer { layer in
-				layer.opacity = 0.5
-				Glass.draw(
-					Self.boxPath,
-					in: Self.box,
-					palette: .checkboxClear,
-					pressed: false,
-					shadow: .crisp,
-					rimWidth: Self.rimWidth,
-					context: &layer
-				)
-				layer.drawLayer { tint in
-					tint.clip(to: Self.boxPath)
-					tint.blendMode = .multiply
-					tint.fill(Self.boxPath, with: .color(Color(white: 0.57)))
-				}
-				let gray = Color(white: 0.12)
+				let rim = Path(roundedRect: CGRect(x: 2, y: 2, width: 14, height: 13), cornerRadius: 2)
+				layer.fill(rim, with: Self.disabledRimShading)
+				let body = Path(roundedRect: CGRect(x: 3, y: 3, width: 12, height: 12), cornerRadius: 1)
+				layer.fill(body, with: Self.disabledBodyShading)
+				layer.fill(Path(CGRect(x: 2.5, y: 15, width: 13, height: 1)), with: .color(.black.opacity(0.59)))
+				layer.fill(Path(CGRect(x: 3, y: 16, width: 12, height: 1)), with: .color(.black.opacity(0.16)))
+				let ink = Color(white: 0.09)
 				if mixed {
-					drawDash(in: &layer, color: gray)
+					drawDash(in: &layer, color: ink)
 				} else if isOn {
-					drawCheck(in: &layer, color: gray)
+					drawCheck(in: &layer, color: ink)
 				}
 			}
 		}
+
+		/// Rim greys, darkening from the top edge towards the bottom (y in the 18-point design space).
+		private static let disabledRimShading = GraphicsContext.Shading.linearGradient(
+			Gradient(stops: [
+				.init(color: Color(white: 0.22), location: 0),
+				.init(color: Color(white: 0.22), location: 2.5 / 13),
+				.init(color: Color(white: 0.34), location: 10.5 / 13),
+				.init(color: Color(white: 0.30), location: 1)
+			]),
+			startPoint: CGPoint(x: 0, y: 2),
+			endPoint: CGPoint(x: 0, y: 15)
+		)
+
+		/// Body greys, one stop per pixel row: light at the top, a darker band across the middle, light again below
+		/// it, and a darker last row.
+		private static let disabledBodyShading: GraphicsContext.Shading = {
+			let rows: [CGFloat] = [127, 126, 124, 123, 121, 114, 115, 119, 123, 127, 127, 111]
+			let stops = rows.enumerated().map { index, value in
+				Gradient.Stop(color: Color(white: value / 255), location: (CGFloat(index) + 0.5) / CGFloat(rows.count))
+			}
+			return .linearGradient(Gradient(stops: stops), startPoint: CGPoint(x: 0, y: 3), endPoint: CGPoint(x: 0, y: 15))
+		}()
 
 		/// The check's right arm overshoots the box's top-right corner, as in the original artwork.
 		private func drawCheck(in ctx: inout GraphicsContext, color: Color) {

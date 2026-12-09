@@ -1,4 +1,3 @@
-import AquaForge
 import SwiftUI
 
 /// One slice of three-slice Aqua artwork, scaled with nearest-neighbor sampling.

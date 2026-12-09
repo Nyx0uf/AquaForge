@@ -1,4 +1,5 @@
-/// Which AquaForge family a demo view renders: `Bitmap.*` (original 1x artwork) or `Vector.*` (redraws).
+/// Which family a demo view renders: the demo's own `Bitmap.*` (original 1x artwork) or AquaForge's `Vector.*`
+/// (redraws).
 enum ControlFamily: CaseIterable {
 	case bitmap
 	case vector

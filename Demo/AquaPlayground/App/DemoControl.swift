@@ -2,6 +2,7 @@
 /// so a new control appears everywhere once it has a case and a demo view.
 enum DemoControl: CaseIterable {
 	case trafficLights
+	case window
 	case pushButtons
 	case checkboxes
 	case radioButtons
@@ -9,11 +10,15 @@ enum DemoControl: CaseIterable {
 	case progress
 	case segmentedControl
 	case searchField
+	case resizeGrip
 
 	var title: String {
 		switch self {
 			case .trafficLights:
 				"Traffic Lights"
+
+			case .window:
+				"Window"
 
 			case .pushButtons:
 				"Push Buttons"
@@ -35,6 +40,9 @@ enum DemoControl: CaseIterable {
 
 			case .searchField:
 				"Search Field"
+
+			case .resizeGrip:
+				"Resize Grip"
 		}
 	}
 }

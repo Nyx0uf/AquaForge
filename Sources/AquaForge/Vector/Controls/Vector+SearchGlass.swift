@@ -3,11 +3,18 @@ import SwiftUI
 extension Vector {
 	/// Vector redraw of the search field's magnifying glass (search_glass, 21×15 design space).
 	public struct SearchGlass: View {
-		var scale: CGFloat
+		/// Width in points; the height follows the 21×15 design.
+		var size: CGFloat
+
+		/// - Parameter size: width in points, 21 at 1x; the height follows the 21×15 design.
+		public init(size: CGFloat = 21) {
+			self.size = size
+		}
 
 		/// `scale` multiplies the original 21×15-point size.
-		public init(scale: CGFloat = 1) {
-			self.scale = scale
+		@available(*, deprecated, message: "Use init(size:), with size = 21 × scale.")
+		public init(scale: CGFloat) {
+			self.size = 21 * scale
 		}
 
 		public var body: some View {
@@ -24,7 +31,10 @@ extension Vector {
 				handle.addLine(to: CGPoint(x: 12.9, y: 11.9))
 				ctx.stroke(handle, with: .color(.black.opacity(0.66)), lineWidth: 1.7)
 			}
-			.frame(width: 21 * scale, height: 15 * scale)
+			.frame(width: size, height: size * 15 / 21)
+			// Dimmed in a dark window when used on its own; inside `SearchField`, which forces a light scheme and
+			// dims the whole field, this sees light and leaves it alone.
+			.modifier(DarkArtwork())
 			// Decorative: the control drawing this glyph describes itself to VoiceOver.
 			.accessibilityHidden(true)
 		}

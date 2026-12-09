@@ -13,6 +13,7 @@ extension Vector {
 		/// Top and height of the glass body in the 24-point design space.
 		nonisolated static let glassTop: CGFloat = 1
 		nonisolated static let glassHeight: CGFloat = 20
+		@Environment(\.aquaAppearance) private var appearance
 
 		public init(position: SegmentPosition, selected: Bool = false, pressed: Bool = false) {
 			self.position = position
@@ -22,8 +23,12 @@ extension Vector {
 
 		public var body: some View {
 			Canvas { ctx, canvasSize in
+				// Nothing to draw at zero height, where the scale would be 0 and the width infinite.
+				guard canvasSize.height > 0 else { return }
+
 				let s = canvasSize.height / 24
 				ctx.scaleBy(x: s, y: s)
+				Graphite.apply(to: &ctx, when: appearance == .graphite && selected, source: .segment, pressed: pressed)
 				let palette: SegmentPalette = switch (selected, pressed) {
 					case (true, true):
 						.bluePressed
@@ -45,6 +50,7 @@ extension Vector {
 					context: &ctx
 				)
 			}
+			.modifier(DarkArtwork())
 			// Decorative: the control drawing this glyph describes itself to VoiceOver.
 			.accessibilityHidden(true)
 		}

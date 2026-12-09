@@ -1,11 +1,12 @@
 import SwiftUI
 
 extension Vector {
-	/// Vector counterpart of `Bitmap.ProgressBar`, with the same API. `value == nil` shows the animated barber pole.
+	/// An Aqua progress bar. `value == nil` shows the animated barber pole.
 	public struct ProgressBar: View {
 		var value: Double?
 		@Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+		/// - Parameter value: the completed fraction, from 0 to 1 (clamped), or `nil` for an indeterminate barber pole.
 		public init(value: Double?) {
 			self.value = value
 		}

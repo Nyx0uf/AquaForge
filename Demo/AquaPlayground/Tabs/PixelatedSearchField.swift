@@ -1,4 +1,3 @@
-import AquaForge
 import SwiftUI
 
 /// The bitmap search field artwork, 60 points wide with its magnifying glass and, when `showsCancel`,

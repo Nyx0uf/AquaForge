@@ -33,6 +33,7 @@ extension Vector {
 					), lineWidth: 1)
 				)
 				.frame(height: 5)
+				.modifier(DarkArtwork())
 				// Decorative: the control drawing this glyph describes itself to VoiceOver.
 				.accessibilityHidden(true)
 		}

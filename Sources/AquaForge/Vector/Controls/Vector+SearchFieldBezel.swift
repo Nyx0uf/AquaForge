@@ -10,6 +10,9 @@ extension Vector {
 
 		public var body: some View {
 			Canvas { ctx, canvasSize in
+				// Nothing to draw at zero height, where the scale would be 0 and the width infinite.
+				guard canvasSize.height > 0 else { return }
+
 				let s = canvasSize.height / 22
 				ctx.scaleBy(x: s, y: s)
 				let rect = CGRect(x: 0, y: 0, width: max(canvasSize.width / s, 22), height: 22)
@@ -65,6 +68,9 @@ extension Vector {
 					)
 				}
 			}
+			// Dimmed in a dark window when used on its own; inside `SearchField`, which forces a light scheme and
+			// dims the whole field, this sees light and leaves it alone.
+			.modifier(DarkArtwork())
 			// Decorative: the control drawing this glyph describes itself to VoiceOver.
 			.accessibilityHidden(true)
 		}

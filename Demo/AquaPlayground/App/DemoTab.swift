@@ -1,11 +1,11 @@
 /// The demo window's tabs, in toolbar order.
-enum DemoTab: Int, CaseIterable {
+enum DemoTab: CaseIterable {
 	case bitmap
 	case vector
 	case compare
 	case retina
 
-	/// Label shown in the toolbar's segmented control.
+	/// Label shown in the toolbar's native segmented control.
 	var title: String {
 		switch self {
 			case .bitmap:
