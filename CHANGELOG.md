@@ -34,6 +34,8 @@
 
 ### Changed
 
+- The demo's own controls are native: segmented controls for the tabs and the appearance, and a switch for
+  Graphite, instead of Aqua ones, so the demo's own controls are not mistaken for the controls on show.
 - **Breaking:** the package is `Vector` only and contains no Apple artwork. `Bitmap.*` and the original PNGs moved
   into the demo app, which still compares both families; the shared layout it needs is `@_spi(Bitmap)`.
 
