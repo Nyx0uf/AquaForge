@@ -13,6 +13,11 @@ extension Vector {
 
 		/// Spoke colour: the artwork's near-black grey (1F211F), darkened to look the same on screen.
 		nonisolated static let ink = Color(hex: 0x171917)
+		/// Spoke colour in a dark window, where the spinner sits on the window like a checkbox title and turns light
+		/// as the title does. Aqua had no dark spinner; this one is invented.
+		nonisolated static let darkInk = Color(white: 0.9)
+
+		@Environment(\.colorScheme) private var colorScheme
 
 		/// - Parameters:
 		///   - step: animation frame, 0…11; the darkest spoke sits `step` × 30° clockwise from the top.
@@ -23,6 +28,7 @@ extension Vector {
 		}
 
 		public var body: some View {
+			let ink = colorScheme == .dark ? Self.darkInk : Self.ink
 			Canvas { ctx, canvasSize in
 				let s = canvasSize.width / 32
 				ctx.scaleBy(x: s, y: s)
@@ -34,7 +40,7 @@ extension Vector {
 					let fade = ((step - position) % 12 + 12) % 12
 					var layer = ctx
 					layer.rotate(by: .degrees(Double(position) * 30))
-					layer.fill(spoke, with: .color(Self.ink.opacity(Self.opacities[fade])))
+					layer.fill(spoke, with: .color(ink.opacity(Self.opacities[fade])))
 				}
 			}
 			.frame(width: size, height: size)

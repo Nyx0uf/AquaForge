@@ -31,6 +31,8 @@ extension Vector {
 			.background { SearchFieldBezel().opacity(artworkOpacity) }
 			// The field is white Aqua artwork in any window: keep its text and placeholder dark.
 			.environment(\.colorScheme, .light)
+			// Dimmed as a whole in a dark window, text included, since the field itself is forced light above.
+			.modifier(DarkArtwork())
 		}
 
 		/// There is no disabled search field artwork. Disabled Aqua artwork is the untinted artwork at half opacity

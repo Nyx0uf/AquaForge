@@ -28,6 +28,10 @@
   faces up, so the ticks sit above the track. There is no Graphite pointed knob: `Bitmap` uses one derived from the
   blue artwork, recoloured with the mapping from the blue to the Graphite round knob.
 
+- In a dark appearance the `Vector` controls dim their light artwork, so white glass doesn't glare; disabled
+  artwork is dimmed further, so it fades into the window, and the spinner turns light. Aqua had no dark controls:
+  this is invented, and `Bitmap` is unchanged. Light windows draw exactly as before.
+
 ### Changed
 
 - The `Vector` controls match the original artwork more closely: palettes fitted per state, and per window button.

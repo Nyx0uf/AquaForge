@@ -66,6 +66,10 @@ versions. `Window` makes the content run under the titlebar itself, so it needs 
 In a dark appearance the titlebar draws a darker version of its gradient, with a light title. Aqua never had one;
 the traffic lights keep their artwork.
 
+Dark windows: the `Vector` controls keep their light Aqua look but dim it, so white glass doesn't glare. Disabled controls
+fade further into the window, and the spinner turns light, like checkbox titles. Like the dark titlebar, this is invented.
+`Bitmap` controls draw their artwork untouched in any appearance.
+
 ## Controls
 
 | Control | Bitmap | Vector |
