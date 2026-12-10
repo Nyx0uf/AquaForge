@@ -1,39 +1,21 @@
+import AquaForge
 import SwiftUI
 
-/// Row at the top of the window's content: light, dark or system appearance on the left, the tabs centred, and
-/// Graphite on the right.
+/// Row at the top of the window's content: light, dark or system appearance on the left and Graphite on the right.
+/// The tabs sit on the edge of `DemoTabBox` below it.
 ///
-/// All three are native controls: they change the demo, so they should not look like controls on show.
+/// Both are Aqua controls, so the window looks like Snow Leopard in screenshots: a segmented control, and a checkbox,
+/// as 10.6 had no switch. They sit outside the tab box, apart from the controls on show.
 struct DemoToolbar: View {
 	@Bindable var model: DemoModel
 
 	var body: some View {
-		ZStack {
-			HStack {
-				Picker("Appearance", selection: $model.colorScheme) {
-					ForEach(DemoColorScheme.allCases, id: \.self) { scheme in
-						Text(scheme.title).tag(scheme)
-					}
-				}
-				.pickerStyle(.segmented)
-				.labelsHidden()
-				.fixedSize()
-				Spacer()
-				Toggle("Graphite", isOn: $model.graphite)
-					.toggleStyle(.switch)
-					.controlSize(.small)
-			}
-			// Centred in the window whatever the widths on either side.
-			Picker("Tab", selection: $model.tab) {
-				ForEach(DemoTab.allCases, id: \.self) { tab in
-					Text(tab.title).tag(tab)
-				}
-			}
-			.pickerStyle(.segmented)
-			.labelsHidden()
-			.fixedSize()
+		HStack {
+			Aqua.SegmentedControl(selection: $model.colorScheme) { Text($0.title) }
+			Spacer()
+			Aqua.Checkbox(title: "Graphite", isOn: $model.graphite)
 		}
-		.padding(.horizontal, 12)
+		.padding(.horizontal, 16)
 		.padding(.vertical, 8)
 	}
 }

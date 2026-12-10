@@ -12,7 +12,7 @@ struct ContentView: View {
 	var body: some View {
 		Aqua.Window(title: "Aqua Playground", isDirty: model.dirty) {
 			DemoToolbar(model: model)
-			DemoTabContent(model: model)
+			DemoTabBox(model: model)
 		}
 		.frame(minWidth: 800, maxWidth: .infinity, minHeight: 640, maxHeight: .infinity, alignment: .top)
 		.overlay(alignment: .bottomTrailing) {
