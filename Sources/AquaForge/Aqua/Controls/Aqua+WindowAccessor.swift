@@ -20,6 +20,9 @@ extension Aqua {
 			return view
 		}
 
-		public func updateNSView(_ nsView: WindowObservingView, context: Context) {}
+		/// Points the view at the current binding, which may have changed since `makeNSView`.
+		public func updateNSView(_ nsView: WindowObservingView, context: Context) {
+			nsView.onWindowChange = { window = $0 }
+		}
 	}
 }
