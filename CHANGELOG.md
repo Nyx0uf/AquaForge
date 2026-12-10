@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 2026.3
+
+The controls' namespace is `Aqua`, and the public API follows SwiftUI's conventions: assertion-style Bool
+parameters, `Hashable` selections and internal palettes. Also new: DocC documentation and `.buttonStyle(.aqua)`.
 
 ### Changed
 
@@ -15,6 +18,9 @@
   `segments:` initializers still bind an index.
 - **Breaking:** the palettes and glass rendering (`GlassPalette`, `GlassShadow`, `Glass`, `PushButtonPalette`,
   `SegmentPalette`, `TrafficLightPalette` and their presets) are internal: they are fitted artwork data, not API.
+- The demo's own controls are Aqua ones, so screenshots look like Snow Leopard: segmented controls for the
+  appearance and the tabs, which straddle the top edge of the content box as 10.6 drew a tab view, and a checkbox
+  for Graphite.
 
 ### Added
 
@@ -27,6 +33,12 @@
 ### Removed
 
 - The deprecated `scale:` initializers of `SearchGlass`, `SearchCancel` and `TrafficLightGlyph`; pass `size`.
+
+### Fixed
+
+- `SegmentSeparator` draws nothing at zero height instead of computing an infinite width.
+- `WindowAccessor` reports the window to the current binding when it changes, not only to the first one.
+- The Window demo's previews are hidden from VoiceOver, which could press their close button and close the demo.
 
 ## 2026.2
 

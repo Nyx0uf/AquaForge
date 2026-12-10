@@ -15,7 +15,7 @@ Xcode: *File › Add Package Dependencies…* and enter `https://github.com/Nyx0
 In `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/Nyx0uf/AquaForge.git", from: "2026.2.0"),
+.package(url: "https://github.com/Nyx0uf/AquaForge.git", from: "2026.3.0"),
 // target:
 .product(name: "AquaForge", package: "AquaForge"),
 ```
