@@ -5,10 +5,7 @@ Snow Leopard (10.6) Aqua controls for SwiftUI on macOS 26+.
 The package is **`Aqua.*`**: every control redrawn with `Canvas`, sharp at any scale, with no Apple artwork in it.
 
 The original 1x PNGs, extracted from the Mac OS X 10.6 Snow Leopard install media, live only in the demo app, which
-draws them as a **`Bitmap.*`** family with the same API, to compare against the redraws. A few are derived:
-resize_grip_grooves.png is resize_grip.png with everything but the grooves made transparent,
-cb_clear_disabled+mixed.png is cb_clear_active+mixed.png at half opacity, and the two Graphite pointed slider knobs
-are recoloured from the blue ones.
+draws them as a **`Bitmap.*`** family with the same API, to compare against the redraws.
 
 ![The AquaPlayground demo showing every control from the 10.6 originals and the vectorized family side by side](docs/side-by-side.png)
 
