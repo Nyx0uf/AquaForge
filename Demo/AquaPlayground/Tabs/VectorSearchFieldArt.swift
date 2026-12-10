@@ -9,12 +9,12 @@ struct VectorSearchFieldArt: View {
 
 	var body: some View {
 		ZStack(alignment: .topLeading) {
-			Vector.SearchFieldBezel()
+			Aqua.SearchFieldBezel()
 				.frame(width: 60 * scale, height: 22 * scale)
-			Vector.SearchGlass(size: 21 * scale)
+			Aqua.SearchGlass(size: 21 * scale)
 				.offset(x: 4 * scale, y: 3 * scale)
 			if showsCancel {
-				Vector.SearchCancel(size: 15 * scale)
+				Aqua.SearchCancel(size: 15 * scale)
 					.offset(x: 40 * scale, y: 3 * scale)
 			}
 		}

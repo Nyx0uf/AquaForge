@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Layout and drag behavior shared by `Vector.Slider` and the demo's `Bitmap.Slider`: a track inset by half a knob on
+/// Layout and drag behavior shared by `Aqua.Slider` and the demo's `Bitmap.Slider`: a track inset by half a knob on
 /// each side, and a knob that follows the pointer.
 ///
 /// Without tick marks the round knob and the track are centred in 22 points. With tick marks the pointed knob is
@@ -17,7 +17,9 @@ import SwiftUI
 	let tickMarks: Int?
 	@ViewBuilder let track: () -> Track
 	/// Builds the knob for the current pressed state.
-	@ViewBuilder let knob: (_ pressed: Bool) -> Knob
+	@ViewBuilder let knob: (_ isPressed: Bool) -> Knob
+	/// Called with `true` when a drag starts and `false` when it ends or is cancelled.
+	let onEditingChanged: (Bool) -> Void
 	/// Whether a drag is in progress; resets on its own when the drag ends or is cancelled.
 	@GestureState private var dragging = false
 	@Environment(\.isEnabled) private var isEnabled
@@ -29,14 +31,16 @@ import SwiftUI
 		step: Double?,
 		knobSize: CGFloat,
 		tickMarks: Int?,
+		onEditingChanged: @escaping (Bool) -> Void = { _ in },
 		@ViewBuilder track: @escaping () -> Track,
-		@ViewBuilder knob: @escaping (_ pressed: Bool) -> Knob
+		@ViewBuilder knob: @escaping (_ isPressed: Bool) -> Knob
 	) {
 		_value = value
 		self.range = range
 		self.step = step
 		self.knobSize = knobSize
 		self.tickMarks = tickMarks
+		self.onEditingChanged = onEditingChanged
 		self.track = track
 		self.knob = knob
 	}
@@ -72,6 +76,10 @@ import SwiftUI
 			)
 		}
 		.frame(height: tickMarks == nil ? 22 : PointedKnobMetrics.frameHeight)
+		// `dragging` resets when the drag ends and when it is cancelled, so editing always ends.
+		.onChange(of: dragging) { _, editing in
+			onEditingChanged(editing)
+		}
 		// VoiceOver sees and adjusts a standard slider; the Aqua artwork is only drawn.
 		.accessibilityRepresentation {
 			if let step {

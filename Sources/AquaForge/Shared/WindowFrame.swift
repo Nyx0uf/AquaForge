@@ -8,7 +8,7 @@ import SwiftUI
 	/// Builds the family's traffic lights for the hosting window, `nil` until the view is installed in one.
 	let lights: (NSWindow?) -> Lights
 	let content: Content
-	/// The hosting window, reported by `WindowAccessor` and held weakly; the traffic lights close, minimize and zoom it.
+	/// The hosting window, reported by `Aqua.WindowAccessor` and held weakly; the traffic lights close, minimize and zoom it.
 	@State private var host = WeakWindow()
 	@Environment(\.colorScheme) private var colorScheme
 	@Environment(\.controlActiveState) private var activeState
@@ -43,9 +43,9 @@ import SwiftUI
 			}
 			.frame(maxWidth: .infinity)
 			.frame(height: 28)
-			.background(AquaTitlebarBackground())
+			.background(Aqua.TitlebarBackground())
 			content
 		}
-		.background(WindowAccessor(window: $host.window))
+		.background(Aqua.WindowAccessor(window: $host.window))
 	}
 }

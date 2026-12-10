@@ -1,5 +1,45 @@
 # Changelog
 
+## 2026.3
+
+The controls' namespace is `Aqua`, and the public API follows SwiftUI's conventions: assertion-style Bool
+parameters, `Hashable` selections and internal palettes. Also new: DocC documentation and `.buttonStyle(.aqua)`.
+
+### Changed
+
+- **Breaking:** the controls' namespace is `Aqua` instead of `Vector`, since it is the only family left:
+  `Aqua.Checkbox`, `Aqua.Slider`, `Aqua.Window`… `AquaTitlebarBackground`, `WindowAccessor` and `WindowObservingView`
+  move into it too, as `Aqua.TitlebarBackground`, `Aqua.WindowAccessor` and `Aqua.WindowObservingView`.
+- **Breaking:** Bool parameters read as assertions, like `isOn`: `isMixed`, `isPressed`, `isSelected`,
+  `isHovering`, `isInactive` and `isDirty` replace `mixed`, `pressed`, `selected`, `hovering`, `inactive` and
+  `dirty`, as in `Checkbox(title:isOn:isMixed:)` and `Window(title:isDirty:content:)`.
+- **Breaking:** `RadioGroup` and `SegmentedControl` are generic over a `Hashable` selection, like `Picker`:
+  `init(values:selection:title:)`, or `init(selection:title:)` for a `CaseIterable` type. The `options:` and
+  `segments:` initializers still bind an index.
+- **Breaking:** the palettes and glass rendering (`GlassPalette`, `GlassShadow`, `Glass`, `PushButtonPalette`,
+  `SegmentPalette`, `TrafficLightPalette` and their presets) are internal: they are fitted artwork data, not API.
+- The demo's own controls are Aqua ones, so screenshots look like Snow Leopard: segmented controls for the
+  appearance and the tabs, which straddle the top edge of the content box as 10.6 drew a tab view, and a checkbox
+  for Graphite.
+
+### Added
+
+- `Slider(value:in:step:tickMarks:onEditingChanged:)` reports when a drag starts and ends, as SwiftUI's does.
+- `SearchField(text:prompt:)` takes a placeholder; "Search" stays the default.
+- DocC documentation: a landing page with every public type by topic, "Getting Started", and "Graphite and
+  Dark Windows". Build it with Product › Build Documentation in Xcode.
+- `.buttonStyle(.aqua)` and `.buttonStyle(.aqua(isDefault: true))` for `Aqua.PushButtonStyle`.
+
+### Removed
+
+- The deprecated `scale:` initializers of `SearchGlass`, `SearchCancel` and `TrafficLightGlyph`; pass `size`.
+
+### Fixed
+
+- `SegmentSeparator` draws nothing at zero height instead of computing an infinite width.
+- `WindowAccessor` reports the window to the current binding when it changes, not only to the first one.
+- The Window demo's previews are hidden from VoiceOver, which could press their close button and close the demo.
+
 ## 2026.2
 
 The package is now `Vector` only, with no Apple artwork: the original bitmaps moved into the demo app, which still

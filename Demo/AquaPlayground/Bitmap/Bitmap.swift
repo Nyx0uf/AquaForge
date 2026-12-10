@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 /// Controls rendered from the original Snow Leopard (10.6) 1x PNGs in `Bitmap/Assets`.
-/// Pixel-exact, but soft/blocky on Retina. See `Vector` for resolution-independent redraws.
+/// Pixel-exact, but soft/blocky on Retina. See `Aqua` for resolution-independent redraws.
 enum Bitmap {
 	/// Decoded artwork by file name. `Bundle.image(forResource:)` doesn't cache, and animated controls
 	/// (the pulsing default button, the barber pole, the spinner) ask for the same images every frame.

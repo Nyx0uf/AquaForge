@@ -14,7 +14,7 @@ extension Bitmap {
 		/// Prefix of the three-slice artwork (`<prefix>_1`, `_2`, `_3`) for a state, without the pulse.
 		static func assetPrefix(
 			isDefault: Bool = false,
-			pressed: Bool = false,
+			isPressed: Bool = false,
 			isEnabled: Bool = true,
 			appearance: AquaAppearance = .blue
 		) -> String {
@@ -22,7 +22,7 @@ extension Bitmap {
 			if !isEnabled {
 				return "push_clear_disabled"
 			}
-			if pressed {
+			if isPressed {
 				return "push_\(tint)_pressed"
 			}
 			return isDefault ? "push_\(tint)_Untagged" : "push_clear_Untagged"
